@@ -694,7 +694,7 @@ main.iv .required-tag, main.iv .optional-tag { white-space: nowrap; }
 /* 보기 — 가운데 정렬 덩어리 대신 왼쪽 정렬 한 줄 + 동그라미(하나만) · 네모(여러 개) 표시(11-30, 모바일 가독성) */
 main.iv .radio-grid { gap: 8px; align-items: stretch; }
 main.iv .radio-chip { display: flex; }
-main.iv .radio-chip span:not(.badge) { flex: 1; justify-content: flex-start; gap: 12px; min-height: 54px; padding: 12px 16px; border: 1.5px solid var(--line); border-radius: 14px; text-align: left; word-break: keep-all; font-size: 16px; font-weight: 600; line-height: 1.45; color: var(--fg); }
+main.iv .radio-chip span:not(.badge) { flex: 1; justify-content: flex-start; gap: 11px; min-height: 50px; padding: 11px 15px; border: 1.5px solid var(--line); border-radius: 14px; text-align: left; word-break: keep-all; font-size: 15px; font-weight: 600; line-height: 1.45; color: var(--fg); }
 main.iv .radio-chip span:not(.badge)::before { content: ""; flex: none; width: 20px; height: 20px; border: 2px solid var(--line-strong); border-radius: 50%; background: var(--base) no-repeat center / 14px; box-sizing: border-box; }
 main.iv .radio-chip input[type="checkbox"] + span::before { border-radius: 6px; }
 main.iv .radio-chip input:checked + span { border-color: var(--brand); background: var(--brand-subtle); color: var(--fg); font-weight: 700; }

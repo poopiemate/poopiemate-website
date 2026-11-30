@@ -273,7 +273,7 @@
   </style>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/assets/css/site.css?v=66">
+<link rel="stylesheet" href="/assets/css/site.css?v=67">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="응가메이트">
@@ -310,6 +310,7 @@ posthog.init('phc_vCXzLCCFmhfLTks3Cn4ZNK99JiPnmcwByxnnhCApaVt7',{api_host:'https
         <div class="field" style="margin-top:12px;">
             <div class="radio-grid">
             <label class="radio-chip"><input type="checkbox" name="features" value="gauge" /><span>홈의 응가·쉬 게이지로 기록</span></label>
+            <label class="radio-chip"><input type="checkbox" name="features" value="meal_gauge" /><span>먹보 게이지로 밥 기록</span></label>
             <label class="radio-chip"><input type="checkbox" name="features" value="walk" /><span>산책 시작·끝내기로 기록</span></label>
             <label class="radio-chip"><input type="checkbox" name="features" value="plus" /><span>하단 + 버튼으로 기록</span></label>
             <label class="radio-chip"><input type="checkbox" name="features" value="widget" /><span>홈 화면 위젯</span></label>
@@ -401,6 +402,7 @@ posthog.init('phc_vCXzLCCFmhfLTks3Cn4ZNK99JiPnmcwByxnnhCApaVt7',{api_host:'https
         <div class="field" style="margin-top:12px;">
             <div class="radio-grid">
             <label class="radio-chip"><input type="radio" name="most_valued" value="gauge" required /><span>홈의 응가·쉬 게이지로 기록</span></label>
+            <label class="radio-chip"><input type="radio" name="most_valued" value="meal_gauge" /><span>먹보 게이지로 밥 기록</span></label>
             <label class="radio-chip"><input type="radio" name="most_valued" value="walk" /><span>산책 시작·끝내기로 기록</span></label>
             <label class="radio-chip"><input type="radio" name="most_valued" value="plus" /><span>하단 + 버튼으로 기록</span></label>
             <label class="radio-chip"><input type="radio" name="most_valued" value="widget" /><span>홈 화면 위젯</span></label>
@@ -419,7 +421,6 @@ posthog.init('phc_vCXzLCCFmhfLTks3Cn4ZNK99JiPnmcwByxnnhCApaVt7',{api_host:'https
         <p class="section-sub">여러 개 골라도 돼요</p>
         <div class="field" style="margin-top:12px;">
             <div class="radio-grid">
-            <label class="radio-chip"><input type="checkbox" name="wanted" value="meal" /><span>밥·간식 먹은 것 체크</span></label>
             <label class="radio-chip"><input type="checkbox" name="wanted" value="home_edit" /><span>홈 화면 편집 (보고 싶은 것만 배치)</span></label>
             <label class="radio-chip"><input type="checkbox" name="wanted" value="poop_map" /><span>똥 스팟 지도 (어디서 많이 쌌는지)</span></label>
             <label class="radio-chip"><input type="checkbox" name="wanted" value="family_score" /><span>가족 중 누가 강아지를 많이 챙겼는지 보기</span></label>
@@ -621,7 +622,7 @@ posthog.init('phc_vCXzLCCFmhfLTks3Cn4ZNK99JiPnmcwByxnnhCApaVt7',{api_host:'https
       }
     });
   </script>
-<script src="/assets/js/store-region.js?v=66" defer></script>
-<script src="/assets/js/site.js?v=66" defer></script>
+<script src="/assets/js/store-region.js?v=67" defer></script>
+<script src="/assets/js/site.js?v=67" defer></script>
 </body>
 </html>
