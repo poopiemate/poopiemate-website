@@ -43,6 +43,7 @@
 <!-- guides:ko -->
 글쓴이: Jin (응가메이트를 만든 개발자, 진도믹스 보호자). 모든 가이드는 일반 정보이며 수의사 진단을 대신하지 않아요.
 
+- [강아지가 케이크·초콜릿·포도를 먹었다면? 연말 위험 음식표와 바로 해야 할 일](https://poopiemate.com/holiday-toxic-foods/): 연말엔 집에 케이크, 초콜릿, 과일, 잡채, 전이 넘쳐요. 손님도 많고 식탁도 정신없어서, 강아지가 뭔가 주워 먹는 사고가 1년 중 가장 많은 때예요. (2026-12-08)
 - [겨울 제철음식, 강아지가 먹어도 될까? 고구마·귤·딸기·무·단호박 먹어도 되는 것 vs 안 되는 것](https://poopiemate.com/korean-winter-foods-for-dogs/): 겨울엔 집에 맛있는 게 많아요. 군고구마, 귤, 딸기, 김장김치까지. 옆에서 빤히 쳐다보면 하나 주고 싶어지죠. (2026-12-07)
 - [강아지가 배변 잘하는 장소는 따로 있다? 풀밭·푹신한 곳에서 잘 싸는 이유](https://poopiemate.com/dog-favorite-potty-spots/): 산책 나가면 꼭 싸는 자리가 있죠. 아스팔트 위에선 안 싸고, 풀밭이나 낙엽, 흙 위에 가서야 자리를 잡아요. 강아지는 왜 그 자리를 고를까요? (2026-12-06)
 - [강아지 목도리, 효과 있을까? 따뜻하게 해 줄 곳은 목이 아니라 여기예요](https://poopiemate.com/dog-scarf-warmth/): 겨울 산책길에 목도리 두른 강아지, 정말 귀엽죠. 사람은 목도리 하나로 확 따뜻해지는데, 강아지도 그럴까요? (2026-12-05)
@@ -130,6 +131,7 @@ Full English site: https://poopiemate.com/en/
 <!-- guides:en -->
 Written by Jin (developer of POOPIEMATE, Jindo-mix owner). Every guide is general information and does not replace a vet visit.
 
+- [What If Your Dog Ate Cake, Chocolate or Grapes? A Holiday Danger Food Chart and What to Do Right Away](https://poopiemate.com/en/holiday-toxic-foods/): Chocolate, grapes, raisins, xylitol, onions, macadamias and alcohol are dangerous for dogs. If yours ate any, call a vet right away, even with no symptoms. (2026-12-08)
 - [Can Dogs Eat Korean Winter Foods? Sweet Potato, Tangerines, Kimchi and What to Skip](https://poopiemate.com/en/korean-winter-foods-for-dogs/): Can dogs eat Korean winter foods? Cooked sweet potato, squash, tangerine and strawberries are fine in small amounts. Kimchi, sweet porridge and street snacks are not. (2026-12-07)
 - [Do Dogs Have Favorite Potty Spots? Why They Go on Grass and Soft Ground](https://poopiemate.com/en/dog-favorite-potty-spots/): Dogs pick potty spots that soak up pee, carry other dogs' scents, feel like the ground they learned on and feel safe. Here's why, plus tips for snowy days. (2026-12-06)
 - [Do Scarves Keep Dogs Warm? The Spot to Keep Warm Isn't the Neck](https://poopiemate.com/en/dog-scarf-warmth/): A scarf helps a dog only a little. Dogs lose heat through the belly, ears and paws, so a coat that covers the belly works far better. Plus scarf safety tips. (2026-12-06)
