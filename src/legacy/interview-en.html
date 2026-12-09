@@ -3,488 +3,466 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>POOPIEMATE 3-minute survey</title>
-  <meta name="description" content="We’d love to hear how you use POOPIEMATE. Pick a date and time that suits you and apply for a short interview in English.">
+  <title>POOPIEMATE 5-minute survey</title>
+  <meta name="description" content="Tell us how you use POOPIEMATE in a 15-question, 5-minute survey. If you’ve logged on 7 or more days, the coffee is on us.">
   <meta name="robots" content="noindex, nofollow">
-  <link rel="canonical" href="https://poopiemate.com/interview/">
+  <link rel="canonical" href="https://poopiemate.com/en/interview/">
   <link rel="icon" type="image/png" href="https://poopiemate.com/assets/favicon.png">
   <link rel="apple-touch-icon" href="https://poopiemate.com/assets/favicon.png">
   <meta name="theme-color" content="#18955A">
 
   <style>
-    @font-face { font-family:"NanumSquareNeo"; src:url("../assets/fonts/NanumSquareNeo-bRg.ttf") format("truetype"); font-weight:400 600; font-style:normal; font-display:swap; }
-    @font-face { font-family:"NanumSquareNeo"; src:url("../assets/fonts/NanumSquareNeo-cBd.ttf") format("truetype"); font-weight:700 900; font-style:normal; font-display:swap; }
-
-    :root {
-      --bg: #ebf7f2;
-      --ink: #1d1f1f;
-      --muted: #56655c;
-      --green: #18955a;
-      --green-dark: #0e7041;
-      --green-light: #e5f8f0;
-      --pink: #e88add;
-      --pink-dark: #c865bc;
-      --pink-light: #fdeafa;
-      --line: #d8ebe3;
-      --card: #ffffff;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      background: var(--bg);
-      color: var(--ink);
-      font-family: "NanumSquareNeo", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-      line-height: 1.7;
-    }
-
-    a { color: var(--green-dark); }
-
-    header, main, footer {
-      max-width: 640px;
+    /* 5분 설문 v2 (2026-12-09) — 캔버스 「Survey」 시안 그대로. 색·글꼴은 site.css 토큰.
+       site.css의 main.iv 규칙보다 구체적인 main.iv .sv… 규칙으로 겉모양을 정한다 (site.css는 고치지 않는다). */
+    html:root { scroll-padding-top: calc(var(--header-h) + 76px); scroll-padding-bottom: 100px; }
+    main.iv .sv {
+      --sv-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+      max-width: 560px;
       margin: 0 auto;
-      padding: 0 24px;
+    }
+    main.iv .sv-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    main.iv .sv [hidden] { display: none !important; }
+
+    /* 머리 — 편지 든 응댕이, 인사, 사은품 */
+    main.iv .sv-intro { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 0 0 20px; }
+    main.iv .sv-intro img { width: 120px; height: auto; }
+    main.iv .sv-lede { margin: 0; font-size: 16px; line-height: 1.7; color: var(--fg-2); }
+    main.iv .sv-lede strong { color: var(--fg); font-weight: 700; }
+    main.iv .sv-gift { margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--cream); font-size: 14px; font-weight: 600; line-height: 1.5; color: #7A5600; }
+    main.iv .sv-note { margin: 0; font-size: 13px; color: var(--fg-3); }
+
+    /* 진행 단계 — 헤더 바로 아래에 붙는다 */
+    main.iv .sv-progress { position: sticky; top: var(--header-h); z-index: 20; display: flex; flex-direction: column; gap: 10px; padding: 12px 0 16px; background: var(--base); }
+    main.iv .sv-bars { display: flex; gap: 6px; }
+    main.iv .sv-bars i { flex: 3; height: 6px; border-radius: 999px; background: var(--line); transition: background-color .25s ease; }
+    main.iv .sv-bars i:nth-child(2) { flex: 9; }
+    main.iv .sv-bars i[data-state="current"] { background: #7ACFAC; }
+    main.iv .sv-bars i[data-state="done"] { background: var(--brand); }
+    main.iv .sv-steps { display: flex; justify-content: space-between; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 13px; font-weight: 600; }
+    main.iv .sv-steps a { display: inline-block; min-height: 24px; padding: 2px 0; color: var(--fg-3); text-decoration: none; }
+    main.iv .sv-steps a[data-state="current"], main.iv .sv-steps a[data-state="done"] { color: var(--brand-text); }
+
+    /* 단계와 문항 */
+    main.iv .sv-stage { padding-top: 24px; }
+    main.iv .sv-stage + .sv-stage { padding-top: 40px; }
+    main.iv .sv-stage > h2, main.iv .sv-giftbox > h2 { margin: 0; font-family: var(--font-title); font-size: 20px; font-weight: 800; line-height: 1.4; color: var(--fg); }
+    main.iv .sv-q { display: flex; flex-direction: column; gap: 14px; min-width: 0; margin: 0; padding: 30px 0; border: 0; border-top: 1px solid var(--surface); }
+    /* float을 준 legend는 테두리에 걸리지 않고 첫 줄 제목처럼 흐른다. 굵기는 사이트 질문 제목과 같은 800(나눔스퀘어 네오 ExtraBold) */
+    main.iv .sv-qt { float: left; display: flex; align-items: flex-start; gap: 10px; width: 100%; margin: 0; padding: 0; font-family: var(--font-title); font-size: 18px; font-weight: 800; line-height: 1.45; letter-spacing: -0.02em; color: var(--fg); }
+    main.iv .sv-qn { flex: none; display: flex; align-items: center; justify-content: center; min-width: 28px; height: 28px; padding: 0 6px; border-radius: 9px; background: var(--surface); font-size: 14px; color: var(--fg-2); }
+    main.iv .sv-tag { margin-left: 6px; padding: 2px 6px; border-radius: 6px; background: var(--surface); font-family: "Pretendard Variable", Pretendard, -apple-system, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0; color: var(--fg-2); vertical-align: 2px; white-space: nowrap; }
+    main.iv .sv-sub { margin: -6px 0 0 38px; font-size: 14px; line-height: 1.5; color: var(--fg-3); }
+
+    /* 보기 칩 — 회색, 고르면 연초록 + 체크 */
+    main.iv .sv-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    main.iv .sv-chip, main.iv .sv-cell { position: relative; display: inline-flex; }
+    main.iv .sv-chip input, main.iv .sv-cell input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    main.iv .sv-chip span { display: inline-flex; align-items: center; gap: 6px; padding: 11px 15px; border-radius: 14px; background: var(--surface); font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--fg); transition: background-color .15s ease, color .15s ease; }
+    main.iv .sv-chip span::before, main.iv .sv-cell span::before { content: ""; display: none; flex: none; width: 16px; height: 16px; background: currentColor; -webkit-mask: var(--sv-check) no-repeat center / contain; mask: var(--sv-check) no-repeat center / contain; }
+    main.iv .sv-chip input:checked + span { background: var(--brand-subtle); color: var(--brand-deep); }
+    main.iv .sv-chip input:checked + span::before, main.iv .sv-cell input:checked + span::before { display: block; }
+    main.iv .sv-chip input:focus-visible + span, main.iv .sv-cell input:focus-visible + span { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+    /* 새 기능 만족도 — 기능마다 한 줄, 네 칸 중 하나 */
+    main.iv .sv-rate { display: flex; flex-direction: column; gap: 10px; }
+    main.iv .sv-rate-head, main.iv .sv-rate-row { display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr)); gap: 6px; align-items: center; }
+    main.iv .sv-rate-head { font-size: 12px; line-height: 1.3; color: var(--fg-3); text-align: center; }
+    main.iv .sv-rate-row > span, main.iv .sv-rate-head span { -webkit-hyphens: auto; hyphens: auto; }  /* 좁은 칸의 긴 영어 낱말(achievements)은 하이픈으로 */
+    main.iv .sv-rate-row > span { font-size: 14px; font-weight: 600; line-height: 1.35; }
+    main.iv .sv-cell { display: block; height: 38px; }
+    main.iv .sv-cell span { display: flex; align-items: center; justify-content: center; height: 100%; border-radius: 10px; background: var(--surface); color: var(--on-color); transition: background-color .15s ease; }
+    main.iv .sv-cell span::before { width: 18px; height: 18px; }
+    main.iv .sv-cell input:checked + span { background: var(--brand); }
+
+    /* 추천 0–10 */
+    main.iv .sv-nps { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 4px; }
+    main.iv .sv-nps .sv-cell { height: 40px; }
+    main.iv .sv-nps .sv-cell span { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--fg); }
+    main.iv .sv-nps .sv-cell span::before { content: none; }
+    main.iv .sv-nps .sv-cell input:checked + span { color: var(--on-color); }
+    main.iv .sv-ends { display: flex; justify-content: space-between; margin-top: -6px; font-size: 13px; color: var(--fg-3); }
+
+    @media (hover: hover) {
+      main.iv .sv-chip input:not(:checked):hover + span, main.iv .sv-cell input:not(:checked):hover + span { background: var(--line); }
     }
 
-    header { padding-top: 28px; padding-bottom: 8px; }
+    /* 입력 칸 — 쉴 때는 회색, 입력하는 동안 흰 바탕 + 초록 테두리, 틀리면 빨간 테두리 (앱 FieldBox와 같은 규칙) */
+    main.iv .sv .sv-field { width: 100%; padding: 15px 16px; border: 1.5px solid transparent; border-radius: 14px; background-color: var(--surface); box-shadow: none; font: inherit; font-size: 16px; line-height: 1.5; color: var(--fg); transition: background-color .15s ease, border-color .15s ease; }
+    main.iv .sv .sv-field::placeholder { color: var(--fg-3); opacity: 1; }
+    main.iv .sv .sv-field:focus { outline: none; border-color: var(--brand); background-color: var(--base); box-shadow: 0 0 0 3px rgba(24, 149, 90, 0.16); }
+    main.iv .sv .sv-field:user-invalid { border-color: #C62828; }
+    main.iv .sv textarea.sv-field { min-height: 132px; resize: vertical; line-height: 1.6; }
+    main.iv .sv select.sv-field { height: 54px; padding: 0 44px 0 16px; cursor: pointer; }
+    main.iv .sv-count { align-self: flex-end; margin: -6px 0 0; font-size: 13px; color: var(--fg-3); font-variant-numeric: tabular-nums; }
+    main.iv .sv-count.ok { color: var(--brand-text); }
 
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      text-decoration: none;
-      font-weight: 800;
-      color: var(--green-dark);
-      font-size: 18px;
+    /* 기프티콘 받을 곳 */
+    main.iv .sv-giftbox { display: flex; flex-direction: column; gap: 18px; padding: 32px 0 8px; border-top: 1px solid var(--surface); }
+    main.iv .sv-giftbox > p { margin: -10px 0 0; font-size: 14px; line-height: 1.6; color: var(--fg-3); }
+    main.iv .sv-label { display: block; margin: 0 0 8px; font-family: var(--font-title); font-size: 15px; font-weight: 800; color: var(--fg); }
+    main.iv .sv-hint { margin: 6px 0 0; font-size: 13px; line-height: 1.55; color: var(--fg-3); }
+    main.iv .sv-hint.pink { color: var(--pink-text); font-weight: 700; }
+    main.iv .sv-consent { padding: 16px; border-radius: 16px; background: var(--surface-soft); font-size: 13px; line-height: 1.6; color: var(--fg-2); }
+    main.iv .sv-consent dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; }
+    main.iv .sv-consent dt { font-weight: 700; color: var(--fg); white-space: nowrap; }
+    main.iv .sv-consent dd { margin: 0; }
+    main.iv .sv-consent p { margin: 10px 0 0; color: var(--fg-2); }
+    /* 체크박스 — 앱 Checkbox와 같게: 18px, 켜면 검정 + 흰 체크 */
+    main.iv .sv-check { display: flex; align-items: flex-start; gap: 10px; margin-top: 12px; padding: 4px 2px; font-size: 14px; font-weight: 600; line-height: 1.5; color: var(--fg-2); cursor: pointer; }
+    main.iv .sv-check input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; border: 1.5px solid var(--line-strong); border-radius: 5px; background: var(--base) no-repeat center / 13px; -webkit-appearance: none; appearance: none; cursor: pointer; }
+    main.iv .sv-check input:checked { border-color: var(--fg); background-color: var(--fg); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+    main.iv .sv-check input:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+    main.iv .sv-check:has(input:checked) { color: var(--fg); }
+
+    /* 보내기 — 화면 아래에 붙어 있다 */
+    main.iv .sv-actions { position: sticky; bottom: 0; z-index: 10; margin-top: 8px; padding: 16px 0 calc(8px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(rgba(255, 255, 255, 0), var(--base) 30%); }
+    main.iv .sv-submit { display: flex; align-items: center; justify-content: center; width: 100%; height: 58px; border: 0; border-radius: 18px; background: var(--fg); font-family: var(--font-title); font-size: 17px; font-weight: 700; color: var(--on-color); cursor: pointer; transition: background-color .15s ease, opacity .15s ease; }
+    main.iv .sv-submit:hover { background: #333D4B; }
+    main.iv .sv-submit:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+    main.iv .sv-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+    main.iv .sv-status { margin: 8px 0 0; text-align: center; font-size: 13.5px; color: var(--fg-2); }
+    main.iv .sv-status:empty { display: none; }
+    main.iv .sv-status.error { color: #C62828; font-weight: 700; }
+    main.iv .sv-fallback { margin: 8px 0 0; padding: 14px 16px; border-radius: 14px; background: var(--pink-tag); font-size: 13px; line-height: 1.6; color: var(--fg); }
+    main.iv .sv-fallback a { color: var(--pink-text); }
+    main.iv .sv-fallback button { display: block; margin-top: 8px; padding: 6px 14px; border: 1.5px solid var(--poop); border-radius: 999px; background: var(--base); font-size: 13px; font-weight: 700; color: var(--pink-text); }
+
+    main.iv .thanks { padding: 48px 8px; text-align: center; }
+    main.iv .thanks p { color: var(--fg-2); }
+
+    @media (max-width: 400px) {
+      main.iv .sv-qt { font-size: 17px; }
+      main.iv .sv-chip span { padding: 10px 13px; font-size: 14.5px; }
     }
-
-    .lede {
-      font-size: 16.5px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 20px 22px;
-      margin: 20px 0 28px;
-    }
-
-    .lede strong { color: var(--ink); }
-
-    h1 {
-      font-size: clamp(24px, 4vw, 30px);
-      font-weight: 900;
-      margin: 18px 0 6px;
-      line-height: 1.35;
-      word-break: keep-all;
-    }
-
-    h2 {
-      font-size: 18px;
-      font-weight: 800;
-      margin: 0 0 4px;
-      color: var(--green-dark);
-    }
-
-    .section-sub { color: var(--muted); font-size: 13.5px; margin: 0 0 16px; }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 22px;
-      margin-bottom: 16px;
-    }
-
-    .required-tag {
-      font-size: 11px;
-      font-weight: 800;
-      color: #fff;
-      background: var(--pink);
-      border-radius: 999px;
-      padding: 2px 9px;
-      letter-spacing: 0.02em;
-      vertical-align: middle;
-    }
-
-    .optional-tag {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--muted);
-      border: 1.5px solid var(--line);
-      border-radius: 999px;
-      padding: 1px 9px;
-      letter-spacing: 0.02em;
-      vertical-align: middle;
-    }
-
-    .field { margin-bottom: 16px; }
-    .field:last-child { margin-bottom: 0; }
-
-    label.field-label {
-      display: block;
-      font-weight: 700;
-      font-size: 14.5px;
-      color: var(--ink);
-      margin-bottom: 6px;
-    }
-
-    .hint { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
-    .hint ul { margin: 4px 0 0; padding-left: 18px; }
-
-    input[type="text"],
-    input[type="tel"],
-    input[type="date"],
-    textarea {
-      width: 100%;
-      font: inherit;
-      color: var(--ink);
-      background: #fff;
-      border: 1.5px solid var(--line);
-      border-radius: 12px;
-      padding: 12px 14px;
-      transition: border-color 180ms ease, box-shadow 180ms ease;
-    }
-
-    textarea { min-height: 74px; resize: vertical; }
-    .char-count { font-size: 13px; color: var(--muted); margin: 6px 0 0; text-align: right; font-variant-numeric: tabular-nums; }
-    .char-count.ok { color: var(--ink); }
-
-    input:focus-visible, textarea:focus-visible {
-      outline: none;
-      border-color: var(--green);
-      box-shadow: 0 0 0 3px rgba(24, 149, 90, 0.16);
-    }
-
-    .radio-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .radio-chip { position: relative; }
-    .radio-chip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; margin: 0; }
-
-    .radio-chip span {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      border: 1.5px solid var(--line);
-      background: #fff;
-      border-radius: 12px;
-      padding: 10px 8px;
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 1.35;
-      color: var(--muted);
-      transition: all 180ms ease;
-      cursor: pointer;
-    }
-
-    .radio-chip .badge {
-      position: absolute;
-      top: -10px;
-      right: -6px;
-      font-size: 10.5px;
-      font-weight: 800;
-      white-space: nowrap;
-      color: #92400e;
-      background: #fef3c7;
-      border: 1px solid #fde68a;
-      border-radius: 999px;
-      padding: 2px 8px;
-      box-shadow: 0 2px 4px rgba(29, 31, 31, 0.15);
-    }
-
-    .radio-chip input:checked + span { border-color: transparent; background: var(--green); color: #fff; }
-    .radio-chip input:focus-visible + span { outline: 2px solid var(--green); outline-offset: 2px; }
-
-    .consent-box {
-      background: var(--green-light);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 16px;
-      font-size: 13px;
-      color: var(--ink);
-    }
-
-    .consent-box dl { margin: 10px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; }
-    .consent-box dt { font-weight: 700; color: var(--ink); white-space: nowrap; }
-    .consent-box dd { margin: 0; color: var(--muted); }
-
-    .consent-check {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      margin-top: 14px;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 14px;
-      color: var(--ink);
-    }
-
-    .consent-check input {
-      width: 19px; height: 19px; margin-top: 1px;
-      accent-color: var(--green); cursor: pointer; flex: none;
-    }
-
-    .cta {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      text-align: center;
-      background: var(--green);
-      color: #fff;
-      font: inherit;
-      font-weight: 800;
-      font-size: 16px;
-      padding: 16px;
-      border-radius: 999px;
-      border: none;
-      cursor: pointer;
-      transition: background 150ms ease, opacity 150ms ease;
-    }
-
-    .cta:hover { background: var(--green-dark); }
-    .cta:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    .form-actions { margin: 24px 0; }
-
-    .status-msg { text-align: center; font-size: 13.5px; color: var(--muted); margin-top: 10px; min-height: 18px; }
-    .status-msg.error { color: #c62828; font-weight: 700; }
-
-    .fallback {
-      display: none;
-      margin-top: 14px;
-      background: var(--pink-light);
-      border: 1px solid #f9e0f6;
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 13px;
-      color: var(--ink);
-    }
-    .fallback.show { display: block; }
-    .fallback button {
-      margin-top: 8px;
-      font: inherit;
-      font-weight: 700;
-      font-size: 13px;
-      color: var(--pink-dark);
-      background: #fff;
-      border: 1.5px solid var(--pink);
-      border-radius: 999px;
-      padding: 6px 14px;
-      cursor: pointer;
-    }
-
-    .thanks { text-align: center; padding: 48px 8px; }
-    .thanks h2 { color: var(--ink); font-size: 22px; margin-bottom: 10px; }
-    .thanks p { color: var(--muted); }
-
-    footer { padding: 24px 24px 48px; color: var(--muted); font-size: 13px; }
-    footer a { color: var(--muted); }
-
-    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    @media (prefers-reduced-motion: reduce) { main.iv .sv * { transition: none !important; } }
   </style>
 </head>
 <body>
   <header><a class="brand" href="https://poopiemate.com/">POOPIEMATE</a></header>
 
   <main>
-    <h1>Hi, I’m Jin. I make POOPIEMATE</h1>
-    <p class="lede">
-      I live with a white Jindo mix. My husband and I both work, and we could never keep track of who took her out, so I built this app as a hobby. Seeing you use it every day means a lot. Tell us how you use it in this <strong>3-minute survey</strong> and we’ll send you a <strong>Starbucks coffee</strong> as a thank-you!<br><br>The gift is for people who have <strong>logged on 7 or more days</strong>. We check your logs in the app using the account name and dog name you give us.
-    </p>
+    <div class="sv">
+      <div class="sv-intro">
+        <img src="/assets/img/mascot/letter.webp" alt="Poochie holding a letter" width="403" height="405">
+        <h1>Hi, I’m Jin.<br>I make POOPIEMATE</h1>
+        <p class="sv-lede">I live with a white Jindo mix. My husband and I both work, and we could never keep track of who took her out, so I built this app as a hobby. Seeing you use it every day means a lot. POOPIEMATE now has meals, photos, the poop map and live walks, and I’d love to hear how you actually use them, so I rebuilt the survey. It’s <strong>15 questions and takes about 5 minutes</strong>.</p>
+        <p class="sv-gift">If you’ve <strong>logged on 7 or more days</strong>, we’ll send you a <strong>Starbucks coffee</strong> as a thank-you</p>
+        <p class="sv-note">Please answer every question that isn’t marked ‘Optional’.</p>
+      </div>
 
-    <form id="interview-form">
-      <section class="card">
-        <h2>Which features do you use often? <span class="required-tag">Required</span></h2>
-        <p class="section-sub">Pick as many as you like</p>
-        <div class="field" style="margin-top:12px;">
-            <div class="radio-grid">
-            <label class="radio-chip"><input type="checkbox" name="features" value="gauge" /><span>Logging with the poop/pee gauges on Home</span></label>
-            <label class="radio-chip"><input type="checkbox" name="features" value="meal_gauge" /><span>Logging meals with the Hungry gauge</span></label>
-            <label class="radio-chip"><input type="checkbox" name="features" value="walk" /><span>Logging by starting and ending a walk</span></label>
-            <label class="radio-chip"><input type="checkbox" name="features" value="plus" /><span>Logging with the + button</span></label>
-            <label class="radio-chip"><input type="checkbox" name="features" value="widget" /><span>Home screen widget</span></label>
-            <label class="radio-chip"><input type="checkbox" name="features" value="records" /><span>Browsing past logs in the Records tab</span></label>
-            <label class="radio-chip"><input type="checkbox" name="features" value="family_alert" /><span>Alerts when family logs something</span></label>
-            <label class="radio-chip"><input type="checkbox" name="features" value="care_request" /><span>Care requests (ask family to walk, poop, pee)</span></label>
-            <label class="radio-chip"><input type="checkbox" name="features" value="walk_safety" /><span>Walk safety and weather</span></label>
-            <label class="radio-chip"><input type="checkbox" name="features" value="gauge_alert" /><span>Poop/pee gauge alerts</span></label>
-            <label class="radio-chip"><input type="checkbox" name="features" value="walk_routine" /><span>Walk routine reminders</span></label>
+      <form id="interview-form" class="sv-form" novalidate>
+        <nav class="sv-progress" aria-label="Survey steps">
+          <div class="sv-bars" aria-hidden="true"><i></i><i></i><i></i></div>
+          <ol class="sv-steps">
+            <li><a href="#sv-stage-1">1 Your home<span class="sv-sr"></span></a></li>
+            <li><a href="#sv-stage-2">2 How you use it<span class="sv-sr"></span></a></li>
+            <li><a href="#sv-stage-3">3 A few words<span class="sv-sr"></span></a></li>
+          </ol>
+        </nav>
+
+        <!-- 1단계 · 우리 집 -->
+        <section class="sv-stage" id="sv-stage-1" aria-labelledby="sv-stage-1-h">
+          <h2 id="sv-stage-1-h">1 · Your home</h2>
+
+          <fieldset class="sv-q" data-req>
+            <legend class="sv-qt"><span class="sv-qn">1</span><span>Where does your dog usually poop and pee?</span></legend>
+            <div class="sv-chips">
+              <label class="sv-chip"><input type="radio" name="potty" value="outdoor" required><span>Outdoors only</span></label>
+              <label class="sv-chip"><input type="radio" name="potty" value="indoor"><span>Indoors only</span></label>
+              <label class="sv-chip"><input type="radio" name="potty" value="both"><span>Both</span></label>
             </div>
-        </div>
-      </section>
+          </fieldset>
 
-      <section class="card">
-        <h2>Why do you use POOPIEMATE? <span class="required-tag">Required</span></h2>
-        <p class="section-sub">Pick as many as you like</p>
-        <div class="field" style="margin-top:12px;">
-            <div class="radio-grid">
-            <label class="radio-chip"><input type="checkbox" name="reasons" value="family_logged" /><span>To see whether someone in the family already logged it</span></label>
-            <label class="radio-chip"><input type="checkbox" name="reasons" value="last_time" /><span>To see when the dog last went (gauges)</span></label>
-            <label class="radio-chip"><input type="checkbox" name="reasons" value="ask_family" /><span>To ask family to walk or take the dog out</span></label>
-            <label class="radio-chip"><input type="checkbox" name="reasons" value="safety" /><span>To check walk safety and weather before going out</span></label>
-            <label class="radio-chip"><input type="checkbox" name="reasons" value="health" /><span>To keep a record of health changes (diarrhea, hard stool)</span></label>
-            <label class="radio-chip"><input type="checkbox" name="reasons" value="goals" /><span>To hit the daily goals (poops, pees, walks)</span></label>
-            <label class="radio-chip"><input type="checkbox" name="reasons" value="vet" /><span>To show the vet</span></label>
-            <label class="radio-chip"><input type="checkbox" name="reasons" value="fun" /><span>Because logging is fun (sounds, Poochie)</span></label>
+          <fieldset class="sv-q" data-req>
+            <legend class="sv-qt"><span class="sv-qn">2</span><span>Who usually does the logging?</span></legend>
+            <div class="sv-chips">
+              <label class="sv-chip"><input type="radio" name="who" value="me" required><span>Mostly me</span></label>
+              <label class="sv-chip"><input type="radio" name="who" value="turns"><span>We take turns</span></label>
+              <label class="sv-chip"><input type="radio" name="who" value="everyone"><span>Everyone, whenever</span></label>
             </div>
-            <input type="text" name="reasons_other" placeholder="Other: Tell us" style="margin-top:10px;" />
-        </div>
-      </section>
+          </fieldset>
 
-      <section class="card">
-        <h2>Where does your dog usually go? <span class="required-tag">Required</span></h2>
-        <div class="field" style="margin-top:12px;">
-            <div class="radio-grid">
-            <label class="radio-chip"><input type="radio" name="potty" value="outdoor" required /><span>Outdoors only</span></label>
-            <label class="radio-chip"><input type="radio" name="potty" value="indoor" /><span>Indoors only</span></label>
-            <label class="radio-chip"><input type="radio" name="potty" value="both" /><span>Both</span></label>
+          <fieldset class="sv-q" data-req data-pick-one="before_app">
+            <legend class="sv-qt"><span class="sv-qn">3</span><span>How did you keep track before POOPIEMATE?</span></legend>
+            <p class="sv-sub">Pick as many as you like</p>
+            <div class="sv-chips">
+              <label class="sv-chip"><input type="checkbox" name="before_app" value="family_chat"><span>Family group chat</span></label>
+              <label class="sv-chip"><input type="checkbox" name="before_app" value="phone_call"><span>Calling to ask</span></label>
+              <label class="sv-chip"><input type="checkbox" name="before_app" value="memo_app"><span>A notes app</span></label>
+              <label class="sv-chip"><input type="checkbox" name="before_app" value="paper"><span>Paper or a whiteboard</span></label>
+              <label class="sv-chip"><input type="checkbox" name="before_app" value="other_app"><span>Another tracking app</span></label>
+              <label class="sv-chip"><input type="checkbox" name="before_app" value="none"><span>We didn’t keep track</span></label>
             </div>
-        </div>
-      </section>
+          </fieldset>
+        </section>
 
-      <section class="card">
-        <h2>How did you hear about POOPIEMATE? <span class="required-tag">Required</span></h2>
-        <div class="field" style="margin-top:12px;">
-            <div class="radio-grid">
-            <label class="radio-chip"><input type="radio" name="acquisition" value="store" required /><span>Searching the App Store or Google Play</span></label>
-            <label class="radio-chip"><input type="radio" name="acquisition" value="search" /><span>Google search or a blog</span></label>
-            <label class="radio-chip"><input type="radio" name="acquisition" value="instagram" /><span>Instagram</span></label>
-            <label class="radio-chip"><input type="radio" name="acquisition" value="threads" /><span>Threads</span></label>
-            <label class="radio-chip"><input type="radio" name="acquisition" value="community" /><span>A dog forum or community</span></label>
-            <label class="radio-chip"><input type="radio" name="acquisition" value="friend" /><span>A friend or family member</span></label>
-            <label class="radio-chip"><input type="radio" name="acquisition" value="invite" /><span>A family invite code</span></label>
-            <label class="radio-chip"><input type="radio" name="acquisition" value="other" /><span>Other</span></label>
+        <!-- 2단계 · 이렇게 써요 -->
+        <section class="sv-stage" id="sv-stage-2" aria-labelledby="sv-stage-2-h">
+          <h2 id="sv-stage-2-h">2 · How you use it</h2>
+
+          <fieldset class="sv-q" data-req data-pick-one="features">
+            <legend class="sv-qt"><span class="sv-qn">4</span><span>Pick every feature you use often</span></legend>
+            <p class="sv-sub">Pick as many as you like</p>
+            <div class="sv-chips">
+              <label class="sv-chip"><input type="checkbox" name="features" value="gauge"><span>Poop &amp; pee gauges</span></label>
+              <label class="sv-chip"><input type="checkbox" name="features" value="meal_gauge"><span>Meals, treats, drinks &amp; meds</span></label>
+              <label class="sv-chip"><input type="checkbox" name="features" value="walk"><span>Walk logs</span></label>
+              <label class="sv-chip"><input type="checkbox" name="features" value="photo"><span>Photo logs</span></label>
+              <label class="sv-chip"><input type="checkbox" name="features" value="poop_map"><span>Poop map</span></label>
+              <label class="sv-chip"><input type="checkbox" name="features" value="live_walk"><span>Family’s live walk location</span></label>
+              <label class="sv-chip"><input type="checkbox" name="features" value="walk_receipt"><span>Walk receipt</span></label>
+              <label class="sv-chip"><input type="checkbox" name="features" value="shake"><span>Shake to start a walk</span></label>
+              <label class="sv-chip"><input type="checkbox" name="features" value="widget"><span>Home screen widget</span></label>
+              <label class="sv-chip"><input type="checkbox" name="features" value="home_edit"><span>Edit Home</span></label>
+              <label class="sv-chip"><input type="checkbox" name="features" value="family_alert"><span>Family alerts</span></label>
+              <label class="sv-chip"><input type="checkbox" name="features" value="care_request"><span>Care requests &amp; hearts</span></label>
+              <label class="sv-chip"><input type="checkbox" name="features" value="walk_safety"><span>Walk safety &amp; rain alerts</span></label>
+              <label class="sv-chip"><input type="checkbox" name="features" value="rhythm"><span>Rhythm report</span></label>
+              <label class="sv-chip"><input type="checkbox" name="features" value="badges"><span>Check-ins &amp; achievements</span></label>
             </div>
-            <input type="text" name="acquisition_other" placeholder="Other: tell us" style="margin-top:10px;" />
-        </div>
-      </section>
+          </fieldset>
 
-      <section class="card">
-        <h2>Who usually logs? <span class="required-tag">Required</span></h2>
-        <div class="field" style="margin-top:12px;">
-            <div class="radio-grid">
-            <label class="radio-chip"><input type="radio" name="who" value="me" required /><span>Just me</span></label>
-            <label class="radio-chip"><input type="radio" name="who" value="turns" /><span>We take turns</span></label>
-            <label class="radio-chip"><input type="radio" name="who" value="family" /><span>Mostly my family</span></label>
+          <fieldset class="sv-q" data-req data-pick-one="reasons">
+            <legend class="sv-qt"><span class="sv-qn">5</span><span>Why do you use POOPIEMATE?</span></legend>
+            <p class="sv-sub">Pick as many as you like</p>
+            <div class="sv-chips">
+              <label class="sv-chip"><input type="checkbox" name="reasons" value="family_logged"><span>To see if family already logged it</span></label>
+              <label class="sv-chip"><input type="checkbox" name="reasons" value="last_time"><span>When the dog last pooped or peed</span></label>
+              <label class="sv-chip"><input type="checkbox" name="reasons" value="skip_asking"><span>Asking the family is a hassle</span></label>
+              <label class="sv-chip"><input type="checkbox" name="reasons" value="safety"><span>Whether the weather’s OK for a walk</span></label>
+              <label class="sv-chip"><input type="checkbox" name="reasons" value="health"><span>Keeping an eye on health</span></label>
+              <label class="sv-chip"><input type="checkbox" name="reasons" value="goals"><span>The fun of hitting goals</span></label>
+              <label class="sv-chip"><input type="checkbox" name="reasons" value="vet"><span>To show the vet</span></label>
+              <label class="sv-chip"><input type="checkbox" name="reasons" value="photos"><span>To keep photos</span></label>
+              <label class="sv-chip"><input type="checkbox" name="reasons" value="poop_spots"><span>To see where the dog went</span></label>
+              <label class="sv-chip"><input type="checkbox" name="reasons" value="meal_amount"><span>Keeping track of how much they eat</span></label>
+              <label class="sv-chip"><input type="checkbox" name="reasons" value="other"><span>Other</span></label>
             </div>
-        </div>
-      </section>
+            <input type="text" class="sv-field" name="reasons_other" maxlength="200" placeholder="Other: tell us" aria-label="Other reason: tell us" hidden disabled>
+          </fieldset>
 
-      <section class="card">
-        <h2>Any features you didn’t know existed? <span class="optional-tag">Optional</span></h2>
-        <p class="section-sub">Pick as many as you like</p>
-        <div class="field" style="margin-top:12px;">
-            <div class="radio-grid">
-            <label class="radio-chip"><input type="checkbox" name="unknown" value="widget" /><span>Home screen widget</span></label>
-            <label class="radio-chip"><input type="checkbox" name="unknown" value="care_request" /><span>Care requests</span></label>
-            <label class="radio-chip"><input type="checkbox" name="unknown" value="walk_safety" /><span>Walk safety</span></label>
-            <label class="radio-chip"><input type="checkbox" name="unknown" value="shake" /><span>Shake to start a walk</span></label>
-            <label class="radio-chip"><input type="checkbox" name="unknown" value="like" /><span>Liking a log</span></label>
-            <label class="radio-chip"><input type="checkbox" name="unknown" value="invite" /><span>Family invite code</span></label>
-            <label class="radio-chip"><input type="checkbox" name="unknown" value="all_known" /><span>I knew all of them</span></label>
+          <fieldset class="sv-q" data-req>
+            <legend class="sv-qt"><span class="sv-qn">6</span><span>How often do you open the app?</span></legend>
+            <div class="sv-chips">
+              <label class="sv-chip"><input type="radio" name="open_freq" value="several_daily" required><span>Several times a day</span></label>
+              <label class="sv-chip"><input type="radio" name="open_freq" value="daily"><span>Once a day</span></label>
+              <label class="sv-chip"><input type="radio" name="open_freq" value="few_days"><span>Every few days</span></label>
+              <label class="sv-chip"><input type="radio" name="open_freq" value="rarely"><span>Hardly ever</span></label>
             </div>
-        </div>
-      </section>
+          </fieldset>
 
-      <section class="card">
-        <h2>Which one feature would you miss most? <span class="required-tag">Required</span></h2>
-        <div class="field" style="margin-top:12px;">
-            <div class="radio-grid">
-            <label class="radio-chip"><input type="radio" name="most_valued" value="gauge" required /><span>Logging with the poop/pee gauges on Home</span></label>
-            <label class="radio-chip"><input type="radio" name="most_valued" value="meal_gauge" /><span>Logging meals with the Hungry gauge</span></label>
-            <label class="radio-chip"><input type="radio" name="most_valued" value="walk" /><span>Logging by starting and ending a walk</span></label>
-            <label class="radio-chip"><input type="radio" name="most_valued" value="plus" /><span>Logging with the + button</span></label>
-            <label class="radio-chip"><input type="radio" name="most_valued" value="widget" /><span>Home screen widget</span></label>
-            <label class="radio-chip"><input type="radio" name="most_valued" value="records" /><span>Browsing past logs in the Records tab</span></label>
-            <label class="radio-chip"><input type="radio" name="most_valued" value="family_alert" /><span>Alerts when family logs something</span></label>
-            <label class="radio-chip"><input type="radio" name="most_valued" value="care_request" /><span>Care requests (ask family to walk, poop, pee)</span></label>
-            <label class="radio-chip"><input type="radio" name="most_valued" value="walk_safety" /><span>Walk safety and weather</span></label>
-            <label class="radio-chip"><input type="radio" name="most_valued" value="gauge_alert" /><span>Poop/pee gauge alerts</span></label>
-            <label class="radio-chip"><input type="radio" name="most_valued" value="walk_routine" /><span>Walk routine reminders</span></label>
+          <fieldset class="sv-q" data-req data-pick-one="forget_moments">
+            <legend class="sv-qt"><span class="sv-qn">7</span><span>When do you usually forget to log?</span></legend>
+            <p class="sv-sub">Pick as many as you like</p>
+            <div class="sv-chips">
+              <label class="sv-chip"><input type="checkbox" name="forget_moments" value="hands_full"><span>On a walk with my hands full</span></label>
+              <label class="sv-chip"><input type="checkbox" name="forget_moments" value="morning_rush"><span>Rushing to get ready for work</span></label>
+              <label class="sv-chip"><input type="checkbox" name="forget_moments" value="late_night"><span>Late at night</span></label>
+              <label class="sv-chip"><input type="checkbox" name="forget_moments" value="family_unsure"><span>Not sure if family already did</span></label>
+              <label class="sv-chip"><input type="checkbox" name="forget_moments" value="rarely"><span>I rarely forget</span></label>
             </div>
-        </div>
-      </section>
+          </fieldset>
 
-      <section class="card">
-        <h2>What would you like us to add? <span class="optional-tag">Optional</span></h2>
-        <p class="section-sub">Pick as many as you like</p>
-        <div class="field" style="margin-top:12px;">
-            <div class="radio-grid">
-            <label class="radio-chip"><input type="checkbox" name="wanted" value="home_edit" /><span>Customizing the Home screen</span></label>
-            <label class="radio-chip"><input type="checkbox" name="wanted" value="poop_map" /><span>Poop-spot map (where the dog goes most)</span></label>
-            <label class="radio-chip"><input type="checkbox" name="wanted" value="family_score" /><span>Seeing who in the family cares for the dog most</span></label>
-            <label class="radio-chip"><input type="checkbox" name="wanted" value="rhythm" /><span>The dog’s poop/pee rhythm by time of day</span></label>
-            <label class="radio-chip"><input type="checkbox" name="wanted" value="predict" /><span>A heads-up before the next likely poop</span></label>
-            <label class="radio-chip"><input type="checkbox" name="wanted" value="health_alert" /><span>Alerts on health changes (diarrhea, hard stool)</span></label>
+          <fieldset class="sv-q" data-req>
+            <legend class="sv-qt"><span class="sv-qn">8</span><span>How are the notifications?</span></legend>
+            <div class="sv-chips">
+              <label class="sv-chip"><input type="radio" name="alert_amount" value="too_many" required><span>Too many</span></label>
+              <label class="sv-chip"><input type="radio" name="alert_amount" value="just_right"><span>Just right</span></label>
+              <label class="sv-chip"><input type="radio" name="alert_amount" value="want_more"><span>I’d like more</span></label>
+              <label class="sv-chip"><input type="radio" name="alert_amount" value="off"><span>I turned them off</span></label>
             </div>
-            <input type="text" name="wanted_other" placeholder="Other: Tell us" style="margin-top:10px;" />
-        </div>
-      </section>
+          </fieldset>
 
-      <section class="card">
-        <h2>Anything that bugs you, or anything else <span class="required-tag">Required</span></h2>
-        <p class="section-sub">Please write at least 50 characters. What bugs you, what you wish for, or how you use it with your dog</p>
-        <div class="field" style="margin-top:12px;">
-            <textarea id="feedback" name="feedback" placeholder="e.g. I walk him in the morning and my partner at night, and we sometimes lose track of who logged it" required></textarea>
-            <p class="char-count" id="feedback-count" aria-live="polite">0 / 50</p>
-        </div>
-      </section>
+          <fieldset class="sv-q" data-req>
+            <legend class="sv-qt"><span class="sv-qn">9</span><span>How did the new features work for you?</span></legend>
+            <p class="sv-sub">Pick one for each feature</p>
+            <div class="sv-rate">
+              <div class="sv-rate-head" aria-hidden="true"><span></span><span>Haven’t tried</span><span>Not great</span><span>It’s OK</span><span>Love it</span></div>
+              <div class="sv-rate-row" role="radiogroup" aria-labelledby="rate-poop_map"><span id="rate-poop_map">Poop map</span>
+                <label class="sv-cell"><input type="radio" name="rate_poop_map" value="not_used" required><span></span><b class="sv-sr">Haven’t tried</b></label>
+                <label class="sv-cell"><input type="radio" name="rate_poop_map" value="meh"><span></span><b class="sv-sr">Not great</b></label>
+                <label class="sv-cell"><input type="radio" name="rate_poop_map" value="ok"><span></span><b class="sv-sr">It’s OK</b></label>
+                <label class="sv-cell"><input type="radio" name="rate_poop_map" value="great"><span></span><b class="sv-sr">Love it</b></label>
+              </div>
+              <div class="sv-rate-row" role="radiogroup" aria-labelledby="rate-photo"><span id="rate-photo">Photo logs</span>
+                <label class="sv-cell"><input type="radio" name="rate_photo" value="not_used" required><span></span><b class="sv-sr">Haven’t tried</b></label>
+                <label class="sv-cell"><input type="radio" name="rate_photo" value="meh"><span></span><b class="sv-sr">Not great</b></label>
+                <label class="sv-cell"><input type="radio" name="rate_photo" value="ok"><span></span><b class="sv-sr">It’s OK</b></label>
+                <label class="sv-cell"><input type="radio" name="rate_photo" value="great"><span></span><b class="sv-sr">Love it</b></label>
+              </div>
+              <div class="sv-rate-row" role="radiogroup" aria-labelledby="rate-live_walk"><span id="rate-live_walk">Live walks</span>
+                <label class="sv-cell"><input type="radio" name="rate_live_walk" value="not_used" required><span></span><b class="sv-sr">Haven’t tried</b></label>
+                <label class="sv-cell"><input type="radio" name="rate_live_walk" value="meh"><span></span><b class="sv-sr">Not great</b></label>
+                <label class="sv-cell"><input type="radio" name="rate_live_walk" value="ok"><span></span><b class="sv-sr">It’s OK</b></label>
+                <label class="sv-cell"><input type="radio" name="rate_live_walk" value="great"><span></span><b class="sv-sr">Love it</b></label>
+              </div>
+              <div class="sv-rate-row" role="radiogroup" aria-labelledby="rate-walk_receipt"><span id="rate-walk_receipt">Walk receipt</span>
+                <label class="sv-cell"><input type="radio" name="rate_walk_receipt" value="not_used" required><span></span><b class="sv-sr">Haven’t tried</b></label>
+                <label class="sv-cell"><input type="radio" name="rate_walk_receipt" value="meh"><span></span><b class="sv-sr">Not great</b></label>
+                <label class="sv-cell"><input type="radio" name="rate_walk_receipt" value="ok"><span></span><b class="sv-sr">It’s OK</b></label>
+                <label class="sv-cell"><input type="radio" name="rate_walk_receipt" value="great"><span></span><b class="sv-sr">Love it</b></label>
+              </div>
+              <div class="sv-rate-row" role="radiogroup" aria-labelledby="rate-meal"><span id="rate-meal">Meal &amp; treat logs</span>
+                <label class="sv-cell"><input type="radio" name="rate_meal" value="not_used" required><span></span><b class="sv-sr">Haven’t tried</b></label>
+                <label class="sv-cell"><input type="radio" name="rate_meal" value="meh"><span></span><b class="sv-sr">Not great</b></label>
+                <label class="sv-cell"><input type="radio" name="rate_meal" value="ok"><span></span><b class="sv-sr">It’s OK</b></label>
+                <label class="sv-cell"><input type="radio" name="rate_meal" value="great"><span></span><b class="sv-sr">Love it</b></label>
+              </div>
+              <div class="sv-rate-row" role="radiogroup" aria-labelledby="rate-badges"><span id="rate-badges">Check-ins &amp; achievements</span>
+                <label class="sv-cell"><input type="radio" name="rate_badges" value="not_used" required><span></span><b class="sv-sr">Haven’t tried</b></label>
+                <label class="sv-cell"><input type="radio" name="rate_badges" value="meh"><span></span><b class="sv-sr">Not great</b></label>
+                <label class="sv-cell"><input type="radio" name="rate_badges" value="ok"><span></span><b class="sv-sr">It’s OK</b></label>
+                <label class="sv-cell"><input type="radio" name="rate_badges" value="great"><span></span><b class="sv-sr">Love it</b></label>
+              </div>
+            </div>
+          </fieldset>
 
-      <section class="card">
-        <h2>Your dog's name <span class="required-tag">Required</span></h2>
-        <p class="section-sub">The name you registered in the app. If you have more than one, separate them with commas</p>
-        <div class="field" style="margin-top:12px;">
-            <input type="text" id="dog_name" name="dog_name" placeholder="e.g. Poochie" maxlength="60" required />
-        </div>
-      </section>
+          <fieldset class="sv-q">
+            <legend class="sv-qt"><span class="sv-qn">10</span><span>Did you just find out about any of these?<span class="sv-tag">Optional</span></span></legend>
+            <p class="sv-sub">Pick as many as you like</p>
+            <div class="sv-chips">
+              <label class="sv-chip"><input type="checkbox" name="unknown" value="widget"><span>Home screen widget</span></label>
+              <label class="sv-chip"><input type="checkbox" name="unknown" value="shake"><span>Shake to start a walk</span></label>
+              <label class="sv-chip"><input type="checkbox" name="unknown" value="home_edit"><span>Press and hold to edit Home</span></label>
+              <label class="sv-chip"><input type="checkbox" name="unknown" value="care_request"><span>Care requests</span></label>
+              <label class="sv-chip"><input type="checkbox" name="unknown" value="poop_map"><span>Poop map</span></label>
+              <label class="sv-chip"><input type="checkbox" name="unknown" value="walk_receipt"><span>Walk receipt</span></label>
+              <label class="sv-chip"><input type="checkbox" name="unknown" value="multi_dog"><span>More than one dog</span></label>
+              <label class="sv-chip"><input type="checkbox" name="unknown" value="all_known"><span>I knew them all</span></label>
+            </div>
+          </fieldset>
 
-      <section class="card">
-        <h2>Where to send your Starbucks e-gift card</h2>
-        <p class="section-sub">We need this to send your thank-you</p>
-        <div class="field">
-          <label class="field-label" for="name">Your name in the app <span class="required-tag">Required</span></label>
-          <input type="text" id="name" name="name" autocomplete="name" maxlength="60" required />
-          <p class="hint" style="margin-top:6px;margin-bottom:0;">Use the name you signed up with. We use it to find your logs</p>
-        </div>
-        <div class="field">
-          <label class="field-label" for="phone">Email or phone <span class="required-tag">Required</span></label>
-          <input type="text" id="phone" name="phone" placeholder="you@example.com" autocomplete="tel" pattern=".{3,}" title="Email or phone" required />
-          <p class="hint" style="margin-top:6px;margin-bottom:0;color:var(--pink-dark);font-weight:700;">
-            We’ll send a Starbucks e-gift card to this email or number.
-          </p>
-        </div>
-      </section>
+          <div class="sv-q" data-req>
+            <label class="sv-qt" for="most_valued"><span class="sv-qn">11</span><span>If one feature went away, which would you miss most?</span></label>
+            <select class="sv-field" id="most_valued" name="most_valued" required>
+              <option value="">Choose one</option>
+              <option value="gauge">Poop &amp; pee gauges</option>
+              <option value="meal_gauge">Meals, treats, drinks &amp; meds</option>
+              <option value="walk">Walk logs</option>
+              <option value="photo">Photo logs</option>
+              <option value="poop_map">Poop map</option>
+              <option value="live_walk">Family’s live walk location</option>
+              <option value="walk_receipt">Walk receipt</option>
+              <option value="shake">Shake to start a walk</option>
+              <option value="widget">Home screen widget</option>
+              <option value="home_edit">Edit Home</option>
+              <option value="family_alert">Family alerts</option>
+              <option value="care_request">Care requests &amp; hearts</option>
+              <option value="walk_safety">Walk safety &amp; rain alerts</option>
+              <option value="rhythm">Rhythm report</option>
+              <option value="badges">Check-ins &amp; achievements</option>
+            </select>
+          </div>
 
-      <section class="card">
-        <h2>Consent to collect personal data</h2>
-        <div class="consent-box">
-          <dl>
-            <dt>What we collect</dt><dd>Name, email or phone number, your dog's name, survey answers</dd>
-            <dt>Why</dt><dd>Identifying participants and sending the thank-you gift</dd>
-            <dt>How long</dt><dd>Deleted as soon as the gift has been sent</dd>
-          </dl>
-          <p style="margin:12px 0 0;color:var(--muted);">You may decline, but then we can’t send the gift.</p>
-          <label class="consent-check">
-            <input type="checkbox" id="consent" name="consent" required />
-            I agree. <span class="required-tag" style="margin-left:2px;">Required</span>
-          </label>
-        </div>
-      </section>
+          <fieldset class="sv-q">
+            <legend class="sv-qt"><span class="sv-qn">12</span><span>What would you like us to add next?<span class="sv-tag">Optional</span></span></legend>
+            <p class="sv-sub">Pick as many as you like</p>
+            <div class="sv-chips">
+              <label class="sv-chip"><input type="checkbox" name="wanted" value="vet_records"><span>Vet visits &amp; vaccines</span></label>
+              <label class="sv-chip"><input type="checkbox" name="wanted" value="weight"><span>Weight log</span></label>
+              <label class="sv-chip"><input type="checkbox" name="wanted" value="send_to_vet"><span>Send logs to the vet</span></label>
+              <label class="sv-chip"><input type="checkbox" name="wanted" value="grooming"><span>Grooming &amp; bath log</span></label>
+              <label class="sv-chip"><input type="checkbox" name="wanted" value="walk_buddies"><span>Walk buddies nearby</span></label>
+              <label class="sv-chip"><input type="checkbox" name="wanted" value="compare_dogs"><span>Compare multiple dogs</span></label>
+              <label class="sv-chip"><input type="checkbox" name="wanted" value="other"><span>Other</span></label>
+            </div>
+            <input type="text" class="sv-field" name="wanted_other" maxlength="200" placeholder="Other: tell us" aria-label="Other feature idea: tell us" hidden disabled>
+          </fieldset>
+        </section>
 
-      <div class="form-actions">
-        <button type="submit" class="cta" id="submit-btn">Submit</button>
-        <p class="status-msg" id="status-msg"></p>
-        <div class="fallback" id="fallback-box">
+        <!-- 3단계 · 한마디 -->
+        <section class="sv-stage" id="sv-stage-3" aria-labelledby="sv-stage-3-h">
+          <h2 id="sv-stage-3-h">3 · A few words</h2>
+
+          <fieldset class="sv-q" data-req>
+            <legend class="sv-qt"><span class="sv-qn">13</span><span>How did you hear about POOPIEMATE?</span></legend>
+            <div class="sv-chips">
+              <label class="sv-chip"><input type="radio" name="acquisition" value="store" required><span>App Store / Google Play search</span></label>
+              <label class="sv-chip"><input type="radio" name="acquisition" value="search"><span>Google or Naver search</span></label>
+              <label class="sv-chip"><input type="radio" name="acquisition" value="instagram"><span>Instagram</span></label>
+              <label class="sv-chip"><input type="radio" name="acquisition" value="threads"><span>Threads</span></label>
+              <label class="sv-chip"><input type="radio" name="acquisition" value="tiktok"><span>TikTok</span></label>
+              <label class="sv-chip"><input type="radio" name="acquisition" value="youtube"><span>YouTube</span></label>
+              <label class="sv-chip"><input type="radio" name="acquisition" value="daangn"><span>Karrot (Daangn)</span></label>
+              <label class="sv-chip"><input type="radio" name="acquisition" value="reddit"><span>Reddit</span></label>
+              <label class="sv-chip"><input type="radio" name="acquisition" value="community"><span>A forum or online community</span></label>
+              <label class="sv-chip"><input type="radio" name="acquisition" value="friend"><span>A friend recommended it</span></label>
+              <label class="sv-chip"><input type="radio" name="acquisition" value="invite"><span>A family invite</span></label>
+              <label class="sv-chip"><input type="radio" name="acquisition" value="other"><span>Other</span></label>
+            </div>
+            <input type="text" class="sv-field" name="acquisition_other" maxlength="200" placeholder="Other: where did you hear about us?" aria-label="Where you heard about us: tell us" hidden disabled>
+          </fieldset>
+
+          <fieldset class="sv-q" data-req>
+            <legend class="sv-qt"><span class="sv-qn">14</span><span>How likely are you to recommend POOPIEMATE to other dog owners?</span></legend>
+            <div class="sv-nps">
+              <label class="sv-cell"><input type="radio" name="nps" value="0" required><span>0</span><b class="sv-sr">Not at all likely</b></label>
+              <label class="sv-cell"><input type="radio" name="nps" value="1"><span>1</span></label>
+              <label class="sv-cell"><input type="radio" name="nps" value="2"><span>2</span></label>
+              <label class="sv-cell"><input type="radio" name="nps" value="3"><span>3</span></label>
+              <label class="sv-cell"><input type="radio" name="nps" value="4"><span>4</span></label>
+              <label class="sv-cell"><input type="radio" name="nps" value="5"><span>5</span></label>
+              <label class="sv-cell"><input type="radio" name="nps" value="6"><span>6</span></label>
+              <label class="sv-cell"><input type="radio" name="nps" value="7"><span>7</span></label>
+              <label class="sv-cell"><input type="radio" name="nps" value="8"><span>8</span></label>
+              <label class="sv-cell"><input type="radio" name="nps" value="9"><span>9</span></label>
+              <label class="sv-cell"><input type="radio" name="nps" value="10"><span>10</span><b class="sv-sr">Definitely</b></label>
+            </div>
+            <div class="sv-ends" aria-hidden="true"><span>Not at all likely</span><span>Definitely</span></div>
+          </fieldset>
+
+          <div class="sv-q" data-req>
+            <label class="sv-qt" for="feedback"><span class="sv-qn">15</span><span>Tell us what bugs you or what you wish for</span></label>
+            <p class="sv-sub" id="feedback-sub">Please write at least 50 characters. What bugs you, what you wish for, or how you use it with your dog</p>
+            <textarea class="sv-field" id="feedback" name="feedback" placeholder="e.g. I wish the photo album opened right away when I pick photos after a walk" aria-describedby="feedback-sub feedback-count" required></textarea>
+            <p class="sv-count" id="feedback-count" aria-live="polite">0 / 50</p>
+          </div>
+        </section>
+
+        <!-- 기프티콘 받을 곳 -->
+        <section class="sv-giftbox" aria-labelledby="gift-h">
+          <h2 id="gift-h">Where to send your Starbucks e-gift card</h2>
+          <p>We use your account name and dog’s name to check that you’ve logged on 7 or more days, then send the gift. We delete your contact details once it’s sent.</p>
+          <div>
+            <label class="sv-label" for="dog_name">Your dog’s name</label>
+            <input type="text" class="sv-field" id="dog_name" name="dog_name" placeholder="e.g. Poochie" maxlength="60" aria-describedby="dog_name-hint" required>
+            <p class="sv-hint" id="dog_name-hint">The name you registered in the app. If you have more than one, separate them with commas</p>
+          </div>
+          <div>
+            <label class="sv-label" for="name">Your name in the app</label>
+            <input type="text" class="sv-field" id="name" name="name" autocomplete="name" maxlength="60" aria-describedby="name-hint" required>
+            <p class="sv-hint" id="name-hint">Use the name you signed up with. We use it to find your logs</p>
+          </div>
+          <div>
+            <label class="sv-label" for="phone">Email or phone</label>
+            <input type="text" class="sv-field" id="phone" name="phone" placeholder="you@example.com" autocomplete="tel" pattern=".{3,}" title="Email or phone" aria-describedby="phone-hint" required>
+            <p class="sv-hint pink" id="phone-hint">We’ll send a Starbucks e-gift card to this email or number.</p>
+          </div>
+          <div class="sv-consent">
+            <dl>
+              <dt>What we collect</dt><dd>Name, email or phone number, your dog’s name, survey answers</dd>
+              <dt>Why</dt><dd>Identifying participants and sending the thank-you gift</dd>
+              <dt>How long</dt><dd>Deleted as soon as the gift has been sent</dd>
+            </dl>
+            <p>You may decline, but then we can’t send the gift.</p>
+            <label class="sv-check"><input type="checkbox" id="consent" name="consent" required>I agree to the collection and use of my personal data for sending the gift</label>
+          </div>
+        </section>
+
+        <div class="sv-actions">
+          <button type="submit" class="sv-submit" id="submit-btn">Send survey</button>
+          <p class="sv-status" id="status-msg" role="status"></p>
+        </div>
+        <div class="sv-fallback" id="fallback-box" hidden>
           If it won’t submit, copy your answers and email them to <a href="mailto:jin@pixelberry.io">jin@pixelberry.io</a>.
-          <br />
           <button type="button" id="copy-btn">Copy answers</button>
         </div>
-      </div>
-    </form>
+      </form>
 
-    <div class="thanks" id="thanks-view" style="display:none;">
-      <h2>Thank you!</h2>
-      <p>Got it. We’ll check your logs, and if you’ve logged on 7 or more days, your Starbucks e-gift card will arrive within a day or two.</p>
+      <div class="thanks" id="thanks-view" style="display:none;">
+        <h2>Thank you!</h2>
+        <p>Got it. We’ll check your logs, and if you’ve logged on 7 or more days, your Starbucks e-gift card will arrive within a day or two.</p>
+      </div>
     </div>
   </main>
 
@@ -497,116 +475,218 @@
   <script>
     const SUPABASE_URL = "https://mjdgzdurhzickxombuuh.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_hZrUCKMRpkABGiZD6LiZrA_rWXZpcRR";
-    const LABELS = {};
-    document.querySelectorAll('.radio-chip input').forEach((i) => { (LABELS[i.name] ??= {})[i.value] = i.nextElementSibling.textContent; });
-    const SRC = new URLSearchParams(location.search).get('src') || null;
-
-    function collectData(form) {
-      const fd = new FormData(form);
-      const get = (k) => (fd.get(k) || "").toString().trim();
-      const all = (k) => fd.getAll(k).map(String);
-      const withOther = (k) => { const o = get(k + "_other"); const v = all(k); return o ? [...v, "other: " + o] : v; };
-      return {
-        features: all("features"), reasons: withOther("reasons"), potty: get("potty"), who: get("who"),
-        unknown: all("unknown"), most_valued: get("most_valued"), wanted: withOther("wanted"), feedback: get("feedback"), dog_name: get("dog_name"),
-        acquisition: get("acquisition") === "other" ? (get("acquisition_other") ? "other: " + get("acquisition_other") : "other") : get("acquisition"),
-        name: get("name"), phone: get("phone"),
-      };
-    }
-
-    function words(k, vals) { return vals.map((v) => (LABELS[k] && LABELS[k][v]) || v).join(", ") || "-"; }
-    function buildSummary(d) {
-      return [
-        `Which features do you use often?: ${words("features", d.features)}`,
-        `Why do you use POOPIEMATE?: ${words("reasons", d.reasons)}`,
-        `Where does your dog usually go?: ${words("potty", [d.potty])}`,
-        `Who usually logs?: ${words("who", [d.who])}`,
-        `How did you hear about POOPIEMATE?: ${words("acquisition", [d.acquisition])}`,
-        `Any features you didn’t know existed?: ${words("unknown", d.unknown)}`,
-        `Which one feature would you miss most?: ${words("most_valued", [d.most_valued])}`,
-        `What would you like us to add?: ${words("wanted", d.wanted)}`,
-        `Anything that bugs you, or anything else: ${d.feedback || "-"}`,
-        `Your dog's name: ${d.dog_name}`,
-        `Name in the app: ${d.name || "-"}`,
-        `Email or phone: ${d.phone}`,
-      ].join("\n");
-    }
+    const LANG = "en";
+    const SRC = new URLSearchParams(location.search).get("src") || null;
+    const T = {
+      pickOne: "Please pick at least one.",
+      other: "You picked Other — please tell us more.",
+      acquisitionOther: "You picked Other — please tell us where you heard about us.",
+      feedback: (n) => `Please write at least 50 characters (now ${n}).`,
+      count: (n) => `${n} / 50`,
+      stageDone: " · all answered",
+      sending: "Sending...",
+      submit: "Send survey",
+      failed: "Could not send. Please try the option below.",
+      copied: "Copied! Please send it by email.",
+      copyManual: "Auto-copy failed, so your answers are shown below. Please copy them by hand.",
+      title: "[POOPIEMATE 5-minute survey]",
+      otherLabel: "Other",
+      dog: "Your dog's name", name: "Name in the app", phone: "Email or phone",
+    };
+    // 9번 새 기능 만족도 — DB feature_ratings의 키 (값: not_used · meh · ok · great)
+    const RATED = ["poop_map", "photo", "live_walk", "walk_receipt", "meal", "badges"];
+    const MIN_FEEDBACK = 50;
 
     const form = document.getElementById("interview-form");
-    // 「기타」를 고르면 어디서 알게 됐는지 적어야 넘어간다
-    const acquisitionOther = form.querySelector('input[name="acquisition_other"]');
-    function checkAcquisitionOther() {
-      const picked = form.querySelector('input[name="acquisition"]:checked');
-      const needsText = !!picked && picked.value === "other";
-      acquisitionOther.required = needsText;
-      acquisitionOther.setCustomValidity(needsText && !acquisitionOther.value.trim() ? "You picked Other — please tell us where you heard about us." : "");
+    const $ = (sel, root = form) => root.querySelector(sel);
+    const $$ = (sel, root = form) => [...root.querySelectorAll(sel)];
+    const clean = (el) => el.textContent.replace(/\s+/g, " ").trim();
+
+    // 여러 개 고르는 필수 문항은 하나 이상 골라야 넘어간다 (첫 보기에 안내를 단다)
+    const PICK_ONE = $$("[data-pick-one]").map((f) => f.dataset.pickOne);
+    function checkPickOne(name) {
+      const boxes = $$(`input[type="checkbox"][name="${name}"]`);
+      boxes[0].setCustomValidity(boxes.some((b) => b.checked) ? "" : T.pickOne);
     }
-    form.querySelectorAll('input[name="acquisition"]').forEach((r) => r.addEventListener("change", checkAcquisitionOther));
-    acquisitionOther.addEventListener("input", checkAcquisitionOther);
+    // 「기타」를 고르면 적는 칸이 열리고, 적어야 넘어간다
+    const WITH_OTHER = ["reasons", "wanted", "acquisition"];
+    function checkOther(name) {
+      const picked = $(`input[name="${name}"][value="other"]`).checked;
+      const box = $(`input[name="${name}_other"]`);
+      box.hidden = !picked;
+      box.disabled = !picked;
+      box.required = picked;
+      box.setCustomValidity(picked && !box.value.trim() ? (name === "acquisition" ? T.acquisitionOther : T.other) : "");
+    }
     // 자유 의견은 50자 이상 (공백은 한 칸으로 줄여서 센다) — "감사합니다" 한 줄로 넘어가지 않게
-    const MIN_FEEDBACK = 50;
     const feedbackEl = document.getElementById("feedback");
     const feedbackCount = document.getElementById("feedback-count");
     const feedbackLength = () => feedbackEl.value.replace(/\s+/g, " ").trim().length;
     function checkFeedback() {
       const n = feedbackLength();
-      feedbackCount.textContent = `${n} / ${MIN_FEEDBACK}`;
+      feedbackCount.textContent = T.count(n);
       feedbackCount.classList.toggle("ok", n >= MIN_FEEDBACK);
-      feedbackEl.setCustomValidity(n >= MIN_FEEDBACK ? "" : `Please write at least 50 characters (now ${n}).`);
+      feedbackEl.setCustomValidity(n >= MIN_FEEDBACK ? "" : T.feedback(n));
     }
-    feedbackEl.addEventListener("input", checkFeedback);
-    checkFeedback();
+    function checkAll() {
+      PICK_ONE.forEach(checkPickOne);
+      WITH_OTHER.forEach(checkOther);
+      checkFeedback();
+    }
+
+    // 진행 단계 — 필수 문항을 다 답한 단계는 진한 초록, 지금 보고 있는 단계는 연한 초록
+    const stages = $$(".sv-stage");
+    const bars = $$(".sv-bars i");
+    const steps = $$(".sv-steps a");
+    const progress = $(".sv-progress");
+    function answered(q) {
+      if (q.querySelector("textarea")) return feedbackLength() >= MIN_FEEDBACK;
+      const select = q.querySelector("select");
+      if (select) return !!select.value;
+      const rows = $$('[role="radiogroup"]', q);
+      if (rows.length) return rows.every((r) => r.querySelector("input:checked"));
+      return !!q.querySelector("input:checked");
+    }
+    function paintProgress() {
+      const line = progress.getBoundingClientRect().bottom + 8;
+      let current = 0;
+      stages.forEach((s, i) => { if (s.getBoundingClientRect().top <= line) current = i; });
+      stages.forEach((s, i) => {
+        const done = $$(".sv-q[data-req]", s).every(answered);
+        const state = done ? "done" : i === current ? "current" : "todo";
+        bars[i].dataset.state = state;
+        steps[i].dataset.state = state;
+        if (i === current) steps[i].setAttribute("aria-current", "step");
+        else steps[i].removeAttribute("aria-current");
+        steps[i].querySelector(".sv-sr").textContent = done ? T.stageDone : "";
+      });
+    }
+    let painting = false;
+    window.addEventListener("scroll", () => {
+      if (painting) return;
+      painting = true;
+      requestAnimationFrame(() => { painting = false; paintProgress(); });
+    }, { passive: true });
+
+    form.addEventListener("change", (e) => {
+      const name = e.target.name;
+      if (PICK_ONE.includes(name)) checkPickOne(name);
+      if (WITH_OTHER.includes(name)) checkOther(name);
+      paintProgress();
+    });
+    form.addEventListener("input", (e) => {
+      const name = e.target.name;
+      if (name === "feedback") checkFeedback();
+      if (name && name.endsWith("_other")) checkOther(name.slice(0, -"_other".length));
+      paintProgress();
+    });
+    window.addEventListener("pageshow", () => { checkAll(); paintProgress(); });
+    checkAll();
+    paintProgress();
+
+    function collectData() {
+      const fd = new FormData(form);
+      const get = (k) => (fd.get(k) || "").toString().trim();
+      const all = (k) => fd.getAll(k).map(String);
+      const withOther = (k, v) => (v === "other" && get(k + "_other") ? "other: " + get(k + "_other") : v);
+      const ratings = {};
+      RATED.forEach((f) => { const v = get("rate_" + f); if (v) ratings[f] = v; });
+      return {
+        potty: get("potty"), who: get("who"), before_app: all("before_app"),
+        features: all("features"), reasons: all("reasons").map((v) => withOther("reasons", v)),
+        open_freq: get("open_freq"), forget_moments: all("forget_moments"), alert_amount: get("alert_amount"),
+        feature_ratings: ratings, unknown: all("unknown"), most_valued: get("most_valued"),
+        wanted: all("wanted").map((v) => withOther("wanted", v)),
+        acquisition: withOther("acquisition", get("acquisition")),
+        nps: get("nps") === "" ? null : Number(get("nps")),
+        feedback: get("feedback"), dog_name: get("dog_name"), name: get("name"), phone: get("phone"),
+      };
+    }
+
+    // 메일로 보낼 답변 — 화면에 보이는 문항·보기 글자 그대로
+    function labelOf(input) {
+      if (input.value === "other") {
+        const box = $(`input[name="${input.name}_other"]`);
+        return `${T.otherLabel}: ${(box && box.value.trim()) || "-"}`;
+      }
+      return clean(input.closest("label"));
+    }
+    function buildSummary() {
+      const lines = $$(".sv-q").map((q) => {
+        const title = q.querySelector(".sv-qt").cloneNode(true);
+        title.querySelectorAll(".sv-tag").forEach((t) => t.remove());
+        const rows = $$('[role="radiogroup"]', q);
+        const select = q.querySelector("select");
+        const text = q.querySelector("textarea");
+        let answer;
+        if (rows.length) {
+          answer = rows.map((r) => {
+            const c = r.querySelector("input:checked");
+            return `${clean(document.getElementById(r.getAttribute("aria-labelledby")))}: ${c ? labelOf(c) : "-"}`;
+          }).join(", ");
+        } else if (select) answer = select.value ? clean(select.selectedOptions[0]) : "-";
+        else if (text) answer = text.value.trim() || "-";
+        else answer = $$("input:checked", q).map(labelOf).join(", ") || "-";
+        return `${clean(title)}: ${answer}`;
+      });
+      const d = collectData();
+      return [...lines, `${T.dog}: ${d.dog_name || "-"}`, `${T.name}: ${d.name || "-"}`, `${T.phone}: ${d.phone || "-"}`].join("\n");
+    }
+
     const statusMsg = document.getElementById("status-msg");
     const submitBtn = document.getElementById("submit-btn");
     const fallbackBox = document.getElementById("fallback-box");
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      checkFeedback();
-      checkAcquisitionOther();
+      checkAll();
       if (!form.reportValidity()) return;
-      const d = collectData(form);
-      if (d.features.length === 0 || d.reasons.length === 0) { statusMsg.textContent = "Please pick at least one answer for questions 1 and 2."; statusMsg.classList.add("error"); return; }
+      const d = collectData();
       submitBtn.disabled = true;
-      submitBtn.textContent = "Sending...";
+      submitBtn.textContent = T.sending;
       statusMsg.textContent = "";
       statusMsg.classList.remove("error");
-      fallbackBox.classList.remove("show");
+      fallbackBox.hidden = true;
       try {
         const res = await fetch(`${SUPABASE_URL}/rest/v1/interview_responses`, {
           method: "POST",
           headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, "Content-Type": "application/json", Prefer: "return=minimal" },
           body: JSON.stringify({
             name: d.name || null, phone: d.phone, consent: true,
-            features_used: d.features, reasons: d.reasons, potty_place: d.potty, who_logs: d.who,
+            potty_place: d.potty, who_logs: d.who, before_app: d.before_app,
+            features_used: d.features, reasons: d.reasons, open_freq: d.open_freq, forget_moments: d.forget_moments,
+            alert_amount: d.alert_amount, feature_ratings: d.feature_ratings,
             unknown_features: d.unknown, most_valued: d.most_valued, wanted_features: d.wanted,
-            feedback: d.feedback || null, dog_name: d.dog_name, acquisition: d.acquisition || null, lang: "en", source: SRC,
+            acquisition: d.acquisition || null, nps: d.nps,
+            feedback: d.feedback || null, dog_name: d.dog_name, lang: LANG, source: SRC,
           }),
         });
         if (!res.ok) throw new Error(`submit failed: ${res.status}`);
-        if (window.posthog && window.posthog.capture) window.posthog.capture("survey_submitted", { lang: "en", src: SRC });
+        if (window.posthog && window.posthog.capture) window.posthog.capture("survey_submitted", { lang: LANG, src: SRC, survey_version: 2 });
         form.style.display = "none";
+        document.querySelector(".sv-note").hidden = true;  // 다 냈으니 「모두 답해 주세요」 안내는 거둔다
         document.getElementById("thanks-view").style.display = "block";
         window.scrollTo({ top: 0, behavior: "smooth" });
       } catch (err) {
-        statusMsg.textContent = "Could not send. Please try the options below.";
+        statusMsg.textContent = T.failed;
         statusMsg.classList.add("error");
-        fallbackBox.classList.add("show");
+        fallbackBox.hidden = false;
+        fallbackBox.scrollIntoView({ block: "nearest", behavior: "smooth" });
         submitBtn.disabled = false;
-        submitBtn.textContent = "Submit";
+        submitBtn.textContent = T.submit;
       }
     });
 
     document.getElementById("copy-btn").addEventListener("click", async () => {
-      const text = `[POOPIEMATE 3-minute survey]\n${buildSummary(collectData(form))}`;
+      const text = `${T.title}\n${buildSummary()}`;
       try {
         await navigator.clipboard.writeText(text);
-        statusMsg.textContent = "Copied! Please send it by email.";
+        statusMsg.textContent = T.copied;
         statusMsg.classList.remove("error");
       } catch (err) {
         const src = document.getElementById("clipboard-source");
         src.style.position = "static"; src.style.left = "0"; src.style.top = "0"; src.value = text; src.select();
-        statusMsg.textContent = "Auto-copy failed, so your answers are shown below. Please copy them by hand.";
+        statusMsg.textContent = T.copyManual;
       }
     });
   </script>

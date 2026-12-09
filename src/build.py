@@ -198,7 +198,7 @@ OG_CHIP = {'ko': {'poop': '강아지 가이드', 'walk': '강아지 가이드', 
 # 「응가메이트」 칩은 바로 위 로고와 겹쳐서 — 페이지 성격으로
 OG_CHIP_SLUG = {s: {'ko': '이용 안내', 'en': 'Policies'} for s in ('privacy', 'terms', 'licenses')}
 OG_CHIP_SLUG.update({'support': {'ko': '고객 지원', 'en': 'Support'}, 'how-it-works': {'ko': '이렇게 써요', 'en': 'How it works'},
-                     'interview': {'ko': '3분 설문', 'en': '3-minute survey'}, 'download': {'ko': '무료 앱', 'en': 'Free app'}, 'invite': {'ko': '가족 초대', 'en': 'Family invite'}, '404': {'ko': '길을 잃었어요', 'en': 'Lost'}})
+                     'interview': {'ko': '5분 설문', 'en': '5-minute survey'}, 'download': {'ko': '무료 앱', 'en': 'Free app'}, 'invite': {'ko': '가족 초대', 'en': 'Family invite'}, '404': {'ko': '길을 잃었어요', 'en': 'Lost'}})
 # 응댕이 포즈 — 승인된 9개 중에서 (~/Desktop/응가메이트/홈페이지_v3_레이어/응댕이/포즈/)
 OG_POSE = {'poop': '응가중', 'walk': '안녕', 'tool': '응가중', 'story': '배보여주기', 'notice': '귀쫑긋', 'brand': '안녕', 'plain': '앉아있기'}
 OG_POSE_SLUG = {  # 가이드 글 머리 포즈 — OG 장면(src/og_scenes.py)과 같은 포즈. 2026-10-30에 만든 주제별 포즈(src/art/poses-new) 포함
@@ -1048,19 +1048,19 @@ def story_post(lang, key):
 
 # ═════════════════════════════════════════════════════════ 공지사항 (캔버스 「v2 공지사항」)
 NOTICE = {
-    'ko': {'title': '3분 설문에 답하고 커피 받아가세요', 'date': '2026.10.05', 'by': '응가메이트 팀', 'sub': '어떻게 쓰고 계신지 객관식 3분이면 돼요. 답하면 투썸플레이스 아메리카노를 드려요.',
+    'ko': {'title': '5분 설문에 답하고 커피 받아가세요', 'date': '2026.10.05', 'by': '응가메이트 팀', 'sub': '어떻게 쓰고 계신지 15문항, 5분이면 돼요. 답하면 투썸플레이스 아메리카노를 드려요.',
            'body': ['안녕하세요, 응가메이트 팀이에요.<br>매일 강아지의 응가·쉬·산책을 기록해 주셔서 정말 고마워요.',
                     '더 쓰기 편한 응가메이트를 만들고 싶어서, 어떻게 쓰고 계신지 여쭤보려고 해요.',
-                    '<ul><li>자주 쓰는 기능은 무엇인지</li><li>왜 쓰시는지</li><li>있으면 좋겠는 기능은 무엇인지</li></ul>',
-                    '객관식이라 3분이면 끝나요.', '앱에 7일 이상 기록해 주신 분께 투썸플레이스 아메리카노 기프티콘을 1~2일 안에 보내드려요.'],
-           'apply': '3분 설문 답하기'},
-    'en': {'title': 'A Starbucks coffee for 3 minutes of your time', 'date': 'Oct 5, 2026', 'by': 'POOPIEMATE team', 'sub': 'Tell us how you use POOPIEMATE in a 3-minute multiple-choice survey and a Starbucks coffee is on us.',
+                    '<ul><li>자주 쓰는 기능은 무엇인지</li><li>새 기능(밥 · 사진 · 똥 지도 · 실시간 산책)은 써 보니 어떤지</li><li>있으면 좋겠는 기능은 무엇인지</li></ul>',
+                    '15문항이고 대부분 고르기만 하면 돼서 5분이면 끝나요.', '앱에 7일 이상 기록해 주신 분께 투썸플레이스 아메리카노 기프티콘을 1~2일 안에 보내드려요.'],
+           'apply': '5분 설문 답하기'},
+    'en': {'title': 'A Starbucks coffee for 5 minutes of your time', 'date': 'Oct 5, 2026', 'by': 'POOPIEMATE team', 'sub': 'Tell us how you use POOPIEMATE in a 5-minute, 15-question survey and a Starbucks coffee is on us.',
            'body': ['Hi from the POOPIEMATE team.<br>Thank you for logging your dog’s poops, pees and walks every day.',
                     'We want to make POOPIEMATE easier to use, so we’d love to know how you use it.',
-                    '<ul><li>Which features you use</li><li>Why you use it</li><li>What you’d like us to add</li></ul>',
-                    'It’s multiple choice and takes about 3 minutes.',
+                    '<ul><li>Which features you use</li><li>How the new ones (meals, photos, poop map, live walks) work for you</li><li>What you’d like us to add</li></ul>',
+                    'It’s 15 questions, mostly tap-to-choose, and takes about 5 minutes.',
                     'If you’ve logged on 7 or more days in the app, a Starbucks e-gift card arrives within a day or two.'],
-           'apply': 'Take the 3-minute survey'},
+           'apply': 'Take the 5-minute survey'},
 }
 
 
@@ -1463,8 +1463,8 @@ def interview(lang, kind='interview'):
     path = '/churn/' if churn else '/interview/' if ko else '/en/interview/'
     alt = ('/churn/', '/churn/') if churn else ('/interview/', '/en/interview/')
     og = ('응가메이트', '응가메이트 1분 설문', '응가메이트를 쉬고 계신 이유를 1분만 들려주세요. 답하면 투썸플레이스 아메리카노를 드려요.') if churn else \
-         ('응가메이트', '응가메이트 3분 설문', '어떻게 쓰고 계신지 객관식 3분이면 돼요. 답하면 투썸플레이스 아메리카노를 드려요.') if ko else \
-         ('POOPIEMATE', 'POOPIEMATE 3-minute survey', 'Tell us how you use POOPIEMATE in a 3-minute multiple-choice survey and a Starbucks coffee is on us.')
+         ('응가메이트', '응가메이트 5분 설문', '어떻게 쓰고 계신지 15문항, 5분이면 돼요. 7일 이상 기록하셨다면 투썸플레이스 아메리카노를 드려요.') if ko else \
+         ('POOPIEMATE', 'POOPIEMATE 5-minute survey', 'Tell us how you use POOPIEMATE in 15 questions, about 5 minutes. If you’ve logged on 7 or more days, a Starbucks coffee is on us.')
     head_add = (PRETENDARD + '\n<link rel="stylesheet" href="/assets/css/site.css?v=' + ASSET_V + '">\n'
                 '<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">\n'
                 f'<meta property="og:type" content="website">\n<meta property="og:site_name" content="{og[0]}">\n<meta property="og:title" content="{og[1]}">\n'

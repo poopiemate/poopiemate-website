@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>응가메이트 3분 설문</title>
-  <meta name="description" content="꾸준히 응가메이트를 사용해주신 분들께 보내는 인터뷰 신청 페이지입니다.">
+  <title>응가메이트 5분 설문</title>
+  <meta name="description" content="응가메이트를 어떻게 쓰고 계신지 15문항 5분 설문으로 들려주세요. 7일 이상 기록해 주신 분께 기프티콘을 보내드려요.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://poopiemate.com/interview/">
   <link rel="icon" type="image/png" href="https://poopiemate.com/assets/favicon.png">
@@ -12,479 +12,457 @@
   <meta name="theme-color" content="#18955A">
 
   <style>
-    @font-face { font-family:"NanumSquareNeo"; src:url("../assets/fonts/NanumSquareNeo-bRg.ttf") format("truetype"); font-weight:400 600; font-style:normal; font-display:swap; }
-    @font-face { font-family:"NanumSquareNeo"; src:url("../assets/fonts/NanumSquareNeo-cBd.ttf") format("truetype"); font-weight:700 900; font-style:normal; font-display:swap; }
-
-    :root {
-      --bg: #ebf7f2;
-      --ink: #1d1f1f;
-      --muted: #56655c;
-      --green: #18955a;
-      --green-dark: #0e7041;
-      --green-light: #e5f8f0;
-      --pink: #e88add;
-      --pink-dark: #c865bc;
-      --pink-light: #fdeafa;
-      --line: #d8ebe3;
-      --card: #ffffff;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      background: var(--bg);
-      color: var(--ink);
-      font-family: "NanumSquareNeo", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-      line-height: 1.7;
-    }
-
-    a { color: var(--green-dark); }
-
-    header, main, footer {
-      max-width: 640px;
+    /* 5분 설문 v2 (2026-12-09) — 캔버스 「Survey」 시안 그대로. 색·글꼴은 site.css 토큰.
+       site.css의 main.iv 규칙보다 구체적인 main.iv .sv… 규칙으로 겉모양을 정한다 (site.css는 고치지 않는다). */
+    html:root { scroll-padding-top: calc(var(--header-h) + 76px); scroll-padding-bottom: 100px; }
+    main.iv .sv {
+      --sv-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+      max-width: 560px;
       margin: 0 auto;
-      padding: 0 24px;
+    }
+    main.iv .sv-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    main.iv .sv [hidden] { display: none !important; }
+
+    /* 머리 — 편지 든 응댕이, 인사, 사은품 */
+    main.iv .sv-intro { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 0 0 20px; }
+    main.iv .sv-intro img { width: 120px; height: auto; }
+    main.iv .sv-lede { margin: 0; font-size: 16px; line-height: 1.7; color: var(--fg-2); }
+    main.iv .sv-lede strong { color: var(--fg); font-weight: 700; }
+    main.iv .sv-gift { margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--cream); font-size: 14px; font-weight: 600; line-height: 1.5; color: #7A5600; }
+    main.iv .sv-note { margin: 0; font-size: 13px; color: var(--fg-3); }
+
+    /* 진행 단계 — 헤더 바로 아래에 붙는다 */
+    main.iv .sv-progress { position: sticky; top: var(--header-h); z-index: 20; display: flex; flex-direction: column; gap: 10px; padding: 12px 0 16px; background: var(--base); }
+    main.iv .sv-bars { display: flex; gap: 6px; }
+    main.iv .sv-bars i { flex: 3; height: 6px; border-radius: 999px; background: var(--line); transition: background-color .25s ease; }
+    main.iv .sv-bars i:nth-child(2) { flex: 9; }
+    main.iv .sv-bars i[data-state="current"] { background: #7ACFAC; }
+    main.iv .sv-bars i[data-state="done"] { background: var(--brand); }
+    main.iv .sv-steps { display: flex; justify-content: space-between; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 13px; font-weight: 600; }
+    main.iv .sv-steps a { display: inline-block; min-height: 24px; padding: 2px 0; color: var(--fg-3); text-decoration: none; }
+    main.iv .sv-steps a[data-state="current"], main.iv .sv-steps a[data-state="done"] { color: var(--brand-text); }
+
+    /* 단계와 문항 */
+    main.iv .sv-stage { padding-top: 24px; }
+    main.iv .sv-stage + .sv-stage { padding-top: 40px; }
+    main.iv .sv-stage > h2, main.iv .sv-giftbox > h2 { margin: 0; font-family: var(--font-title); font-size: 20px; font-weight: 800; line-height: 1.4; color: var(--fg); }
+    main.iv .sv-q { display: flex; flex-direction: column; gap: 14px; min-width: 0; margin: 0; padding: 30px 0; border: 0; border-top: 1px solid var(--surface); }
+    /* float을 준 legend는 테두리에 걸리지 않고 첫 줄 제목처럼 흐른다. 굵기는 사이트 질문 제목과 같은 800(나눔스퀘어 네오 ExtraBold) */
+    main.iv .sv-qt { float: left; display: flex; align-items: flex-start; gap: 10px; width: 100%; margin: 0; padding: 0; font-family: var(--font-title); font-size: 18px; font-weight: 800; line-height: 1.45; letter-spacing: -0.02em; color: var(--fg); }
+    main.iv .sv-qn { flex: none; display: flex; align-items: center; justify-content: center; min-width: 28px; height: 28px; padding: 0 6px; border-radius: 9px; background: var(--surface); font-size: 14px; color: var(--fg-2); }
+    main.iv .sv-tag { margin-left: 6px; padding: 2px 6px; border-radius: 6px; background: var(--surface); font-family: "Pretendard Variable", Pretendard, -apple-system, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0; color: var(--fg-2); vertical-align: 2px; white-space: nowrap; }
+    main.iv .sv-sub { margin: -6px 0 0 38px; font-size: 14px; line-height: 1.5; color: var(--fg-3); }
+
+    /* 보기 칩 — 회색, 고르면 연초록 + 체크 */
+    main.iv .sv-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    main.iv .sv-chip, main.iv .sv-cell { position: relative; display: inline-flex; }
+    main.iv .sv-chip input, main.iv .sv-cell input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    main.iv .sv-chip span { display: inline-flex; align-items: center; gap: 6px; padding: 11px 15px; border-radius: 14px; background: var(--surface); font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--fg); transition: background-color .15s ease, color .15s ease; }
+    main.iv .sv-chip span::before, main.iv .sv-cell span::before { content: ""; display: none; flex: none; width: 16px; height: 16px; background: currentColor; -webkit-mask: var(--sv-check) no-repeat center / contain; mask: var(--sv-check) no-repeat center / contain; }
+    main.iv .sv-chip input:checked + span { background: var(--brand-subtle); color: var(--brand-deep); }
+    main.iv .sv-chip input:checked + span::before, main.iv .sv-cell input:checked + span::before { display: block; }
+    main.iv .sv-chip input:focus-visible + span, main.iv .sv-cell input:focus-visible + span { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+    /* 새 기능 만족도 — 기능마다 한 줄, 네 칸 중 하나 */
+    main.iv .sv-rate { display: flex; flex-direction: column; gap: 10px; }
+    main.iv .sv-rate-head, main.iv .sv-rate-row { display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr)); gap: 6px; align-items: center; }
+    main.iv .sv-rate-head { font-size: 12px; line-height: 1.3; color: var(--fg-3); text-align: center; }
+    main.iv .sv-rate-row > span, main.iv .sv-rate-head span { -webkit-hyphens: auto; hyphens: auto; }  /* 좁은 칸의 긴 영어 낱말(achievements)은 하이픈으로 */
+    main.iv .sv-rate-row > span { font-size: 14px; font-weight: 600; line-height: 1.35; }
+    main.iv .sv-cell { display: block; height: 38px; }
+    main.iv .sv-cell span { display: flex; align-items: center; justify-content: center; height: 100%; border-radius: 10px; background: var(--surface); color: var(--on-color); transition: background-color .15s ease; }
+    main.iv .sv-cell span::before { width: 18px; height: 18px; }
+    main.iv .sv-cell input:checked + span { background: var(--brand); }
+
+    /* 추천 0–10 */
+    main.iv .sv-nps { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 4px; }
+    main.iv .sv-nps .sv-cell { height: 40px; }
+    main.iv .sv-nps .sv-cell span { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--fg); }
+    main.iv .sv-nps .sv-cell span::before { content: none; }
+    main.iv .sv-nps .sv-cell input:checked + span { color: var(--on-color); }
+    main.iv .sv-ends { display: flex; justify-content: space-between; margin-top: -6px; font-size: 13px; color: var(--fg-3); }
+
+    @media (hover: hover) {
+      main.iv .sv-chip input:not(:checked):hover + span, main.iv .sv-cell input:not(:checked):hover + span { background: var(--line); }
     }
 
-    header { padding-top: 28px; padding-bottom: 8px; }
+    /* 입력 칸 — 쉴 때는 회색, 입력하는 동안 흰 바탕 + 초록 테두리, 틀리면 빨간 테두리 (앱 FieldBox와 같은 규칙) */
+    main.iv .sv .sv-field { width: 100%; padding: 15px 16px; border: 1.5px solid transparent; border-radius: 14px; background-color: var(--surface); box-shadow: none; font: inherit; font-size: 16px; line-height: 1.5; color: var(--fg); transition: background-color .15s ease, border-color .15s ease; }
+    main.iv .sv .sv-field::placeholder { color: var(--fg-3); opacity: 1; }
+    main.iv .sv .sv-field:focus { outline: none; border-color: var(--brand); background-color: var(--base); box-shadow: 0 0 0 3px rgba(24, 149, 90, 0.16); }
+    main.iv .sv .sv-field:user-invalid { border-color: #C62828; }
+    main.iv .sv textarea.sv-field { min-height: 132px; resize: vertical; line-height: 1.6; }
+    main.iv .sv select.sv-field { height: 54px; padding: 0 44px 0 16px; cursor: pointer; }
+    main.iv .sv-count { align-self: flex-end; margin: -6px 0 0; font-size: 13px; color: var(--fg-3); font-variant-numeric: tabular-nums; }
+    main.iv .sv-count.ok { color: var(--brand-text); }
 
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      text-decoration: none;
-      font-weight: 800;
-      color: var(--green-dark);
-      font-size: 18px;
+    /* 기프티콘 받을 곳 */
+    main.iv .sv-giftbox { display: flex; flex-direction: column; gap: 18px; padding: 32px 0 8px; border-top: 1px solid var(--surface); }
+    main.iv .sv-giftbox > p { margin: -10px 0 0; font-size: 14px; line-height: 1.6; color: var(--fg-3); }
+    main.iv .sv-label { display: block; margin: 0 0 8px; font-family: var(--font-title); font-size: 15px; font-weight: 800; color: var(--fg); }
+    main.iv .sv-hint { margin: 6px 0 0; font-size: 13px; line-height: 1.55; color: var(--fg-3); }
+    main.iv .sv-hint.pink { color: var(--pink-text); font-weight: 700; }
+    main.iv .sv-consent { padding: 16px; border-radius: 16px; background: var(--surface-soft); font-size: 13px; line-height: 1.6; color: var(--fg-2); }
+    main.iv .sv-consent dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; }
+    main.iv .sv-consent dt { font-weight: 700; color: var(--fg); white-space: nowrap; }
+    main.iv .sv-consent dd { margin: 0; }
+    main.iv .sv-consent p { margin: 10px 0 0; color: var(--fg-2); }
+    /* 체크박스 — 앱 Checkbox와 같게: 18px, 켜면 검정 + 흰 체크 */
+    main.iv .sv-check { display: flex; align-items: flex-start; gap: 10px; margin-top: 12px; padding: 4px 2px; font-size: 14px; font-weight: 600; line-height: 1.5; color: var(--fg-2); cursor: pointer; }
+    main.iv .sv-check input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; border: 1.5px solid var(--line-strong); border-radius: 5px; background: var(--base) no-repeat center / 13px; -webkit-appearance: none; appearance: none; cursor: pointer; }
+    main.iv .sv-check input:checked { border-color: var(--fg); background-color: var(--fg); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+    main.iv .sv-check input:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+    main.iv .sv-check:has(input:checked) { color: var(--fg); }
+
+    /* 보내기 — 화면 아래에 붙어 있다 */
+    main.iv .sv-actions { position: sticky; bottom: 0; z-index: 10; margin-top: 8px; padding: 16px 0 calc(8px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(rgba(255, 255, 255, 0), var(--base) 30%); }
+    main.iv .sv-submit { display: flex; align-items: center; justify-content: center; width: 100%; height: 58px; border: 0; border-radius: 18px; background: var(--fg); font-family: var(--font-title); font-size: 17px; font-weight: 700; color: var(--on-color); cursor: pointer; transition: background-color .15s ease, opacity .15s ease; }
+    main.iv .sv-submit:hover { background: #333D4B; }
+    main.iv .sv-submit:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+    main.iv .sv-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+    main.iv .sv-status { margin: 8px 0 0; text-align: center; font-size: 13.5px; color: var(--fg-2); }
+    main.iv .sv-status:empty { display: none; }
+    main.iv .sv-status.error { color: #C62828; font-weight: 700; }
+    main.iv .sv-fallback { margin: 8px 0 0; padding: 14px 16px; border-radius: 14px; background: var(--pink-tag); font-size: 13px; line-height: 1.6; color: var(--fg); }
+    main.iv .sv-fallback a { color: var(--pink-text); }
+    main.iv .sv-fallback button { display: block; margin-top: 8px; padding: 6px 14px; border: 1.5px solid var(--poop); border-radius: 999px; background: var(--base); font-size: 13px; font-weight: 700; color: var(--pink-text); }
+
+    main.iv .thanks { padding: 48px 8px; text-align: center; }
+    main.iv .thanks p { color: var(--fg-2); }
+
+    @media (max-width: 400px) {
+      main.iv .sv-qt { font-size: 17px; }
+      main.iv .sv-chip span { padding: 10px 13px; font-size: 14.5px; }
     }
-
-    .lede {
-      font-size: 16.5px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 20px 22px;
-      margin: 20px 0 28px;
-    }
-
-    .lede strong { color: var(--ink); }
-
-    h1 {
-      font-size: clamp(24px, 4vw, 30px);
-      font-weight: 900;
-      margin: 18px 0 6px;
-      line-height: 1.35;
-      word-break: keep-all;
-    }
-
-    h2 {
-      font-size: 18px;
-      font-weight: 800;
-      margin: 0 0 4px;
-      color: var(--green-dark);
-    }
-
-    .section-sub { color: var(--muted); font-size: 13.5px; margin: 0 0 16px; }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 22px;
-      margin-bottom: 16px;
-    }
-
-    .required-tag {
-      font-size: 11px;
-      font-weight: 800;
-      color: #fff;
-      background: var(--pink);
-      border-radius: 999px;
-      padding: 2px 9px;
-      letter-spacing: 0.02em;
-      vertical-align: middle;
-    }
-
-    .optional-tag {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--muted);
-      border: 1.5px solid var(--line);
-      border-radius: 999px;
-      padding: 1px 9px;
-      letter-spacing: 0.02em;
-      vertical-align: middle;
-    }
-
-    .field { margin-bottom: 16px; }
-    .field:last-child { margin-bottom: 0; }
-
-    label.field-label {
-      display: block;
-      font-weight: 700;
-      font-size: 14.5px;
-      color: var(--ink);
-      margin-bottom: 6px;
-    }
-
-    .hint { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
-    .hint ul { margin: 4px 0 0; padding-left: 18px; }
-
-    input[type="text"],
-    input[type="tel"],
-    input[type="date"],
-    textarea {
-      width: 100%;
-      font: inherit;
-      color: var(--ink);
-      background: #fff;
-      border: 1.5px solid var(--line);
-      border-radius: 12px;
-      padding: 12px 14px;
-      transition: border-color 180ms ease, box-shadow 180ms ease;
-    }
-
-    textarea { min-height: 74px; resize: vertical; }
-    .char-count { font-size: 13px; color: var(--muted); margin: 6px 0 0; text-align: right; font-variant-numeric: tabular-nums; }
-    .char-count.ok { color: var(--ink); }
-
-    input:focus-visible, textarea:focus-visible {
-      outline: none;
-      border-color: var(--green);
-      box-shadow: 0 0 0 3px rgba(24, 149, 90, 0.16);
-    }
-
-    .radio-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .radio-chip { position: relative; }
-    .radio-chip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; margin: 0; }
-
-    .radio-chip span {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      border: 1.5px solid var(--line);
-      background: #fff;
-      border-radius: 12px;
-      padding: 10px 8px;
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 1.35;
-      color: var(--muted);
-      transition: all 180ms ease;
-      cursor: pointer;
-    }
-
-    .radio-chip .badge {
-      position: absolute;
-      top: -10px;
-      right: -6px;
-      font-size: 10.5px;
-      font-weight: 800;
-      white-space: nowrap;
-      color: #92400e;
-      background: #fef3c7;
-      border: 1px solid #fde68a;
-      border-radius: 999px;
-      padding: 2px 8px;
-      box-shadow: 0 2px 4px rgba(29, 31, 31, 0.15);
-    }
-
-    .radio-chip input:checked + span { border-color: transparent; background: var(--green); color: #fff; }
-    .radio-chip input:focus-visible + span { outline: 2px solid var(--green); outline-offset: 2px; }
-
-    .consent-box {
-      background: var(--green-light);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 16px;
-      font-size: 13px;
-      color: var(--ink);
-    }
-
-    .consent-box dl { margin: 10px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; }
-    .consent-box dt { font-weight: 700; color: var(--ink); white-space: nowrap; }
-    .consent-box dd { margin: 0; color: var(--muted); }
-
-    .consent-check {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      margin-top: 14px;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 14px;
-      color: var(--ink);
-    }
-
-    .consent-check input {
-      width: 19px; height: 19px; margin-top: 1px;
-      accent-color: var(--green); cursor: pointer; flex: none;
-    }
-
-    .cta {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      text-align: center;
-      background: var(--green);
-      color: #fff;
-      font: inherit;
-      font-weight: 800;
-      font-size: 16px;
-      padding: 16px;
-      border-radius: 999px;
-      border: none;
-      cursor: pointer;
-      transition: background 150ms ease, opacity 150ms ease;
-    }
-
-    .cta:hover { background: var(--green-dark); }
-    .cta:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    .form-actions { margin: 24px 0; }
-
-    .status-msg { text-align: center; font-size: 13.5px; color: var(--muted); margin-top: 10px; min-height: 18px; }
-    .status-msg.error { color: #c62828; font-weight: 700; }
-
-    .fallback {
-      display: none;
-      margin-top: 14px;
-      background: var(--pink-light);
-      border: 1px solid #f9e0f6;
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 13px;
-      color: var(--ink);
-    }
-    .fallback.show { display: block; }
-    .fallback button {
-      margin-top: 8px;
-      font: inherit;
-      font-weight: 700;
-      font-size: 13px;
-      color: var(--pink-dark);
-      background: #fff;
-      border: 1.5px solid var(--pink);
-      border-radius: 999px;
-      padding: 6px 14px;
-      cursor: pointer;
-    }
-
-    .thanks { text-align: center; padding: 48px 8px; }
-    .thanks h2 { color: var(--ink); font-size: 22px; margin-bottom: 10px; }
-    .thanks p { color: var(--muted); }
-
-    footer { padding: 24px 24px 48px; color: var(--muted); font-size: 13px; }
-    footer a { color: var(--muted); }
-
-    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    @media (prefers-reduced-motion: reduce) { main.iv .sv * { transition: none !important; } }
   </style>
 </head>
 <body>
   <header><a class="brand" href="https://poopiemate.com/">💩 응가메이트</a></header>
 
   <main>
-    <h1>안녕하세요, 응가메이트 만든 이진이에요</h1>
-    <p class="lede">
-      하얀 진도믹스를 키우는 보호자예요. 맞벌이라 남편이랑 배변 기록 맞추기 어려워서 취미로 만든 앱인데, 오래 꾸준히 써주셔서 정말 뿌듯해요. 어떻게 쓰고 계신지 <strong>3분 설문</strong>으로 들려주시면 <strong>투썸플레이스 아메리카노</strong> 기프티콘을 보내드릴게요!<br><br>사은품은 <strong>7일 이상 기록해 주신 분</strong>께 드려요. 적어 주신 가입 이름과 강아지 이름으로 앱 기록을 확인한 뒤 보내드려요.
-    </p>
+    <div class="sv">
+      <div class="sv-intro">
+        <img src="/assets/img/mascot/letter.webp" alt="편지를 든 응댕이" width="403" height="405">
+        <h1>안녕하세요,<br>응가메이트 만든 이진이에요</h1>
+        <p class="sv-lede">하얀 진도믹스를 키우는 보호자예요. 맞벌이라 남편이랑 배변 기록 맞추기 어려워서 취미로 만든 앱인데, 오래 꾸준히 써 주셔서 정말 뿌듯해요. 요즘 응가메이트에 밥 · 사진 · 똥 지도 · 실시간 산책이 생겼어요. 실제로 어떻게 쓰시는지 듣고 싶어서 설문을 다시 만들었어요. <strong>15문항, 5분</strong>이면 끝나요.</p>
+        <p class="sv-gift"><strong>7일 이상 기록해 주신 분</strong>께 <strong>투썸플레이스 아메리카노</strong> 기프티콘을 보내드려요</p>
+        <p class="sv-note">‘선택’이 붙은 문항 말고는 모두 답해 주세요.</p>
+      </div>
 
-    <form id="interview-form">
-      <section class="card">
-        <h2>자주 쓰는 기능은요? <span class="required-tag">필수</span></h2>
-        <p class="section-sub">여러 개 골라도 돼요</p>
-        <div class="field" style="margin-top:12px;">
-            <div class="radio-grid">
-            <label class="radio-chip"><input type="checkbox" name="features" value="gauge" /><span>홈의 응가·쉬 게이지로 기록</span></label>
-            <label class="radio-chip"><input type="checkbox" name="features" value="meal_gauge" /><span>먹보 게이지로 밥 기록</span></label>
-            <label class="radio-chip"><input type="checkbox" name="features" value="walk" /><span>산책 시작·끝내기로 기록</span></label>
-            <label class="radio-chip"><input type="checkbox" name="features" value="plus" /><span>하단 + 버튼으로 기록</span></label>
-            <label class="radio-chip"><input type="checkbox" name="features" value="widget" /><span>홈 화면 위젯</span></label>
-            <label class="radio-chip"><input type="checkbox" name="features" value="records" /><span>기록 탭에서 지난 기록 보기</span></label>
-            <label class="radio-chip"><input type="checkbox" name="features" value="family_alert" /><span>가족 기록 알림 받기</span></label>
-            <label class="radio-chip"><input type="checkbox" name="features" value="care_request" /><span>돌봄 부탁 보내기 (산책·응가·쉬)</span></label>
-            <label class="radio-chip"><input type="checkbox" name="features" value="walk_safety" /><span>산책 안전도·날씨 보기</span></label>
-            <label class="radio-chip"><input type="checkbox" name="features" value="gauge_alert" /><span>응가·쉬 게이지 알림</span></label>
-            <label class="radio-chip"><input type="checkbox" name="features" value="walk_routine" /><span>산책 루틴 알림</span></label>
+      <form id="interview-form" class="sv-form" novalidate>
+        <nav class="sv-progress" aria-label="설문 단계">
+          <div class="sv-bars" aria-hidden="true"><i></i><i></i><i></i></div>
+          <ol class="sv-steps">
+            <li><a href="#sv-stage-1">1 우리 집<span class="sv-sr"></span></a></li>
+            <li><a href="#sv-stage-2">2 이렇게 써요<span class="sv-sr"></span></a></li>
+            <li><a href="#sv-stage-3">3 한마디<span class="sv-sr"></span></a></li>
+          </ol>
+        </nav>
+
+        <!-- 1단계 · 우리 집 -->
+        <section class="sv-stage" id="sv-stage-1" aria-labelledby="sv-stage-1-h">
+          <h2 id="sv-stage-1-h">1 · 우리 집</h2>
+
+          <fieldset class="sv-q" data-req>
+            <legend class="sv-qt"><span class="sv-qn">1</span><span>응가 · 쉬는 주로 어디서 하나요?</span></legend>
+            <div class="sv-chips">
+              <label class="sv-chip"><input type="radio" name="potty" value="outdoor" required><span>밖에서만</span></label>
+              <label class="sv-chip"><input type="radio" name="potty" value="indoor"><span>집에서만</span></label>
+              <label class="sv-chip"><input type="radio" name="potty" value="both"><span>둘 다</span></label>
             </div>
-        </div>
-      </section>
+          </fieldset>
 
-      <section class="card">
-        <h2>응가메이트를 쓰는 이유는요? <span class="required-tag">필수</span></h2>
-        <p class="section-sub">여러 개 골라도 돼요</p>
-        <div class="field" style="margin-top:12px;">
-            <div class="radio-grid">
-            <label class="radio-chip"><input type="checkbox" name="reasons" value="family_logged" /><span>가족 중 누가 이미 기록했는지 보려고</span></label>
-            <label class="radio-chip"><input type="checkbox" name="reasons" value="last_time" /><span>마지막으로 언제 쌌는지(게이지) 보려고</span></label>
-            <label class="radio-chip"><input type="checkbox" name="reasons" value="ask_family" /><span>가족에게 산책·응가를 부탁하려고</span></label>
-            <label class="radio-chip"><input type="checkbox" name="reasons" value="safety" /><span>산책 전에 안전도·날씨를 보려고</span></label>
-            <label class="radio-chip"><input type="checkbox" name="reasons" value="health" /><span>건강 변화(설사·딱딱함)를 남겨두려고</span></label>
-            <label class="radio-chip"><input type="checkbox" name="reasons" value="goals" /><span>하루 목표(응가·쉬·산책 횟수)를 채우려고</span></label>
-            <label class="radio-chip"><input type="checkbox" name="reasons" value="vet" /><span>병원에 보여주려고</span></label>
-            <label class="radio-chip"><input type="checkbox" name="reasons" value="fun" /><span>기록하는 재미(소리·응댕이)</span></label>
+          <fieldset class="sv-q" data-req>
+            <legend class="sv-qt"><span class="sv-qn">2</span><span>기록은 주로 누가 하나요?</span></legend>
+            <div class="sv-chips">
+              <label class="sv-chip"><input type="radio" name="who" value="me" required><span>거의 나</span></label>
+              <label class="sv-chip"><input type="radio" name="who" value="turns"><span>번갈아 가며</span></label>
+              <label class="sv-chip"><input type="radio" name="who" value="everyone"><span>가족 모두 수시로</span></label>
             </div>
-            <input type="text" name="reasons_other" placeholder="기타: 직접 적어주세요" style="margin-top:10px;" />
-        </div>
-      </section>
+          </fieldset>
 
-      <section class="card">
-        <h2>강아지는 주로 어디서 배변하나요? <span class="required-tag">필수</span></h2>
-        <div class="field" style="margin-top:12px;">
-            <div class="radio-grid">
-            <label class="radio-chip"><input type="radio" name="potty" value="outdoor" required /><span>실외만</span></label>
-            <label class="radio-chip"><input type="radio" name="potty" value="indoor" /><span>실내만</span></label>
-            <label class="radio-chip"><input type="radio" name="potty" value="both" /><span>둘 다</span></label>
+          <fieldset class="sv-q" data-req data-pick-one="before_app">
+            <legend class="sv-qt"><span class="sv-qn">3</span><span>응가메이트 전에는 어떻게 챙겼나요?</span></legend>
+            <p class="sv-sub">여러 개 골라도 돼요</p>
+            <div class="sv-chips">
+              <label class="sv-chip"><input type="checkbox" name="before_app" value="family_chat"><span>가족 단톡방</span></label>
+              <label class="sv-chip"><input type="checkbox" name="before_app" value="phone_call"><span>전화로 물어보기</span></label>
+              <label class="sv-chip"><input type="checkbox" name="before_app" value="memo_app"><span>메모 앱</span></label>
+              <label class="sv-chip"><input type="checkbox" name="before_app" value="paper"><span>종이 · 화이트보드</span></label>
+              <label class="sv-chip"><input type="checkbox" name="before_app" value="other_app"><span>다른 기록 앱</span></label>
+              <label class="sv-chip"><input type="checkbox" name="before_app" value="none"><span>따로 안 챙겼어요</span></label>
             </div>
-        </div>
-      </section>
+          </fieldset>
+        </section>
 
-      <section class="card">
-        <h2>응가메이트를 어떻게 알게 됐나요? <span class="required-tag">필수</span></h2>
-        <div class="field" style="margin-top:12px;">
-            <div class="radio-grid">
-            <label class="radio-chip"><input type="radio" name="acquisition" value="store" required /><span>앱스토어·플레이스토어 검색</span></label>
-            <label class="radio-chip"><input type="radio" name="acquisition" value="search" /><span>네이버·구글 검색, 블로그</span></label>
-            <label class="radio-chip"><input type="radio" name="acquisition" value="instagram" /><span>인스타그램</span></label>
-            <label class="radio-chip"><input type="radio" name="acquisition" value="threads" /><span>스레드</span></label>
-            <label class="radio-chip"><input type="radio" name="acquisition" value="community" /><span>강아지 카페·커뮤니티</span></label>
-            <label class="radio-chip"><input type="radio" name="acquisition" value="friend" /><span>지인·가족 추천</span></label>
-            <label class="radio-chip"><input type="radio" name="acquisition" value="invite" /><span>가족이 보낸 초대 코드</span></label>
-            <label class="radio-chip"><input type="radio" name="acquisition" value="other" /><span>기타</span></label>
+        <!-- 2단계 · 이렇게 써요 -->
+        <section class="sv-stage" id="sv-stage-2" aria-labelledby="sv-stage-2-h">
+          <h2 id="sv-stage-2-h">2 · 이렇게 써요</h2>
+
+          <fieldset class="sv-q" data-req data-pick-one="features">
+            <legend class="sv-qt"><span class="sv-qn">4</span><span>자주 쓰는 기능을 모두 골라 주세요</span></legend>
+            <p class="sv-sub">여러 개 골라도 돼요</p>
+            <div class="sv-chips">
+              <label class="sv-chip"><input type="checkbox" name="features" value="gauge"><span>응가 · 쉬 게이지</span></label>
+              <label class="sv-chip"><input type="checkbox" name="features" value="meal_gauge"><span>밥 · 간식 · 음료 · 약</span></label>
+              <label class="sv-chip"><input type="checkbox" name="features" value="walk"><span>산책 기록</span></label>
+              <label class="sv-chip"><input type="checkbox" name="features" value="photo"><span>사진 기록</span></label>
+              <label class="sv-chip"><input type="checkbox" name="features" value="poop_map"><span>똥 지도</span></label>
+              <label class="sv-chip"><input type="checkbox" name="features" value="live_walk"><span>가족 실시간 산책 위치</span></label>
+              <label class="sv-chip"><input type="checkbox" name="features" value="walk_receipt"><span>산책 영수증</span></label>
+              <label class="sv-chip"><input type="checkbox" name="features" value="shake"><span>흔들어서 산책 시작</span></label>
+              <label class="sv-chip"><input type="checkbox" name="features" value="widget"><span>홈 화면 위젯</span></label>
+              <label class="sv-chip"><input type="checkbox" name="features" value="home_edit"><span>홈 편집</span></label>
+              <label class="sv-chip"><input type="checkbox" name="features" value="family_alert"><span>가족 알림</span></label>
+              <label class="sv-chip"><input type="checkbox" name="features" value="care_request"><span>돌봄 부탁 · 하트</span></label>
+              <label class="sv-chip"><input type="checkbox" name="features" value="walk_safety"><span>산책 안전도 · 비 알림</span></label>
+              <label class="sv-chip"><input type="checkbox" name="features" value="rhythm"><span>리듬 리포트</span></label>
+              <label class="sv-chip"><input type="checkbox" name="features" value="badges"><span>출석 · 업적</span></label>
             </div>
-            <input type="text" name="acquisition_other" placeholder="기타: 직접 적어주세요" style="margin-top:10px;" />
-        </div>
-      </section>
+          </fieldset>
 
-      <section class="card">
-        <h2>기록은 보통 누가 하나요? <span class="required-tag">필수</span></h2>
-        <div class="field" style="margin-top:12px;">
-            <div class="radio-grid">
-            <label class="radio-chip"><input type="radio" name="who" value="me" required /><span>나 혼자</span></label>
-            <label class="radio-chip"><input type="radio" name="who" value="turns" /><span>가족과 번갈아</span></label>
-            <label class="radio-chip"><input type="radio" name="who" value="family" /><span>가족이 주로</span></label>
+          <fieldset class="sv-q" data-req data-pick-one="reasons">
+            <legend class="sv-qt"><span class="sv-qn">5</span><span>응가메이트를 쓰는 이유는요?</span></legend>
+            <p class="sv-sub">여러 개 골라도 돼요</p>
+            <div class="sv-chips">
+              <label class="sv-chip"><input type="checkbox" name="reasons" value="family_logged"><span>가족이 기록했는지 보려고</span></label>
+              <label class="sv-chip"><input type="checkbox" name="reasons" value="last_time"><span>마지막 응가 · 쉬 시간</span></label>
+              <label class="sv-chip"><input type="checkbox" name="reasons" value="skip_asking"><span>가족에게 묻기 번거로워서</span></label>
+              <label class="sv-chip"><input type="checkbox" name="reasons" value="safety"><span>산책해도 되는 날씨인지</span></label>
+              <label class="sv-chip"><input type="checkbox" name="reasons" value="health"><span>건강 관리</span></label>
+              <label class="sv-chip"><input type="checkbox" name="reasons" value="goals"><span>목표 채우는 재미</span></label>
+              <label class="sv-chip"><input type="checkbox" name="reasons" value="vet"><span>병원에 보여주려고</span></label>
+              <label class="sv-chip"><input type="checkbox" name="reasons" value="photos"><span>사진으로 남기려고</span></label>
+              <label class="sv-chip"><input type="checkbox" name="reasons" value="poop_spots"><span>어디서 쌌는지 보려고</span></label>
+              <label class="sv-chip"><input type="checkbox" name="reasons" value="meal_amount"><span>밥 양 관리</span></label>
+              <label class="sv-chip"><input type="checkbox" name="reasons" value="other"><span>기타</span></label>
             </div>
-        </div>
-      </section>
+            <input type="text" class="sv-field" name="reasons_other" maxlength="200" placeholder="기타: 직접 적어 주세요" aria-label="쓰는 이유 기타: 직접 적어 주세요" hidden disabled>
+          </fieldset>
 
-      <section class="card">
-        <h2>있는 줄 몰랐던 기능이 있다면요? <span class="optional-tag">선택</span></h2>
-        <p class="section-sub">여러 개 골라도 돼요</p>
-        <div class="field" style="margin-top:12px;">
-            <div class="radio-grid">
-            <label class="radio-chip"><input type="checkbox" name="unknown" value="widget" /><span>홈 화면 위젯</span></label>
-            <label class="radio-chip"><input type="checkbox" name="unknown" value="care_request" /><span>돌봄 부탁</span></label>
-            <label class="radio-chip"><input type="checkbox" name="unknown" value="walk_safety" /><span>산책 안전도</span></label>
-            <label class="radio-chip"><input type="checkbox" name="unknown" value="shake" /><span>흔들어서 산책 시작</span></label>
-            <label class="radio-chip"><input type="checkbox" name="unknown" value="like" /><span>기록 좋아요</span></label>
-            <label class="radio-chip"><input type="checkbox" name="unknown" value="invite" /><span>가족 초대 코드</span></label>
-            <label class="radio-chip"><input type="checkbox" name="unknown" value="all_known" /><span>다 알고 있어요</span></label>
+          <fieldset class="sv-q" data-req>
+            <legend class="sv-qt"><span class="sv-qn">6</span><span>앱은 얼마나 자주 여나요?</span></legend>
+            <div class="sv-chips">
+              <label class="sv-chip"><input type="radio" name="open_freq" value="several_daily" required><span>하루 여러 번</span></label>
+              <label class="sv-chip"><input type="radio" name="open_freq" value="daily"><span>하루 한 번</span></label>
+              <label class="sv-chip"><input type="radio" name="open_freq" value="few_days"><span>며칠에 한 번</span></label>
+              <label class="sv-chip"><input type="radio" name="open_freq" value="rarely"><span>거의 안 열어요</span></label>
             </div>
-        </div>
-      </section>
+          </fieldset>
 
-      <section class="card">
-        <h2>없으면 가장 아쉬울 기능 하나만요 <span class="required-tag">필수</span></h2>
-        <div class="field" style="margin-top:12px;">
-            <div class="radio-grid">
-            <label class="radio-chip"><input type="radio" name="most_valued" value="gauge" required /><span>홈의 응가·쉬 게이지로 기록</span></label>
-            <label class="radio-chip"><input type="radio" name="most_valued" value="meal_gauge" /><span>먹보 게이지로 밥 기록</span></label>
-            <label class="radio-chip"><input type="radio" name="most_valued" value="walk" /><span>산책 시작·끝내기로 기록</span></label>
-            <label class="radio-chip"><input type="radio" name="most_valued" value="plus" /><span>하단 + 버튼으로 기록</span></label>
-            <label class="radio-chip"><input type="radio" name="most_valued" value="widget" /><span>홈 화면 위젯</span></label>
-            <label class="radio-chip"><input type="radio" name="most_valued" value="records" /><span>기록 탭에서 지난 기록 보기</span></label>
-            <label class="radio-chip"><input type="radio" name="most_valued" value="family_alert" /><span>가족 기록 알림 받기</span></label>
-            <label class="radio-chip"><input type="radio" name="most_valued" value="care_request" /><span>돌봄 부탁 보내기 (산책·응가·쉬)</span></label>
-            <label class="radio-chip"><input type="radio" name="most_valued" value="walk_safety" /><span>산책 안전도·날씨 보기</span></label>
-            <label class="radio-chip"><input type="radio" name="most_valued" value="gauge_alert" /><span>응가·쉬 게이지 알림</span></label>
-            <label class="radio-chip"><input type="radio" name="most_valued" value="walk_routine" /><span>산책 루틴 알림</span></label>
+          <fieldset class="sv-q" data-req data-pick-one="forget_moments">
+            <legend class="sv-qt"><span class="sv-qn">7</span><span>기록을 깜빡하는 건 주로 언제예요?</span></legend>
+            <p class="sv-sub">여러 개 골라도 돼요</p>
+            <div class="sv-chips">
+              <label class="sv-chip"><input type="checkbox" name="forget_moments" value="hands_full"><span>산책 중 손이 없을 때</span></label>
+              <label class="sv-chip"><input type="checkbox" name="forget_moments" value="morning_rush"><span>출근 준비로 바쁠 때</span></label>
+              <label class="sv-chip"><input type="checkbox" name="forget_moments" value="late_night"><span>밤늦게</span></label>
+              <label class="sv-chip"><input type="checkbox" name="forget_moments" value="family_unsure"><span>가족이 했는지 몰라서</span></label>
+              <label class="sv-chip"><input type="checkbox" name="forget_moments" value="rarely"><span>잘 안 깜빡해요</span></label>
             </div>
-        </div>
-      </section>
+          </fieldset>
 
-      <section class="card">
-        <h2>있으면 좋겠는 기능은요? <span class="optional-tag">선택</span></h2>
-        <p class="section-sub">여러 개 골라도 돼요</p>
-        <div class="field" style="margin-top:12px;">
-            <div class="radio-grid">
-            <label class="radio-chip"><input type="checkbox" name="wanted" value="home_edit" /><span>홈 화면 편집 (보고 싶은 것만 배치)</span></label>
-            <label class="radio-chip"><input type="checkbox" name="wanted" value="poop_map" /><span>똥 스팟 지도 (어디서 많이 쌌는지)</span></label>
-            <label class="radio-chip"><input type="checkbox" name="wanted" value="family_score" /><span>가족 중 누가 강아지를 많이 챙겼는지 보기</span></label>
-            <label class="radio-chip"><input type="checkbox" name="wanted" value="rhythm" /><span>응가·쉬 시간대 패턴(리듬) 보기</span></label>
-            <label class="radio-chip"><input type="checkbox" name="wanted" value="predict" /><span>다음 응가 예상 시간 알림</span></label>
-            <label class="radio-chip"><input type="checkbox" name="wanted" value="health_alert" /><span>건강 변화(설사·딱딱함) 알림</span></label>
+          <fieldset class="sv-q" data-req>
+            <legend class="sv-qt"><span class="sv-qn">8</span><span>알림은 어때요?</span></legend>
+            <div class="sv-chips">
+              <label class="sv-chip"><input type="radio" name="alert_amount" value="too_many" required><span>너무 많아요</span></label>
+              <label class="sv-chip"><input type="radio" name="alert_amount" value="just_right"><span>딱 좋아요</span></label>
+              <label class="sv-chip"><input type="radio" name="alert_amount" value="want_more"><span>더 받고 싶어요</span></label>
+              <label class="sv-chip"><input type="radio" name="alert_amount" value="off"><span>알림을 꺼 뒀어요</span></label>
             </div>
-            <input type="text" name="wanted_other" placeholder="기타: 직접 적어주세요" style="margin-top:10px;" />
-        </div>
-      </section>
+          </fieldset>
 
-      <section class="card">
-        <h2>불편했던 점이나 하고 싶은 말 <span class="required-tag">필수</span></h2>
-        <p class="section-sub">50자 이상 적어 주세요. 불편한 점, 바라는 점, 강아지와 어떻게 쓰고 있는지 다 좋아요</p>
-        <div class="field" style="margin-top:12px;">
-            <textarea id="feedback" name="feedback" placeholder="예: 아침엔 제가, 저녁엔 남편이 산책하는데 누가 기록했는지 헷갈릴 때가 있어요" required></textarea>
-            <p class="char-count" id="feedback-count" aria-live="polite">0 / 50자</p>
-        </div>
-      </section>
+          <fieldset class="sv-q" data-req>
+            <legend class="sv-qt"><span class="sv-qn">9</span><span>새 기능은 써 보니 어땠어요?</span></legend>
+            <p class="sv-sub">기능마다 하나씩 골라 주세요</p>
+            <div class="sv-rate">
+              <div class="sv-rate-head" aria-hidden="true"><span></span><span>안 써봤어요</span><span>별로예요</span><span>괜찮아요</span><span>최고예요</span></div>
+              <div class="sv-rate-row" role="radiogroup" aria-labelledby="rate-poop_map"><span id="rate-poop_map">똥 지도</span>
+                <label class="sv-cell"><input type="radio" name="rate_poop_map" value="not_used" required><span></span><b class="sv-sr">안 써봤어요</b></label>
+                <label class="sv-cell"><input type="radio" name="rate_poop_map" value="meh"><span></span><b class="sv-sr">별로예요</b></label>
+                <label class="sv-cell"><input type="radio" name="rate_poop_map" value="ok"><span></span><b class="sv-sr">괜찮아요</b></label>
+                <label class="sv-cell"><input type="radio" name="rate_poop_map" value="great"><span></span><b class="sv-sr">최고예요</b></label>
+              </div>
+              <div class="sv-rate-row" role="radiogroup" aria-labelledby="rate-photo"><span id="rate-photo">사진 기록</span>
+                <label class="sv-cell"><input type="radio" name="rate_photo" value="not_used" required><span></span><b class="sv-sr">안 써봤어요</b></label>
+                <label class="sv-cell"><input type="radio" name="rate_photo" value="meh"><span></span><b class="sv-sr">별로예요</b></label>
+                <label class="sv-cell"><input type="radio" name="rate_photo" value="ok"><span></span><b class="sv-sr">괜찮아요</b></label>
+                <label class="sv-cell"><input type="radio" name="rate_photo" value="great"><span></span><b class="sv-sr">최고예요</b></label>
+              </div>
+              <div class="sv-rate-row" role="radiogroup" aria-labelledby="rate-live_walk"><span id="rate-live_walk">실시간 산책</span>
+                <label class="sv-cell"><input type="radio" name="rate_live_walk" value="not_used" required><span></span><b class="sv-sr">안 써봤어요</b></label>
+                <label class="sv-cell"><input type="radio" name="rate_live_walk" value="meh"><span></span><b class="sv-sr">별로예요</b></label>
+                <label class="sv-cell"><input type="radio" name="rate_live_walk" value="ok"><span></span><b class="sv-sr">괜찮아요</b></label>
+                <label class="sv-cell"><input type="radio" name="rate_live_walk" value="great"><span></span><b class="sv-sr">최고예요</b></label>
+              </div>
+              <div class="sv-rate-row" role="radiogroup" aria-labelledby="rate-walk_receipt"><span id="rate-walk_receipt">산책 영수증</span>
+                <label class="sv-cell"><input type="radio" name="rate_walk_receipt" value="not_used" required><span></span><b class="sv-sr">안 써봤어요</b></label>
+                <label class="sv-cell"><input type="radio" name="rate_walk_receipt" value="meh"><span></span><b class="sv-sr">별로예요</b></label>
+                <label class="sv-cell"><input type="radio" name="rate_walk_receipt" value="ok"><span></span><b class="sv-sr">괜찮아요</b></label>
+                <label class="sv-cell"><input type="radio" name="rate_walk_receipt" value="great"><span></span><b class="sv-sr">최고예요</b></label>
+              </div>
+              <div class="sv-rate-row" role="radiogroup" aria-labelledby="rate-meal"><span id="rate-meal">밥 · 간식 기록</span>
+                <label class="sv-cell"><input type="radio" name="rate_meal" value="not_used" required><span></span><b class="sv-sr">안 써봤어요</b></label>
+                <label class="sv-cell"><input type="radio" name="rate_meal" value="meh"><span></span><b class="sv-sr">별로예요</b></label>
+                <label class="sv-cell"><input type="radio" name="rate_meal" value="ok"><span></span><b class="sv-sr">괜찮아요</b></label>
+                <label class="sv-cell"><input type="radio" name="rate_meal" value="great"><span></span><b class="sv-sr">최고예요</b></label>
+              </div>
+              <div class="sv-rate-row" role="radiogroup" aria-labelledby="rate-badges"><span id="rate-badges">출석 · 업적</span>
+                <label class="sv-cell"><input type="radio" name="rate_badges" value="not_used" required><span></span><b class="sv-sr">안 써봤어요</b></label>
+                <label class="sv-cell"><input type="radio" name="rate_badges" value="meh"><span></span><b class="sv-sr">별로예요</b></label>
+                <label class="sv-cell"><input type="radio" name="rate_badges" value="ok"><span></span><b class="sv-sr">괜찮아요</b></label>
+                <label class="sv-cell"><input type="radio" name="rate_badges" value="great"><span></span><b class="sv-sr">최고예요</b></label>
+              </div>
+            </div>
+          </fieldset>
 
-      <section class="card">
-        <h2>보호하는 강아지 이름 <span class="required-tag">필수</span></h2>
-        <p class="section-sub">앱에 등록한 이름으로 적어 주세요. 여러 마리면 쉼표로 나눠 주세요</p>
-        <div class="field" style="margin-top:12px;">
-            <input type="text" id="dog_name" name="dog_name" placeholder="예: 메로나" maxlength="60" required />
-        </div>
-      </section>
+          <fieldset class="sv-q">
+            <legend class="sv-qt"><span class="sv-qn">10</span><span>이번에 처음 알게 된 기능이 있나요?<span class="sv-tag">선택</span></span></legend>
+            <p class="sv-sub">여러 개 골라도 돼요</p>
+            <div class="sv-chips">
+              <label class="sv-chip"><input type="checkbox" name="unknown" value="widget"><span>홈 화면 위젯</span></label>
+              <label class="sv-chip"><input type="checkbox" name="unknown" value="shake"><span>흔들어서 산책 시작</span></label>
+              <label class="sv-chip"><input type="checkbox" name="unknown" value="home_edit"><span>꾹 눌러 홈 편집</span></label>
+              <label class="sv-chip"><input type="checkbox" name="unknown" value="care_request"><span>돌봄 부탁</span></label>
+              <label class="sv-chip"><input type="checkbox" name="unknown" value="poop_map"><span>똥 지도</span></label>
+              <label class="sv-chip"><input type="checkbox" name="unknown" value="walk_receipt"><span>산책 영수증</span></label>
+              <label class="sv-chip"><input type="checkbox" name="unknown" value="multi_dog"><span>강아지 여러 마리</span></label>
+              <label class="sv-chip"><input type="checkbox" name="unknown" value="all_known"><span>다 알고 있었어요</span></label>
+            </div>
+          </fieldset>
 
-      <section class="card">
-        <h2>기프티콘 받을 연락처</h2>
-        <p class="section-sub">기프티콘 발송을 위해 필요해요</p>
-        <div class="field">
-          <label class="field-label" for="name">앱에 가입한 이름 <span class="required-tag">필수</span></label>
-          <input type="text" id="name" name="name" autocomplete="name" maxlength="60" required />
-          <p class="hint" style="margin-top:6px;margin-bottom:0;">앱에서 쓰는 이름 그대로 적어 주세요. 기록 확인에 써요</p>
-        </div>
-        <div class="field">
-          <label class="field-label" for="phone">휴대폰번호 <span class="required-tag">필수</span></label>
-          <input type="text" id="phone" name="phone" placeholder="010-0000-0000" autocomplete="tel" pattern="01[0-9]-?[0-9]{3,4}-?[0-9]{4}" title="010-0000-0000 형식으로 입력해주세요" required />
-          <p class="hint" style="margin-top:6px;margin-bottom:0;color:var(--pink-dark);font-weight:700;">
-            투썸플레이스 아메리카노를 카카오톡 선물하기로 보내드리려면 정확한 번호가 꼭 필요해요!
-          </p>
-        </div>
-      </section>
+          <div class="sv-q" data-req>
+            <label class="sv-qt" for="most_valued"><span class="sv-qn">11</span><span>없어지면 가장 아쉬울 기능 하나만요</span></label>
+            <select class="sv-field" id="most_valued" name="most_valued" required>
+              <option value="">골라 주세요</option>
+              <option value="gauge">응가 · 쉬 게이지</option>
+              <option value="meal_gauge">밥 · 간식 · 음료 · 약</option>
+              <option value="walk">산책 기록</option>
+              <option value="photo">사진 기록</option>
+              <option value="poop_map">똥 지도</option>
+              <option value="live_walk">가족 실시간 산책 위치</option>
+              <option value="walk_receipt">산책 영수증</option>
+              <option value="shake">흔들어서 산책 시작</option>
+              <option value="widget">홈 화면 위젯</option>
+              <option value="home_edit">홈 편집</option>
+              <option value="family_alert">가족 알림</option>
+              <option value="care_request">돌봄 부탁 · 하트</option>
+              <option value="walk_safety">산책 안전도 · 비 알림</option>
+              <option value="rhythm">리듬 리포트</option>
+              <option value="badges">출석 · 업적</option>
+            </select>
+          </div>
 
-      <section class="card">
-        <h2>개인정보 수집·이용 동의</h2>
-        <div class="consent-box">
-          <dl>
-            <dt>수집 항목</dt><dd>이름, 휴대폰번호, 강아지 이름, 설문 답변</dd>
-            <dt>수집 목적</dt><dd>설문 참여자 확인 및 사은품(기프티콘) 발송</dd>
-            <dt>보유 기간</dt><dd>사은품 발송 완료 후 즉시 파기</dd>
-          </dl>
-          <p style="margin:12px 0 0;color:var(--muted);">동의를 거부하실 수 있으며, 거부 시 사은품 발송이 어려울 수 있어요.</p>
-          <label class="consent-check">
-            <input type="checkbox" id="consent" name="consent" required />
-            위 내용에 동의합니다. <span class="required-tag" style="margin-left:2px;">필수</span>
-          </label>
-        </div>
-      </section>
+          <fieldset class="sv-q">
+            <legend class="sv-qt"><span class="sv-qn">12</span><span>다음에 생기면 좋겠는 기능은요?<span class="sv-tag">선택</span></span></legend>
+            <p class="sv-sub">여러 개 골라도 돼요</p>
+            <div class="sv-chips">
+              <label class="sv-chip"><input type="checkbox" name="wanted" value="vet_records"><span>병원 · 접종 기록</span></label>
+              <label class="sv-chip"><input type="checkbox" name="wanted" value="weight"><span>몸무게 기록</span></label>
+              <label class="sv-chip"><input type="checkbox" name="wanted" value="send_to_vet"><span>수의사에게 기록 보내기</span></label>
+              <label class="sv-chip"><input type="checkbox" name="wanted" value="grooming"><span>미용 · 목욕 기록</span></label>
+              <label class="sv-chip"><input type="checkbox" name="wanted" value="walk_buddies"><span>동네 산책 친구</span></label>
+              <label class="sv-chip"><input type="checkbox" name="wanted" value="compare_dogs"><span>여러 마리 비교</span></label>
+              <label class="sv-chip"><input type="checkbox" name="wanted" value="other"><span>기타</span></label>
+            </div>
+            <input type="text" class="sv-field" name="wanted_other" maxlength="200" placeholder="기타: 직접 적어 주세요" aria-label="생기면 좋겠는 기능 기타: 직접 적어 주세요" hidden disabled>
+          </fieldset>
+        </section>
 
-      <div class="form-actions">
-        <button type="submit" class="cta" id="submit-btn">제출하기</button>
-        <p class="status-msg" id="status-msg"></p>
-        <div class="fallback" id="fallback-box">
-          제출이 잘 안 되면, 이 내용을 복사해서 <a href="mailto:jin@pixelberry.io">jin@pixelberry.io</a>으로 보내주세요.
-          <br />
+        <!-- 3단계 · 한마디 -->
+        <section class="sv-stage" id="sv-stage-3" aria-labelledby="sv-stage-3-h">
+          <h2 id="sv-stage-3-h">3 · 한마디</h2>
+
+          <fieldset class="sv-q" data-req>
+            <legend class="sv-qt"><span class="sv-qn">13</span><span>응가메이트는 어떻게 알게 됐어요?</span></legend>
+            <div class="sv-chips">
+              <label class="sv-chip"><input type="radio" name="acquisition" value="store" required><span>앱스토어 검색</span></label>
+              <label class="sv-chip"><input type="radio" name="acquisition" value="search"><span>네이버 · 구글 검색</span></label>
+              <label class="sv-chip"><input type="radio" name="acquisition" value="instagram"><span>인스타그램</span></label>
+              <label class="sv-chip"><input type="radio" name="acquisition" value="threads"><span>스레드</span></label>
+              <label class="sv-chip"><input type="radio" name="acquisition" value="tiktok"><span>틱톡</span></label>
+              <label class="sv-chip"><input type="radio" name="acquisition" value="youtube"><span>유튜브</span></label>
+              <label class="sv-chip"><input type="radio" name="acquisition" value="daangn"><span>당근</span></label>
+              <label class="sv-chip"><input type="radio" name="acquisition" value="reddit"><span>레딧</span></label>
+              <label class="sv-chip"><input type="radio" name="acquisition" value="community"><span>커뮤니티 · 카페</span></label>
+              <label class="sv-chip"><input type="radio" name="acquisition" value="friend"><span>지인 추천</span></label>
+              <label class="sv-chip"><input type="radio" name="acquisition" value="invite"><span>가족 초대</span></label>
+              <label class="sv-chip"><input type="radio" name="acquisition" value="other"><span>기타</span></label>
+            </div>
+            <input type="text" class="sv-field" name="acquisition_other" maxlength="200" placeholder="기타: 어디서 알게 됐는지 적어 주세요" aria-label="알게 된 곳 기타: 직접 적어 주세요" hidden disabled>
+          </fieldset>
+
+          <fieldset class="sv-q" data-req>
+            <legend class="sv-qt"><span class="sv-qn">14</span><span>주변 견주에게 추천할 마음이 얼마나 있어요?</span></legend>
+            <div class="sv-nps">
+              <label class="sv-cell"><input type="radio" name="nps" value="0" required><span>0</span><b class="sv-sr">전혀 없어요</b></label>
+              <label class="sv-cell"><input type="radio" name="nps" value="1"><span>1</span></label>
+              <label class="sv-cell"><input type="radio" name="nps" value="2"><span>2</span></label>
+              <label class="sv-cell"><input type="radio" name="nps" value="3"><span>3</span></label>
+              <label class="sv-cell"><input type="radio" name="nps" value="4"><span>4</span></label>
+              <label class="sv-cell"><input type="radio" name="nps" value="5"><span>5</span></label>
+              <label class="sv-cell"><input type="radio" name="nps" value="6"><span>6</span></label>
+              <label class="sv-cell"><input type="radio" name="nps" value="7"><span>7</span></label>
+              <label class="sv-cell"><input type="radio" name="nps" value="8"><span>8</span></label>
+              <label class="sv-cell"><input type="radio" name="nps" value="9"><span>9</span></label>
+              <label class="sv-cell"><input type="radio" name="nps" value="10"><span>10</span><b class="sv-sr">꼭 추천해요</b></label>
+            </div>
+            <div class="sv-ends" aria-hidden="true"><span>전혀 없어요</span><span>꼭 추천해요</span></div>
+          </fieldset>
+
+          <div class="sv-q" data-req>
+            <label class="sv-qt" for="feedback"><span class="sv-qn">15</span><span>불편했던 점이나 바라는 점을 적어 주세요</span></label>
+            <p class="sv-sub" id="feedback-sub">50자 이상 써 주세요. 불편한 점, 바라는 점, 강아지와 어떻게 쓰는지 다 좋아요</p>
+            <textarea class="sv-field" id="feedback" name="feedback" placeholder="예: 산책 끝나고 사진을 고를 때 앨범이 바로 열리면 좋겠어요" aria-describedby="feedback-sub feedback-count" required></textarea>
+            <p class="sv-count" id="feedback-count" aria-live="polite">0 / 50자</p>
+          </div>
+        </section>
+
+        <!-- 기프티콘 받을 곳 -->
+        <section class="sv-giftbox" aria-labelledby="gift-h">
+          <h2 id="gift-h">기프티콘 받을 곳</h2>
+          <p>적어 주신 가입 이름과 강아지 이름으로 기록한 날이 7일 이상인지 확인하고 보내드려요. 연락처는 기프티콘을 보낸 뒤 지워요.</p>
+          <div>
+            <label class="sv-label" for="dog_name">강아지 이름</label>
+            <input type="text" class="sv-field" id="dog_name" name="dog_name" placeholder="예: 쿠키" maxlength="60" aria-describedby="dog_name-hint" required>
+            <p class="sv-hint" id="dog_name-hint">앱에 등록한 이름으로 적어 주세요. 여러 마리면 쉼표로 나눠 주세요</p>
+          </div>
+          <div>
+            <label class="sv-label" for="name">앱에 가입한 이름</label>
+            <input type="text" class="sv-field" id="name" name="name" autocomplete="name" maxlength="60" aria-describedby="name-hint" required>
+            <p class="sv-hint" id="name-hint">앱에서 쓰는 이름 그대로 적어 주세요. 기록 확인에 써요</p>
+          </div>
+          <div>
+            <label class="sv-label" for="phone">휴대폰 번호</label>
+            <input type="tel" class="sv-field" id="phone" name="phone" placeholder="010-0000-0000" autocomplete="tel" inputmode="tel" pattern="01[0-9]-?[0-9]{3,4}-?[0-9]{4}" title="010-0000-0000 형식으로 입력해 주세요" aria-describedby="phone-hint" required>
+            <p class="sv-hint pink" id="phone-hint">투썸플레이스 아메리카노를 카카오톡 선물하기로 보내드리려면 정확한 번호가 꼭 필요해요!</p>
+          </div>
+          <div class="sv-consent">
+            <dl>
+              <dt>수집 항목</dt><dd>이름, 휴대폰번호, 강아지 이름, 설문 답변</dd>
+              <dt>수집 목적</dt><dd>설문 참여자 확인 및 사은품(기프티콘) 발송</dd>
+              <dt>보유 기간</dt><dd>사은품 발송 완료 후 즉시 파기</dd>
+            </dl>
+            <p>동의를 거부하실 수 있으며, 거부 시 사은품 발송이 어려울 수 있어요.</p>
+            <label class="sv-check"><input type="checkbox" id="consent" name="consent" required>기프티콘 발송을 위한 개인정보 수집·이용에 동의해요</label>
+          </div>
+        </section>
+
+        <div class="sv-actions">
+          <button type="submit" class="sv-submit" id="submit-btn">설문 보내기</button>
+          <p class="sv-status" id="status-msg" role="status"></p>
+        </div>
+        <div class="sv-fallback" id="fallback-box" hidden>
+          제출이 잘 안 되면, 이 내용을 복사해서 <a href="mailto:jin@pixelberry.io">jin@pixelberry.io</a>으로 보내 주세요.
           <button type="button" id="copy-btn">답변 복사하기</button>
         </div>
-      </div>
-    </form>
+      </form>
 
-    <div class="thanks" id="thanks-view" style="display:none;">
-      <h2>감사해요!</h2>
-      <p>답변 잘 받았어요. 앱 기록을 확인하고 7일 이상 기록해 주셨다면 1~2일 안에 남겨 주신 번호로 아메리카노를 보내드릴게요.</p>
+      <div class="thanks" id="thanks-view" style="display:none;">
+        <h2>감사해요!</h2>
+        <p>답변 잘 받았어요. 앱 기록을 확인하고 7일 이상 기록해 주셨다면 1~2일 안에 남겨 주신 번호로 아메리카노를 보내드릴게요.</p>
+      </div>
     </div>
   </main>
 
@@ -498,116 +476,218 @@
   <script>
     const SUPABASE_URL = "https://mjdgzdurhzickxombuuh.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_hZrUCKMRpkABGiZD6LiZrA_rWXZpcRR";
-    const LABELS = {};
-    document.querySelectorAll('.radio-chip input').forEach((i) => { (LABELS[i.name] ??= {})[i.value] = i.nextElementSibling.textContent; });
-    const SRC = new URLSearchParams(location.search).get('src') || null;
-
-    function collectData(form) {
-      const fd = new FormData(form);
-      const get = (k) => (fd.get(k) || "").toString().trim();
-      const all = (k) => fd.getAll(k).map(String);
-      const withOther = (k) => { const o = get(k + "_other"); const v = all(k); return o ? [...v, "other: " + o] : v; };
-      return {
-        features: all("features"), reasons: withOther("reasons"), potty: get("potty"), who: get("who"),
-        unknown: all("unknown"), most_valued: get("most_valued"), wanted: withOther("wanted"), feedback: get("feedback"), dog_name: get("dog_name"),
-        acquisition: get("acquisition") === "other" ? (get("acquisition_other") ? "other: " + get("acquisition_other") : "other") : get("acquisition"),
-        name: get("name"), phone: get("phone"),
-      };
-    }
-
-    function words(k, vals) { return vals.map((v) => (LABELS[k] && LABELS[k][v]) || v).join(", ") || "-"; }
-    function buildSummary(d) {
-      return [
-        `자주 쓰는 기능은요?: ${words("features", d.features)}`,
-        `응가메이트를 쓰는 이유는요?: ${words("reasons", d.reasons)}`,
-        `강아지는 주로 어디서 배변하나요?: ${words("potty", [d.potty])}`,
-        `기록은 보통 누가 하나요?: ${words("who", [d.who])}`,
-        `응가메이트를 어떻게 알게 됐나요?: ${words("acquisition", [d.acquisition])}`,
-        `있는 줄 몰랐던 기능이 있다면요?: ${words("unknown", d.unknown)}`,
-        `없으면 가장 아쉬울 기능 하나만요: ${words("most_valued", [d.most_valued])}`,
-        `있으면 좋겠는 기능은요?: ${words("wanted", d.wanted)}`,
-        `불편했던 점이나 하고 싶은 말: ${d.feedback || "-"}`,
-        `보호하는 강아지 이름: ${d.dog_name}`,
-        `가입 이름: ${d.name || "-"}`,
-        `휴대폰번호: ${d.phone}`,
-      ].join("\n");
-    }
+    const LANG = "ko";
+    const SRC = new URLSearchParams(location.search).get("src") || null;
+    const T = {
+      pickOne: "하나 이상 골라 주세요.",
+      other: "기타를 골랐다면 내용을 적어 주세요.",
+      acquisitionOther: "기타를 골랐다면 어디서 알게 됐는지 적어 주세요.",
+      feedback: (n) => `50자 이상 적어 주세요. 지금 ${n}자예요.`,
+      count: (n) => `${n} / 50자`,
+      stageDone: " · 다 답했어요",
+      sending: "보내는 중...",
+      submit: "설문 보내기",
+      failed: "전송에 실패했어요. 아래 방법으로 다시 시도해 주세요.",
+      copied: "복사했어요! 메일로 보내 주세요.",
+      copyManual: "자동 복사가 안 돼서 아래 칸에 내용을 띄웠어요. 직접 복사해 주세요.",
+      title: "[응가메이트 5분 설문]",
+      otherLabel: "기타",
+      dog: "강아지 이름", name: "가입 이름", phone: "휴대폰번호",
+    };
+    // 9번 새 기능 만족도 — DB feature_ratings의 키 (값: not_used · meh · ok · great)
+    const RATED = ["poop_map", "photo", "live_walk", "walk_receipt", "meal", "badges"];
+    const MIN_FEEDBACK = 50;
 
     const form = document.getElementById("interview-form");
-    // 「기타」를 고르면 어디서 알게 됐는지 적어야 넘어간다
-    const acquisitionOther = form.querySelector('input[name="acquisition_other"]');
-    function checkAcquisitionOther() {
-      const picked = form.querySelector('input[name="acquisition"]:checked');
-      const needsText = !!picked && picked.value === "other";
-      acquisitionOther.required = needsText;
-      acquisitionOther.setCustomValidity(needsText && !acquisitionOther.value.trim() ? "기타를 골랐다면 어디서 알게 됐는지 적어 주세요." : "");
+    const $ = (sel, root = form) => root.querySelector(sel);
+    const $$ = (sel, root = form) => [...root.querySelectorAll(sel)];
+    const clean = (el) => el.textContent.replace(/\s+/g, " ").trim();
+
+    // 여러 개 고르는 필수 문항은 하나 이상 골라야 넘어간다 (첫 보기에 안내를 단다)
+    const PICK_ONE = $$("[data-pick-one]").map((f) => f.dataset.pickOne);
+    function checkPickOne(name) {
+      const boxes = $$(`input[type="checkbox"][name="${name}"]`);
+      boxes[0].setCustomValidity(boxes.some((b) => b.checked) ? "" : T.pickOne);
     }
-    form.querySelectorAll('input[name="acquisition"]').forEach((r) => r.addEventListener("change", checkAcquisitionOther));
-    acquisitionOther.addEventListener("input", checkAcquisitionOther);
+    // 「기타」를 고르면 적는 칸이 열리고, 적어야 넘어간다
+    const WITH_OTHER = ["reasons", "wanted", "acquisition"];
+    function checkOther(name) {
+      const picked = $(`input[name="${name}"][value="other"]`).checked;
+      const box = $(`input[name="${name}_other"]`);
+      box.hidden = !picked;
+      box.disabled = !picked;
+      box.required = picked;
+      box.setCustomValidity(picked && !box.value.trim() ? (name === "acquisition" ? T.acquisitionOther : T.other) : "");
+    }
     // 자유 의견은 50자 이상 (공백은 한 칸으로 줄여서 센다) — "감사합니다" 한 줄로 넘어가지 않게
-    const MIN_FEEDBACK = 50;
     const feedbackEl = document.getElementById("feedback");
     const feedbackCount = document.getElementById("feedback-count");
     const feedbackLength = () => feedbackEl.value.replace(/\s+/g, " ").trim().length;
     function checkFeedback() {
       const n = feedbackLength();
-      feedbackCount.textContent = `${n} / ${MIN_FEEDBACK}자`;
+      feedbackCount.textContent = T.count(n);
       feedbackCount.classList.toggle("ok", n >= MIN_FEEDBACK);
-      feedbackEl.setCustomValidity(n >= MIN_FEEDBACK ? "" : `50자 이상 적어 주세요. 지금 ${n}자예요.`);
+      feedbackEl.setCustomValidity(n >= MIN_FEEDBACK ? "" : T.feedback(n));
     }
-    feedbackEl.addEventListener("input", checkFeedback);
-    checkFeedback();
+    function checkAll() {
+      PICK_ONE.forEach(checkPickOne);
+      WITH_OTHER.forEach(checkOther);
+      checkFeedback();
+    }
+
+    // 진행 단계 — 필수 문항을 다 답한 단계는 진한 초록, 지금 보고 있는 단계는 연한 초록
+    const stages = $$(".sv-stage");
+    const bars = $$(".sv-bars i");
+    const steps = $$(".sv-steps a");
+    const progress = $(".sv-progress");
+    function answered(q) {
+      if (q.querySelector("textarea")) return feedbackLength() >= MIN_FEEDBACK;
+      const select = q.querySelector("select");
+      if (select) return !!select.value;
+      const rows = $$('[role="radiogroup"]', q);
+      if (rows.length) return rows.every((r) => r.querySelector("input:checked"));
+      return !!q.querySelector("input:checked");
+    }
+    function paintProgress() {
+      const line = progress.getBoundingClientRect().bottom + 8;
+      let current = 0;
+      stages.forEach((s, i) => { if (s.getBoundingClientRect().top <= line) current = i; });
+      stages.forEach((s, i) => {
+        const done = $$(".sv-q[data-req]", s).every(answered);
+        const state = done ? "done" : i === current ? "current" : "todo";
+        bars[i].dataset.state = state;
+        steps[i].dataset.state = state;
+        if (i === current) steps[i].setAttribute("aria-current", "step");
+        else steps[i].removeAttribute("aria-current");
+        steps[i].querySelector(".sv-sr").textContent = done ? T.stageDone : "";
+      });
+    }
+    let painting = false;
+    window.addEventListener("scroll", () => {
+      if (painting) return;
+      painting = true;
+      requestAnimationFrame(() => { painting = false; paintProgress(); });
+    }, { passive: true });
+
+    form.addEventListener("change", (e) => {
+      const name = e.target.name;
+      if (PICK_ONE.includes(name)) checkPickOne(name);
+      if (WITH_OTHER.includes(name)) checkOther(name);
+      paintProgress();
+    });
+    form.addEventListener("input", (e) => {
+      const name = e.target.name;
+      if (name === "feedback") checkFeedback();
+      if (name && name.endsWith("_other")) checkOther(name.slice(0, -"_other".length));
+      paintProgress();
+    });
+    window.addEventListener("pageshow", () => { checkAll(); paintProgress(); });
+    checkAll();
+    paintProgress();
+
+    function collectData() {
+      const fd = new FormData(form);
+      const get = (k) => (fd.get(k) || "").toString().trim();
+      const all = (k) => fd.getAll(k).map(String);
+      const withOther = (k, v) => (v === "other" && get(k + "_other") ? "other: " + get(k + "_other") : v);
+      const ratings = {};
+      RATED.forEach((f) => { const v = get("rate_" + f); if (v) ratings[f] = v; });
+      return {
+        potty: get("potty"), who: get("who"), before_app: all("before_app"),
+        features: all("features"), reasons: all("reasons").map((v) => withOther("reasons", v)),
+        open_freq: get("open_freq"), forget_moments: all("forget_moments"), alert_amount: get("alert_amount"),
+        feature_ratings: ratings, unknown: all("unknown"), most_valued: get("most_valued"),
+        wanted: all("wanted").map((v) => withOther("wanted", v)),
+        acquisition: withOther("acquisition", get("acquisition")),
+        nps: get("nps") === "" ? null : Number(get("nps")),
+        feedback: get("feedback"), dog_name: get("dog_name"), name: get("name"), phone: get("phone"),
+      };
+    }
+
+    // 메일로 보낼 답변 — 화면에 보이는 문항·보기 글자 그대로
+    function labelOf(input) {
+      if (input.value === "other") {
+        const box = $(`input[name="${input.name}_other"]`);
+        return `${T.otherLabel}: ${(box && box.value.trim()) || "-"}`;
+      }
+      return clean(input.closest("label"));
+    }
+    function buildSummary() {
+      const lines = $$(".sv-q").map((q) => {
+        const title = q.querySelector(".sv-qt").cloneNode(true);
+        title.querySelectorAll(".sv-tag").forEach((t) => t.remove());
+        const rows = $$('[role="radiogroup"]', q);
+        const select = q.querySelector("select");
+        const text = q.querySelector("textarea");
+        let answer;
+        if (rows.length) {
+          answer = rows.map((r) => {
+            const c = r.querySelector("input:checked");
+            return `${clean(document.getElementById(r.getAttribute("aria-labelledby")))}: ${c ? labelOf(c) : "-"}`;
+          }).join(", ");
+        } else if (select) answer = select.value ? clean(select.selectedOptions[0]) : "-";
+        else if (text) answer = text.value.trim() || "-";
+        else answer = $$("input:checked", q).map(labelOf).join(", ") || "-";
+        return `${clean(title)}: ${answer}`;
+      });
+      const d = collectData();
+      return [...lines, `${T.dog}: ${d.dog_name || "-"}`, `${T.name}: ${d.name || "-"}`, `${T.phone}: ${d.phone || "-"}`].join("\n");
+    }
+
     const statusMsg = document.getElementById("status-msg");
     const submitBtn = document.getElementById("submit-btn");
     const fallbackBox = document.getElementById("fallback-box");
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      checkFeedback();
-      checkAcquisitionOther();
+      checkAll();
       if (!form.reportValidity()) return;
-      const d = collectData(form);
-      if (d.features.length === 0 || d.reasons.length === 0) { statusMsg.textContent = "1번과 2번은 하나 이상 골라주세요."; statusMsg.classList.add("error"); return; }
+      const d = collectData();
       submitBtn.disabled = true;
-      submitBtn.textContent = "보내는 중...";
+      submitBtn.textContent = T.sending;
       statusMsg.textContent = "";
       statusMsg.classList.remove("error");
-      fallbackBox.classList.remove("show");
+      fallbackBox.hidden = true;
       try {
         const res = await fetch(`${SUPABASE_URL}/rest/v1/interview_responses`, {
           method: "POST",
           headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, "Content-Type": "application/json", Prefer: "return=minimal" },
           body: JSON.stringify({
             name: d.name || null, phone: d.phone, consent: true,
-            features_used: d.features, reasons: d.reasons, potty_place: d.potty, who_logs: d.who,
+            potty_place: d.potty, who_logs: d.who, before_app: d.before_app,
+            features_used: d.features, reasons: d.reasons, open_freq: d.open_freq, forget_moments: d.forget_moments,
+            alert_amount: d.alert_amount, feature_ratings: d.feature_ratings,
             unknown_features: d.unknown, most_valued: d.most_valued, wanted_features: d.wanted,
-            feedback: d.feedback || null, dog_name: d.dog_name, acquisition: d.acquisition || null, lang: "ko", source: SRC,
+            acquisition: d.acquisition || null, nps: d.nps,
+            feedback: d.feedback || null, dog_name: d.dog_name, lang: LANG, source: SRC,
           }),
         });
         if (!res.ok) throw new Error(`submit failed: ${res.status}`);
-        if (window.posthog && window.posthog.capture) window.posthog.capture("survey_submitted", { lang: "ko", src: SRC });
+        if (window.posthog && window.posthog.capture) window.posthog.capture("survey_submitted", { lang: LANG, src: SRC, survey_version: 2 });
         form.style.display = "none";
+        document.querySelector(".sv-note").hidden = true;  // 다 냈으니 「모두 답해 주세요」 안내는 거둔다
         document.getElementById("thanks-view").style.display = "block";
         window.scrollTo({ top: 0, behavior: "smooth" });
       } catch (err) {
-        statusMsg.textContent = "전송에 실패했어요. 아래 방법으로 다시 시도해주세요.";
+        statusMsg.textContent = T.failed;
         statusMsg.classList.add("error");
-        fallbackBox.classList.add("show");
+        fallbackBox.hidden = false;
+        fallbackBox.scrollIntoView({ block: "nearest", behavior: "smooth" });
         submitBtn.disabled = false;
-        submitBtn.textContent = "제출하기";
+        submitBtn.textContent = T.submit;
       }
     });
 
     document.getElementById("copy-btn").addEventListener("click", async () => {
-      const text = `[응가메이트 3분 설문]\n${buildSummary(collectData(form))}`;
+      const text = `${T.title}\n${buildSummary()}`;
       try {
         await navigator.clipboard.writeText(text);
-        statusMsg.textContent = "복사했어요! 메일로 보내주세요.";
+        statusMsg.textContent = T.copied;
         statusMsg.classList.remove("error");
       } catch (err) {
         const src = document.getElementById("clipboard-source");
         src.style.position = "static"; src.style.left = "0"; src.style.top = "0"; src.value = text; src.select();
-        statusMsg.textContent = "자동 복사가 안 돼서 아래 칸에 내용을 띄웠어요. 직접 복사해주세요.";
+        statusMsg.textContent = T.copyManual;
       }
     });
   </script>
