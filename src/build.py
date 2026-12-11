@@ -198,7 +198,7 @@ OG_CHIP = {'ko': {'poop': '강아지 가이드', 'walk': '강아지 가이드', 
 # 「응가메이트」 칩은 바로 위 로고와 겹쳐서 — 페이지 성격으로
 OG_CHIP_SLUG = {s: {'ko': '이용 안내', 'en': 'Policies'} for s in ('privacy', 'terms', 'licenses')}
 OG_CHIP_SLUG.update({'support': {'ko': '고객 지원', 'en': 'Support'}, 'how-it-works': {'ko': '이렇게 써요', 'en': 'How it works'},
-                     'interview': {'ko': '5분 설문', 'en': '5-minute survey'}, 'download': {'ko': '무료 앱', 'en': 'Free app'}, 'invite': {'ko': '가족 초대', 'en': 'Family invite'}, '404': {'ko': '길을 잃었어요', 'en': 'Lost'}})
+                     'interview': {'ko': '5분 설문', 'en': '5-minute survey'}, 'invite': {'ko': '가족 초대', 'en': 'Family invite'}, '404': {'ko': '길을 잃었어요', 'en': 'Lost'}})
 # 응댕이 포즈 — 승인된 9개 중에서 (~/Desktop/응가메이트/홈페이지_v3_레이어/응댕이/포즈/)
 OG_POSE = {'poop': '응가중', 'walk': '안녕', 'tool': '응가중', 'story': '배보여주기', 'notice': '귀쫑긋', 'brand': '안녕', 'plain': '앉아있기'}
 OG_POSE_SLUG = {  # 가이드 글 머리 포즈 — OG 장면(src/og_scenes.py)과 같은 포즈. 2026-10-30에 만든 주제별 포즈(src/art/poses-new) 포함
@@ -211,7 +211,7 @@ OG_POSE_SLUG = {  # 가이드 글 머리 포즈 — OG 장면(src/og_scenes.py)�
     'jindo-outdoor-potty-why': 'stubborn', 'large-dog-outdoor-potty-why': 'bigwalk',
     'cruelty-free-korean-brands': 'picket', 'heartworm-treatment-shortage': 'meds',
     'winter-paw-pad-deicer': 'coat', 'winter-dog-water-urine': 'bowl', 'winter-dog-ticks': 'magnify', 'dog-tooth-brushing': '애교', 'dogs-and-snow': 'blanket', 'double-coat-winter-shedding': '배보여주기', 'winter-dog-constipation': '응가전', 'heartworm-prevention-winter': 'meds', 'dog-christmas-gift': 'trophy', 'dog-scarf-warmth': 'coat', 'dog-favorite-potty-spots': 'leaves', 'korean-winter-foods-for-dogs': 'bowl', 'holiday-toxic-foods': 'tummy', 'winter-nose-color': 'magnify', 'mixed-dog-day': 'family', 'shelter-dog-day': 'door',
-    'guide': '안녕', 'notice': '귀쫑긋', 'interview': 'mic', 'support': 'letter', 'how-it-works': 'phone', 'download': '애교', 'invite': 'letter', '404': '긁기',
+    'guide': '안녕', 'notice': '귀쫑긋', 'interview': 'mic', 'support': 'letter', 'how-it-works': 'phone', 'invite': 'letter', '404': '긁기',
 }
 
 
@@ -1487,7 +1487,8 @@ def interview(lang, kind='interview'):
 
 # ═════════════════════════════════════════════════════════ 다운로드 (스토어로 바로 보내기)
 def download():
-    og = og_image_for('/download/', 'ko', '', '<h1>응가메이트<br>무료 다운로드</h1>', 'brand')
+    # 공유 이미지는 리틀리 히어로를 가로로 다시 놓은 그림(12-11) — 앱 포스터·초대 공유 링크가 이 페이지라 늘 보인다
+    og = '/assets/og/download-ko.jpg'
     html = f'''<!doctype html>
 <html lang="ko">
 <head>
