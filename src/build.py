@@ -1487,8 +1487,8 @@ def interview(lang, kind='interview'):
 
 # ═════════════════════════════════════════════════════════ 다운로드 (스토어로 바로 보내기)
 def download():
-    # 공유 이미지는 리틀리 히어로를 가로로 다시 놓은 그림(12-11) — 앱 포스터·초대 공유 링크가 이 페이지라 늘 보인다
-    og = '/assets/og/download-ko.jpg'
+    # 공유 이미지는 리틀리 히어로를 가로로 다시 놓은 그림(12-11) — 앱 포스터·초대 공유 링크가 이 페이지라 늘 보인다. v2(12-12) = 잘린 종이비행기 고침
+    og = '/assets/og/download-ko-v2.jpg'
     html = f'''<!doctype html>
 <html lang="ko">
 <head>
