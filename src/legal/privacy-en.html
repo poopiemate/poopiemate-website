@@ -83,7 +83,7 @@
     <header>
       <div class="app-name">POOPIEMATE (응가메이트)</div>
       <h1>Privacy Policy</h1>
-      <div class="date">Effective Date: December 2, 2026 (posted December 1, 2026; first effective October 7, 2026)</div>
+      <div class="date">Effective Date: December 15, 2026 (posted December 15, 2026; first effective October 7, 2026)</div>
     </header>
 
     <section>
@@ -128,6 +128,7 @@
       <p>We retain personal information until you delete your account or submit a deletion request. When account deletion is completed, we delete the account and related data from our service database.</p>
       <p>However, information required by applicable law, minimal information needed for dispute handling, and customer support records may be retained for the necessary period and then deleted. Information that remains temporarily in backups or system logs is access-restricted and deleted or anonymized within 30 days.</p>
       <p>Live walk locations are deleted as soon as the walk ends or you sign out, and positions not updated for 30 minutes are deleted automatically by the server.</p>
+      <p>Records of the collection, use and provision of personal location information are logged automatically under Article 16(2) of the Korean Act on the Protection, Use, etc. of Location Information, kept for 6 months, and then destroyed.</p>
     </section>
 
     <section>
@@ -137,6 +138,7 @@
         <li>When you have given prior consent</li>
         <li>When required by law or requested by a law enforcement authority</li>
       </ul>
+      <p>Showing the places on records, walk routes and your live walk location to the family members who care for the same dog counts as providing personal location information to a third party under the Korean Act on the Protection, Use, etc. of Location Information. We provide it only with your consent, and each time we do, we notify your phone right away of the recipient, the time and the purpose. See our <a href="./location-en">Location-Based Services Terms</a> for details.</p>
     </section>
 
     <section>
@@ -147,8 +149,9 @@
         <li><strong>Expo (Expo Go / EAS)</strong> — App builds and push notifications</li>
         <li><strong>Google LLC</strong> — Firebase Cloud Messaging (push notifications)</li>
         <li><strong>Google LLC, Apple Inc., Kakao Corp.</strong> — Social login authentication</li>
-        <li><strong>Open-Meteo</strong> — Weather and air quality lookup based on location coordinates</li>
-        <li><strong>Apple Inc., Google LLC</strong> — Converting location coordinates to a neighborhood name (the device operating system's geocoding)</li>
+        <li><strong>Apple Inc.</strong> — Weather forecast lookup (Apple WeatherKit, since November 14, 2026). Our server sends only location coordinates rounded to about 1 km, with no account information</li>
+        <li><strong>Open-Meteo</strong> — Air quality lookup based on location coordinates</li>
+        <li><strong>Apple Inc., Google LLC</strong> — Getting your current location through the device operating system (location information providers: Apple Core Location on iOS, Google location services on Android) and converting location coordinates to a neighborhood name</li>
         <li><strong>OpenFreeMap (Hyperknot Software Kft.), OpenStreetMap</strong> — Showing the map in the app (only the map tiles for the area you are viewing are requested; no account information or records are sent)</li>
         <li><strong>PostHog Inc.</strong> — App usage analytics (user identifier and app usage events) and website visit statistics (no cookies; a random identifier in browser storage)</li>
       </ul>
@@ -162,9 +165,10 @@
         <li><strong>PostHog Inc.</strong> (<a href="mailto:privacy@posthog.com">privacy@posthog.com</a>) — Country: United States / Data: user identifier, app usage events, device model, OS, app version, IP address, website visit records / Purpose: app usage and website visit analytics / Retention: until account deletion or up to 7 years after collection, whichever comes first</li>
         <li><strong>650 Industries, Inc. (Expo)</strong> (<a href="https://expo.dev/contact">expo.dev/contact</a>) — Country: United States / Data: push notification tokens, notification content / Purpose: sending push notifications / Retention: deleted promptly after delivery (except logs kept under the provider's policy)</li>
         <li><strong>Google LLC</strong> (Firebase Cloud Messaging) — Country: United States / Data: push notification tokens, notification content / Purpose: sending Android push notifications / Retention: deleted promptly after delivery (except logs kept under the provider's policy)</li>
-        <li><strong>OpenMeteo GmbH</strong> (<a href="mailto:info@open-meteo.com">info@open-meteo.com</a>) — Country: Switzerland / Data: location coordinates, IP address (not linked to your account) / Purpose: weather and air quality lookup / Retention: server logs for 90 days</li>
+        <li><strong>OpenMeteo GmbH</strong> (<a href="mailto:info@open-meteo.com">info@open-meteo.com</a>) — Country: Switzerland / Data: location coordinates, IP address (not linked to your account) / Purpose: air quality lookup / Retention: server logs for 90 days</li>
+        <li><strong>Apple Inc.</strong> (WeatherKit) — Country: United States / Data: location coordinates rounded to about 1 km (sent from our server, not linked to your account) / Purpose: weather forecast lookup / Retention: deleted once the lookup is processed (except logs kept under the provider's policy)</li>
       </ul>
-      <p>You can refuse these transfers by deleting your account or emailing <a href="mailto:jin@pixelberry.io">jin@pixelberry.io</a>. Refusing the transfer to Supabase means you cannot use the Service, including saving records and family sharing. If you do not grant location permission, no location is sent to Open-Meteo. When you open a map screen in the app, it connects to OpenFreeMap servers to load map tiles, which may receive your IP address and the map area requested (not linked to your account). You can opt out of usage analytics (PostHog) at any time by turning off "Share usage data" in My → Account Settings, and doing so does not affect your use of the Service. Website visit statistics can be refused with your browser's tracking protection or by clearing site data.</p>
+      <p>You can refuse these transfers by deleting your account or emailing <a href="mailto:jin@pixelberry.io">jin@pixelberry.io</a>. Refusing the transfer to Supabase means you cannot use the Service, including saving records and family sharing. If you do not grant location permission, no location is sent to Apple WeatherKit or Open-Meteo. When you open a map screen in the app, it connects to OpenFreeMap servers to load map tiles, which may receive your IP address and the map area requested (not linked to your account). You can opt out of usage analytics (PostHog) at any time by turning off "Share usage data" in My → Account Settings, and doing so does not affect your use of the Service. Website visit statistics can be refused with your browser's tracking protection or by clearing site data.</p>
     </section>
 
     <section>
@@ -175,6 +179,7 @@
         <li>Request restriction of processing of your personal information</li>
         <li>Request deletion of your account and related data</li>
         <li>Request deletion or correction of some data without deleting your account</li>
+        <li>Withdraw or pause consent to the collection, use and provision of personal location information, and view the records of that collection, use and provision (Article 7 of our <a href="./location-en">Location-Based Services Terms</a>)</li>
       </ul>
     </section>
 
@@ -192,6 +197,7 @@
 
     <section>
       <h2>9. Location Information</h2>
+      <p>The collection, use and provision of personal location information, how long it is kept, and your rights are governed by our <a href="./location-en">Location-Based Services Terms</a>. Location is obtained through your phone's operating system (Apple Core Location on iOS, Google location services on Android). We do not collect, use or provide the personal location information of children under 14.</p>
       <div class="highlight">
         <p>Location information is used to check walk weather, calculate walk safety, provide weather-based alerts, and show where potty and walk records happened. If you grant location permission, your current location coordinates may be sent to a weather lookup API and may be stored in our service database to provide server-based alerts. When you log a potty break or walk for the current time, the location coordinates and neighborhood name are saved with that record, and family members caring for the same dog can see that place on the record and on the map. From the moment you start a walk until you end it, location is checked even while the screen is off in order to record the route you walked, and your device shows its location indicator during that time. When you are not on a walk, location is only checked while you are using the app. Places and walk routes are saved only when you allow precise location, and not at all when "Save places with records" is turned off in App Settings. Places, walk routes and record photos are visible only to family members caring for the same dog. If you turn on "Show my walk to family" in App Settings (we ask once on your first walk), your current position and the route walked so far are sent to our server about every 15 seconds or 30 m while you walk and shown in real time on the map of family members caring for the same dog. This position is deleted as soon as the walk ends or you sign out, and automatically deleted by the server if it has not been updated for 30 minutes. The feature is off by default, can be turned off at any time, and works only when precise location and "Save places with records" are allowed. If you choose "Show off today's walk" on a walk record, a picture showing the shape of your route, potty spots, distance, time, counts, your dog's name and the date is made on your device; it contains no address, coordinates or notes, and contains a photo only if you choose the Photo or Polaroid style (it may include a map picture of the area walked, made on your device from the same map tiles as the Map tab), and by default the area around the start and end of the walk (up to 200 m, depending on the length of the walk) is left out. You can choose the Map, Photo, Polaroid or Receipt style. The Photo and Polaroid styles use the photo attached to that walk record or a photo you choose yourself; a photo you choose is used only to make that picture: a copy with location and other metadata removed is kept briefly on your device and deleted when you leave the screen. The picture and the photo are not sent to our servers. They go only to the app you pick (such as Instagram or WhatsApp) or to your photo library, and are then handled under that app's policy. When you send to KakaoTalk, a card with your dog's name, distance, time and counts (and the neighborhood name if you turned it on) is sent through KakaoTalk's share feature instead of the picture. You can still use core features such as potty logging and family sharing without granting location permission.</p>
       </div>
@@ -216,6 +222,7 @@
       <ul>
         <li><strong>Company</strong>: Pixelberry</li>
         <li><strong>Email</strong>: <a href="mailto:jin@pixelberry.io">jin@pixelberry.io</a></li>
+        <li><strong>Location information manager</strong>: Jin Yi (CEO), <a href="mailto:jin@pixelberry.io">jin@pixelberry.io</a></li>
       </ul>
       <p>For any questions, complaints, or requests regarding your personal information, please contact us at the email above and we will respond promptly.</p>
     </section>

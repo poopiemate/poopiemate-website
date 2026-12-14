@@ -69,14 +69,14 @@ T = {
     'ko': {
         'name': '응가메이트', 'nav': [('how', '이렇게 써요'), ('story', '이야기'), ('guide', '가이드'), ('notice', '공지사항')], 'cta': '앱 다운로드', 'cta_short': '앱 받기',
         'menu': '메뉴 열기', 'close': '메뉴 닫기', 'skip': '본문으로 건너뛰기', 'get': '지금 다운로드', 'lang_label': '언어',
-        'f_links': [('고객 지원', '/support/'), ('개인정보 처리방침', '/privacy/'), ('이용약관', '/terms/'), ('오픈소스 라이선스', '/licenses/')],
+        'f_links': [('고객 지원', '/support/'), ('개인정보 처리방침', '/privacy/'), ('이용약관', '/terms/'), ('위치기반서비스 이용약관', '/location-terms/'), ('오픈소스 라이선스', '/licenses/')],
         'operator': f'운영 픽셀베리 · 문의 <a href="mailto:{EMAIL}">{EMAIL}</a> · 카카오톡 채널 <a href="{SNS["kakao"][1]["ko"]}" target="_blank" rel="noopener">응가메이트 (pf.kakao.com/_cypWX)</a>', 'copy': '© 2026 픽셀베리 · 응가메이트',
         'play': '영상 재생', 'more': '자세히 보기', 'back': '목록으로', 'share': '공유하기', 'copied': '링크를 복사했어요', 'next': '다음 글', 'read': '이야기 읽기',
     },
     'en': {
         'name': 'POOPIEMATE', 'nav': [('how', 'How it works'), ('story', 'Stories'), ('guide', 'Guides'), ('notice', 'Notices')], 'cta': 'Get the app', 'cta_short': 'Get the app',
         'menu': 'Open menu', 'close': 'Close menu', 'skip': 'Skip to content', 'get': 'Download on the', 'lang_label': 'Language',
-        'f_links': [('Support', '/en/support/'), ('Privacy Policy', '/en/privacy/'), ('Terms of Service', '/en/terms/'), ('Open-source licenses', '/en/licenses/')],
+        'f_links': [('Support', '/en/support/'), ('Privacy Policy', '/en/privacy/'), ('Terms of Service', '/en/terms/'), ('Location Terms', '/en/location-terms/'), ('Open-source licenses', '/en/licenses/')],
         'operator': f'Operated by Pixelberry · <a href="mailto:{EMAIL}">{EMAIL}</a>', 'copy': '© 2026 Pixelberry · POOPIEMATE',
         'play': 'Play video', 'more': 'Learn more', 'back': 'Back to list', 'share': 'Share', 'copied': 'Link copied', 'next': 'Next story', 'read': 'Read the story',
     },
@@ -87,7 +87,7 @@ PATHS = {
     'why': ('/story/why-i-built-poopiemate/', '/en/story/why-i-built-poopiemate/'),
     'solo': ('/story/developer-to-solo-builder/', '/en/story/developer-to-solo-builder/'), 'guide': ('/guide/', '/en/guide/'), 'notice': ('/notice/', '/en/notice/'),
     'interview_notice': ('/notice/interview/', '/en/notice/interview/'),
-    'privacy': ('/privacy/', '/en/privacy/'), 'terms': ('/terms/', '/en/terms/'), 'support': ('/support/', '/en/support/'), 'licenses': ('/licenses/', '/en/licenses/'),
+    'privacy': ('/privacy/', '/en/privacy/'), 'terms': ('/terms/', '/en/terms/'), 'location': ('/location-terms/', '/en/location-terms/'), 'support': ('/support/', '/en/support/'), 'licenses': ('/licenses/', '/en/licenses/'),
 }
 
 
@@ -196,7 +196,7 @@ OG_PAGES = {}
 OG_CHIP = {'ko': {'poop': '강아지 가이드', 'walk': '강아지 가이드', 'tool': '무료 도구', 'story': '이야기', 'notice': '공지사항', 'brand': '응가메이트', 'plain': '응가메이트'},
            'en': {'poop': 'Dog guide', 'walk': 'Dog guide', 'tool': 'Free tool', 'story': 'Stories', 'notice': 'Notices', 'brand': 'POOPIEMATE', 'plain': 'POOPIEMATE'}}
 # 「응가메이트」 칩은 바로 위 로고와 겹쳐서 — 페이지 성격으로
-OG_CHIP_SLUG = {s: {'ko': '이용 안내', 'en': 'Policies'} for s in ('privacy', 'terms', 'licenses')}
+OG_CHIP_SLUG = {s: {'ko': '이용 안내', 'en': 'Policies'} for s in ('privacy', 'terms', 'location-terms', 'licenses')}
 OG_CHIP_SLUG.update({'support': {'ko': '고객 지원', 'en': 'Support'}, 'how-it-works': {'ko': '이렇게 써요', 'en': 'How it works'},
                      'interview': {'ko': '5분 설문', 'en': '5-minute survey'}, 'invite': {'ko': '가족 초대', 'en': 'Family invite'}, '404': {'ko': '길을 잃었어요', 'en': 'Lost'}})
 # 응댕이 포즈 — 승인된 9개 중에서 (~/Desktop/응가메이트/홈페이지_v3_레이어/응댕이/포즈/)
@@ -1101,6 +1101,8 @@ LEGAL_DESC = {
                 'What personal data POOPIEMATE collects, why, how long we keep it and how we protect it, plus your rights under Korean, UK and EU law.'),
     'terms': ('응가메이트를 쓸 때 지켜야 할 약속과 서비스 이용 조건을 담은 이용약관이에요. 금지 콘텐츠 신고 방법도 안내해요.',
               'The terms for using POOPIEMATE: your account, family sharing, prohibited content and how to report it, and our responsibilities.'),
+    'location': ('응가메이트가 산책 위치와 배변 자리를 어떻게 받고, 가족에게 어떻게 보여 주고, 언제 지우는지 정한 위치기반서비스 이용약관이에요.',
+                 'How POOPIEMATE receives your walk location and potty spots, shows them to your family, and deletes them: our location-based services terms.'),
     'support': ('응가메이트를 쓰다 궁금한 점이 생기면 이메일로 물어봐 주세요. 자주 묻는 질문과 계정 삭제 방법도 안내해요.',
                 'Questions about POOPIEMATE? Email us. Answers to common questions and how to delete your account.'),
     'licenses': ('응가메이트 앱에 쓰인 오픈소스 소프트웨어와 각 라이선스 전문을 모았어요.',
@@ -1118,7 +1120,7 @@ def legal(name, lang):
     inner = re.sub(r'\s*<div class="lang-switch">.*?</div>', '', inner, flags=re.S)
     inner = inner.replace('<header>', '<div class="legal-head">', 1).replace('</header>', '</div>', 1)
     inner = inner.replace('<h1>', '<h1 class="post-h1">', 1)
-    inner = re.sub(r'href="\./(privacy|terms|support|licenses)-(ko|en)(#[^"]*)?"', lambda m: f'href="{url(m.group(1), m.group(2))}{m.group(3) or ""}"', inner)
+    inner = re.sub(r'href="\./(privacy|terms|location|support|licenses)-(ko|en)(#[^"]*)?"', lambda m: f'href="{url(m.group(1), m.group(2))}{m.group(3) or ""}"', inner)
     if name == 'support':  # 문의 메일은 응가메이트 대표 메일로
         inner = inner.replace('jin@pixelberry.io', EMAIL)
     body = f'<article class="post legal"><div class="wrap-post"><div class="prose">{inner}</div></div></article>\n{script}'
@@ -1800,7 +1802,7 @@ def sitemap():
 if __name__ == '__main__':
     for lang in ('ko', 'en'):
         home(lang); how(lang); story_list(lang); story_post(lang, 'why'); story_post(lang, 'solo'); notice_list(lang); notice_interview(lang)
-        for n in ('privacy', 'terms', 'support', 'licenses'):
+        for n in ('privacy', 'terms', 'location', 'support', 'licenses'):
             legal(n, lang)
     guides()
     write('/poop-condition-guide/', tools.poop_tool(page, faq_block, faq_ld, cta_band, ASSET_V))
