@@ -794,5 +794,14 @@ main.invite-friend .stores { margin-top: 10px; }
 .invite-friend-code { margin: 6px 0 0; font-size: 14px; color: var(--fg-3); }
 .invite-friend-code b { margin-left: 4px; font-family: var(--font-title); font-weight: 800; letter-spacing: .08em; color: var(--fg-2); }
 .store[hidden], .invite-open[hidden], .invite-friend-code[hidden] { display: none; }
+/* 보낸 사람의 강아지 사진 — 마스코트 자리(132px)에 겹쳐 서서히 바꾼다. 자리를 미리 잡아 두어 화면이 밀리지 않는다 */
+.invite-hero { position: relative; width: 132px; height: 132px; margin-top: 8px; }
+.invite-hero .invite-pose { margin-top: 0; transition: opacity .35s ease; }
+.invite-hero .invite-dog { position: absolute; inset: 0; width: 132px; height: 132px; border-radius: 50%; object-fit: cover; opacity: 0; transition: opacity .35s ease; box-shadow: 0 6px 18px rgba(14, 60, 34, 0.16); }
+.invite-hero.has-dog .invite-dog { opacity: 1; }
+.invite-hero.has-dog .invite-pose { opacity: 0; }
+main.invite h1.fade { animation: invite-fade .35s ease; }
+@keyframes invite-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .invite-hero .invite-pose, .invite-hero .invite-dog { transition: none; } main.invite h1.fade { animation: none; } }
 .invite-open { margin-top: 4px; font-size: 14px; font-weight: 700; color: var(--brand-text); text-decoration: underline; text-underline-offset: 3px; }
 @media (min-width: 900px) { main.invite h1 { font-size: 34px; } }

@@ -23,14 +23,14 @@
 <meta name="twitter:image" content="https://poopiemate.com/assets/og/p/en-invite-friend.jpg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/assets/css/site.css?v=68">
-<script src="/assets/js/store-region.js?v=68"></script>
+<link rel="stylesheet" href="/assets/css/site.css?v=69">
+<script src="/assets/js/store-region.js?v=69"></script>
 </head>
 <body>
 <main class="wrap invite invite-friend">
 <img src="/assets/brand/wordmark-en-green.svg" alt="POOPIEMATE" width="150" height="40">
-<img class="invite-pose" src="/assets/img/mascot/hello.webp?v=68" alt="" width="160" height="160">
-<h1>A friend is waiting<br>on POOPIEMATE</h1>
+<div class="invite-hero" data-friend-hero><img class="invite-pose" src="/assets/img/mascot/hello.webp?v=69" alt="" width="160" height="160"></div>
+<h1 data-friend-h>A friend is waiting<br>on POOPIEMATE</h1>
 <p class="lede">Get the app and sign in,<br>and you’ll be friends right away.</p>
 <div class="stores "><a class="store" href="https://apps.apple.com/app/id6781981502" rel="noopener"><svg aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small><b>App Store</b></span></a><a class="store" href="https://play.google.com/store/apps/details?id=com.pixelberry.poopiemate&hl=en" rel="noopener"><svg viewBox="0 0 27 30" aria-hidden="true"><path d="M0 0 L 16.4 15 L 0 30 Z" fill="#4285F4"/><path d="M0 0 L 20.6 11.1 L 16.4 15 Z" fill="#34A853"/><path d="M0 30 L 20.6 18.9 L 16.4 15 Z" fill="#EA4335"/><path d="M20.6 11.1 L 27 15 L 20.6 18.9 L 16.4 15 Z" fill="#FBBC04"/></svg><span><small>Get it on</small><b>Google Play</b></span></a></div>
 <p class="invite-friend-code" data-friend hidden><small>Friend code</small> <b data-friend-code></b></p>
@@ -66,6 +66,40 @@
     open.hidden = false;
   } else {
     document.querySelector('[data-friend-none]').hidden = false;
+  }
+  // 보낸 사람의 대표 강아지 이름 · 사진(링크가 살아 있는 24시간 동안만 서버가 알려 준다). 3초 안에 못 받거나 200이 아니면 지금 화면 그대로.
+  // 글은 textContent로만 넣는다(innerHTML 쓰지 않음). 사진은 마스코트와 같은 자리 · 같은 크기라 화면이 밀리지 않는다
+  function subject(name) {
+    if ('en' !== 'ko') return name;
+    var c = name.charCodeAt(name.length - 1);
+    if (c >= 0xAC00 && c <= 0xD7A3) return name + ((c - 0xAC00) % 28 ? '이' : '가');
+    return name + '(이)가';
+  }
+  function showDog(dog) {
+    var name = typeof dog.dogName === 'string' ? dog.dogName.trim().slice(0, 30) : '';
+    if (!name) return;
+    var h = document.querySelector('[data-friend-h]');
+    h.classList.add('fade');
+    h.textContent = '';
+    h.appendChild(document.createTextNode(name));
+    h.appendChild(document.createElement('br'));
+    h.appendChild(document.createTextNode('is waiting for you'));
+    var url = typeof dog.photoUrl === 'string' ? dog.photoUrl : '';
+    if (!/^https:\/\//.test(url)) return;
+    var img = new Image();
+    img.className = 'invite-dog';
+    img.alt = name;
+    img.width = 132; img.height = 132;
+    img.onload = function () { document.querySelector('[data-friend-hero]').classList.add('has-dog'); };
+    img.src = url;
+    document.querySelector('[data-friend-hero]').appendChild(img);
+  }
+  if (ok && window.fetch) {
+    var ctrl = window.AbortController ? new AbortController() : null, late = false;
+    var timer = setTimeout(function () { late = true; if (ctrl) ctrl.abort(); }, 3000);
+    fetch('https://mjdgzdurhzickxombuuh.supabase.co/functions/v1/friend-link-preview?t=' + token, ctrl ? { signal: ctrl.signal } : {})
+      .then(function (r) { return r.status === 200 ? r.json() : null; })
+      .then(function (dog) { clearTimeout(timer); if (dog && !late) showDog(dog); }, function () { clearTimeout(timer); });
   }
   function copy(text) {
     try {

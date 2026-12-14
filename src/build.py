@@ -14,7 +14,7 @@ import guide_doc
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'src'
 SITE = 'https://poopiemate.com'
-ASSET_V = '68'  # css·js 캐시 갱신용 — 바꿀 때마다 올린다
+ASSET_V = '69'  # css·js 캐시 갱신용 — 바꿀 때마다 올린다
 
 # 한국어 페이지는 한국 스토어, 영어 페이지는 나라를 고정하지 않은 링크 (PC 브라우저는 나라 없는 App Store 링크를 미국 스토어로 연다)
 APPSTORE = {'ko': 'https://apps.apple.com/kr/app/%EC%9D%91%EA%B0%80%EB%A9%94%EC%9D%B4%ED%8A%B8/id6781981502', 'en': 'https://apps.apple.com/app/id6781981502'}
@@ -1643,10 +1643,12 @@ FRIEND_TOKEN_LENGTH = 10
 INVITE_FRIEND = {
     'ko': {'path': '/invite/friend/', 'title': '친구 초대 — 응가메이트', 'desc': '응가메이트 친구 초대 링크예요. 앱을 받고 로그인하면 친구 맺기가 바로 이어져요.',
            'h': '응가메이트에서<br>친구가 기다려요', 'lede': '앱을 받고 로그인하면<br>친구 맺기가 바로 이어져요.',
-           'code': '친구 코드', 'open': '앱이 있다면 앱에서 열기', 'none': '친구 코드가 없는 링크예요. 앱을 받은 뒤 친구에게 QR을 다시 보여 달라고 해 주세요.'},
+           'code': '친구 코드', 'open': '앱이 있다면 앱에서 열기', 'none': '친구 코드가 없는 링크예요. 앱을 받은 뒤 친구에게 QR을 다시 보여 달라고 해 주세요.',
+           'wait': '친구를 기다려요'},
     'en': {'path': '/en/invite/friend/', 'title': 'Friend invite — POOPIEMATE', 'desc': 'A POOPIEMATE friend invite link. Get the app and sign in, and you’ll be friends right away.',
            'h': 'A friend is waiting<br>on POOPIEMATE', 'lede': 'Get the app and sign in,<br>and you’ll be friends right away.',
-           'code': 'Friend code', 'open': 'Have the app? Open it there', 'none': 'This link has no friend code. Once you have the app, ask your friend to show their QR again.'},
+           'code': 'Friend code', 'open': 'Have the app? Open it there', 'none': 'This link has no friend code. Once you have the app, ask your friend to show their QR again.',
+           'wait': 'is waiting for you'},
 }
 
 
@@ -1683,8 +1685,8 @@ def invite_friend(lang):
 <body>
 <main class="wrap invite invite-friend">
 <img src="/assets/brand/wordmark-{lang}-green.svg" alt="{'응가메이트' if lang == 'ko' else 'POOPIEMATE'}" width="150" height="40">
-<img class="invite-pose" src="/assets/img/mascot/hello.webp?v={ASSET_V}" alt="" width="160" height="160">
-<h1>{t['h']}</h1>
+<div class="invite-hero" data-friend-hero><img class="invite-pose" src="/assets/img/mascot/hello.webp?v={ASSET_V}" alt="" width="160" height="160"></div>
+<h1 data-friend-h>{t['h']}</h1>
 <p class="lede">{t['lede']}</p>
 {stores(lang)}
 <p class="invite-friend-code" data-friend hidden><small>{t['code']}</small> <b data-friend-code></b></p>
@@ -1720,6 +1722,40 @@ def invite_friend(lang):
     open.hidden = false;
   }} else {{
     document.querySelector('[data-friend-none]').hidden = false;
+  }}
+  // 보낸 사람의 대표 강아지 이름 · 사진(링크가 살아 있는 24시간 동안만 서버가 알려 준다). 3초 안에 못 받거나 200이 아니면 지금 화면 그대로.
+  // 글은 textContent로만 넣는다(innerHTML 쓰지 않음). 사진은 마스코트와 같은 자리 · 같은 크기라 화면이 밀리지 않는다
+  function subject(name) {{
+    if ('{lang}' !== 'ko') return name;
+    var c = name.charCodeAt(name.length - 1);
+    if (c >= 0xAC00 && c <= 0xD7A3) return name + ((c - 0xAC00) % 28 ? '이' : '가');
+    return name + '(이)가';
+  }}
+  function showDog(dog) {{
+    var name = typeof dog.dogName === 'string' ? dog.dogName.trim().slice(0, 30) : '';
+    if (!name) return;
+    var h = document.querySelector('[data-friend-h]');
+    h.classList.add('fade');
+    h.textContent = '';
+    h.appendChild(document.createTextNode({'subject(name)' if lang == 'ko' else 'name'}));
+    h.appendChild(document.createElement('br'));
+    h.appendChild(document.createTextNode('{t['wait']}'));
+    var url = typeof dog.photoUrl === 'string' ? dog.photoUrl : '';
+    if (!/^https:\/\//.test(url)) return;
+    var img = new Image();
+    img.className = 'invite-dog';
+    img.alt = name;
+    img.width = 132; img.height = 132;
+    img.onload = function () {{ document.querySelector('[data-friend-hero]').classList.add('has-dog'); }};
+    img.src = url;
+    document.querySelector('[data-friend-hero]').appendChild(img);
+  }}
+  if (ok && window.fetch) {{
+    var ctrl = window.AbortController ? new AbortController() : null, late = false;
+    var timer = setTimeout(function () {{ late = true; if (ctrl) ctrl.abort(); }}, 3000);
+    fetch('https://mjdgzdurhzickxombuuh.supabase.co/functions/v1/friend-link-preview?t=' + token, ctrl ? {{ signal: ctrl.signal }} : {{}})
+      .then(function (r) {{ return r.status === 200 ? r.json() : null; }})
+      .then(function (dog) {{ clearTimeout(timer); if (dog && !late) showDog(dog); }}, function () {{ clearTimeout(timer); }});
   }}
   function copy(text) {{
     try {{
