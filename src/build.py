@@ -14,7 +14,7 @@ import guide_doc
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'src'
 SITE = 'https://poopiemate.com'
-ASSET_V = '67'  # css·js 캐시 갱신용 — 바꿀 때마다 올린다
+ASSET_V = '68'  # css·js 캐시 갱신용 — 바꿀 때마다 올린다
 
 # 한국어 페이지는 한국 스토어, 영어 페이지는 나라를 고정하지 않은 링크 (PC 브라우저는 나라 없는 App Store 링크를 미국 스토어로 연다)
 APPSTORE = {'ko': 'https://apps.apple.com/kr/app/%EC%9D%91%EA%B0%80%EB%A9%94%EC%9D%B4%ED%8A%B8/id6781981502', 'en': 'https://apps.apple.com/app/id6781981502'}
@@ -198,7 +198,7 @@ OG_CHIP = {'ko': {'poop': '강아지 가이드', 'walk': '강아지 가이드', 
 # 「응가메이트」 칩은 바로 위 로고와 겹쳐서 — 페이지 성격으로
 OG_CHIP_SLUG = {s: {'ko': '이용 안내', 'en': 'Policies'} for s in ('privacy', 'terms', 'location-terms', 'licenses')}
 OG_CHIP_SLUG.update({'support': {'ko': '고객 지원', 'en': 'Support'}, 'how-it-works': {'ko': '이렇게 써요', 'en': 'How it works'},
-                     'interview': {'ko': '5분 설문', 'en': '5-minute survey'}, 'invite': {'ko': '가족 초대', 'en': 'Family invite'}, '404': {'ko': '길을 잃었어요', 'en': 'Lost'}})
+                     'interview': {'ko': '5분 설문', 'en': '5-minute survey'}, 'invite': {'ko': '가족 초대', 'en': 'Family invite'}, 'invite-friend': {'ko': '친구 초대', 'en': 'Friend invite'}, '404': {'ko': '길을 잃었어요', 'en': 'Lost'}})
 # 응댕이 포즈 — 승인된 9개 중에서 (~/Desktop/응가메이트/홈페이지_v3_레이어/응댕이/포즈/)
 OG_POSE = {'poop': '응가중', 'walk': '안녕', 'tool': '응가중', 'story': '배보여주기', 'notice': '귀쫑긋', 'brand': '안녕', 'plain': '앉아있기'}
 OG_POSE_SLUG = {  # 가이드 글 머리 포즈 — OG 장면(src/og_scenes.py)과 같은 포즈. 2026-10-30에 만든 주제별 포즈(src/art/poses-new) 포함
@@ -211,7 +211,7 @@ OG_POSE_SLUG = {  # 가이드 글 머리 포즈 — OG 장면(src/og_scenes.py)�
     'jindo-outdoor-potty-why': 'stubborn', 'large-dog-outdoor-potty-why': 'bigwalk',
     'cruelty-free-korean-brands': 'picket', 'heartworm-treatment-shortage': 'meds',
     'winter-paw-pad-deicer': 'coat', 'winter-dog-water-urine': 'bowl', 'winter-dog-ticks': 'magnify', 'dog-tooth-brushing': '애교', 'dogs-and-snow': 'blanket', 'double-coat-winter-shedding': '배보여주기', 'winter-dog-constipation': '응가전', 'heartworm-prevention-winter': 'meds', 'dog-christmas-gift': 'trophy', 'dog-scarf-warmth': 'coat', 'dog-favorite-potty-spots': 'leaves', 'korean-winter-foods-for-dogs': 'bowl', 'holiday-toxic-foods': 'tummy', 'winter-nose-color': 'magnify', 'mixed-dog-day': 'family', 'shelter-dog-day': 'door',
-    'guide': '안녕', 'notice': '귀쫑긋', 'interview': 'mic', 'support': 'letter', 'how-it-works': 'phone', 'invite': 'letter', '404': '긁기',
+    'guide': '안녕', 'notice': '귀쫑긋', 'interview': 'mic', 'support': 'letter', 'how-it-works': 'phone', 'invite': 'letter', 'invite-friend': '안녕', '404': '긁기',
 }
 
 
@@ -1633,6 +1633,126 @@ def invite(lang):
     (out / 'index.html').write_text(html, encoding='utf-8')
 
 
+# ═════════════════════════════════════════════════════════ 친구 초대 링크
+# 앱이 보여 주는 친구 QR · 친구 링크의 주소(/invite/friend/?t=XXXXXXXXXX). /invite 아래라서 앱이 깔려 있으면
+# iOS 유니버설 링크(AASA "/invite/*") · Android 앱 링크(pathPrefix "/invite")가 새 빌드 없이 앱을 바로 연다.
+# 앱이 없으면 이 페이지가 스토어 버튼을 보여 주고, 버튼을 누를 때 친구 주소를 클립보드에 넣어 둔다 —
+# 앱을 깔고 로그인하면 앱이 클립보드의 이 주소에서 친구 코드를 꺼내 친구 맺기를 이어 간다(가족 초대처럼 주소로 코드를 읽는다).
+# 토큰은 10자, 헷갈리는 I·O·0·1 없는 대문자 · 숫자(가족 초대 코드와 같은 글자). 모양이 틀려도 스토어 버튼은 보여 준다.
+FRIEND_TOKEN_LENGTH = 10
+INVITE_FRIEND = {
+    'ko': {'path': '/invite/friend/', 'title': '친구 초대 — 응가메이트', 'desc': '응가메이트 친구 초대 링크예요. 앱을 받고 로그인하면 친구 맺기가 바로 이어져요.',
+           'h': '응가메이트에서<br>친구가 기다려요', 'lede': '앱을 받고 로그인하면<br>친구 맺기가 바로 이어져요.',
+           'code': '친구 코드', 'open': '앱이 있다면 앱에서 열기', 'none': '친구 코드가 없는 링크예요. 앱을 받은 뒤 친구에게 QR을 다시 보여 달라고 해 주세요.'},
+    'en': {'path': '/en/invite/friend/', 'title': 'Friend invite — POOPIEMATE', 'desc': 'A POOPIEMATE friend invite link. Get the app and sign in, and you’ll be friends right away.',
+           'h': 'A friend is waiting<br>on POOPIEMATE', 'lede': 'Get the app and sign in,<br>and you’ll be friends right away.',
+           'code': 'Friend code', 'open': 'Have the app? Open it there', 'none': 'This link has no friend code. Once you have the app, ask your friend to show their QR again.'},
+}
+
+
+def invite_friend(lang):
+    t = INVITE_FRIEND[lang]
+    og = og_image_for(t['path'], lang, '', f'<h1>{t["h"]}</h1>', 'brand')
+    html = f"""<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{escape(t['title'])}</title>
+<meta name="description" content="{escape(t['desc'])}">
+<link rel="canonical" href="{SITE}{t['path']}">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#18955A">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{'응가메이트' if lang == 'ko' else 'POOPIEMATE'}">
+<meta property="og:title" content="{escape(t['title'])}">
+<meta property="og:description" content="{escape(t['desc'])}">
+<meta property="og:url" content="{SITE}{t['path']}">
+<meta property="og:image" content="{SITE}{og}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="{'ko_KR' if lang == 'ko' else 'en_US'}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{SITE}{og}">
+{PRETENDARD}
+<link rel="stylesheet" href="/assets/css/site.css?v={ASSET_V}">
+<script src="/assets/js/store-region.js?v={ASSET_V}"></script>
+</head>
+<body>
+<main class="wrap invite invite-friend">
+<img src="/assets/brand/wordmark-{lang}-green.svg" alt="{'응가메이트' if lang == 'ko' else 'POOPIEMATE'}" width="150" height="40">
+<img class="invite-pose" src="/assets/img/mascot/hello.webp?v={ASSET_V}" alt="" width="160" height="160">
+<h1>{t['h']}</h1>
+<p class="lede">{t['lede']}</p>
+{stores(lang)}
+<p class="invite-friend-code" data-friend hidden><small>{t['code']}</small> <b data-friend-code></b></p>
+<p class="invite-none" data-friend-none hidden>{escape(t['none'])}</p>
+<a class="invite-open" data-friend-open href="#" hidden>{t['open']}</a>
+</main>
+<script>
+(function () {{
+  var m = /[?&]t=([^&#]*)/.exec(location.search), raw = '';
+  try {{ raw = m ? decodeURIComponent(m[1]) : ''; }} catch (e) {{}}
+  var token = raw.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+  var ok = /^[A-HJ-NP-Z2-9]{{{FRIEND_TOKEN_LENGTH}}}$/.test(token);
+  // 앱이 꺼내 읽는 모양 — 이 페이지 주소 그대로(언어 없는 /invite/friend/). 앱은 가족 초대처럼 주소에서 코드를 읽는다
+  var link = '{SITE}/invite/friend/?t=' + token;
+  var ua = navigator.userAgent || '';
+  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var android = /Android/i.test(ua);
+  var stores = document.querySelectorAll('.stores .store');
+  // 폰이면 그 폰의 스토어 하나만, PC면 둘 다
+  if (ios || android) for (var i = 0; i < stores.length; i++) {{
+    var apple = stores[i].href.indexOf('apps.apple.com') > -1;
+    if (apple !== ios) stores[i].hidden = true;
+  }}
+  if (window.pmAppStoreUrl) for (var j = 0; j < stores.length; j++) {{
+    if (stores[j].href.indexOf('apps.apple.com/app/') > -1) stores[j].href = window.pmAppStoreUrl(stores[j].href);
+  }}
+  if (ok) {{
+    var box = document.querySelector('[data-friend]');
+    document.querySelector('[data-friend-code]').textContent = token.slice(0, 5) + '-' + token.slice(5);
+    box.hidden = false;
+    var open = document.querySelector('[data-friend-open]');
+    open.href = 'poopmate://invite/friend?t=' + token;
+    open.hidden = false;
+  }} else {{
+    document.querySelector('[data-friend-none]').hidden = false;
+  }}
+  function copy(text) {{
+    try {{
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      document.execCommand('copy'); document.body.removeChild(ta);
+    }} catch (e) {{}}
+    try {{ if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {{}}); }} catch (e) {{}}
+  }}
+  for (var k = 0; k < stores.length; k++) stores[k].addEventListener('click', function () {{
+    // 스토어로 가기 전에 친구 주소를 넣어 둔다 — 같은 탭 안 손동작이라 브라우저가 허락한다
+    if (ok) copy(link);
+    var store = this.href.indexOf('apps.apple.com') > -1 ? 'appstore' : 'play';
+    try {{
+      var id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
+      navigator.sendBeacon('https://us.i.posthog.com/i/v0/e/', new Blob([JSON.stringify({{api_key: '{POSTHOG_KEY}', event: 'friend_invite_store_clicked', distinct_id: id, properties: {{ lang: '{lang}', store: store, has_token: ok, $current_url: location.origin + location.pathname, $process_person_profile: false }} }})], {{ type: 'text/plain' }}));
+    }} catch (e) {{}}
+  }});
+  try {{
+    var vid = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
+    navigator.sendBeacon('https://us.i.posthog.com/i/v0/e/', new Blob([JSON.stringify({{api_key: '{POSTHOG_KEY}', event: 'friend_invite_page_viewed', distinct_id: vid, properties: {{ lang: '{lang}', has_token: ok, platform: ios ? 'ios' : (android ? 'android' : 'other'), $current_url: location.origin + location.pathname, $referrer: document.referrer || '$direct', $process_person_profile: false }} }})], {{ type: 'text/plain' }}));
+  }} catch (e) {{}}
+}})();
+</script>
+</body>
+</html>
+"""
+    out = ROOT / t['path'].strip('/')
+    out.mkdir(parents=True, exist_ok=True)
+    (out / 'index.html').write_text(html, encoding='utf-8')
+
+
 # 앱이 초대 링크를 바로 열 수 있게 — 이 사이트가 그 앱의 것임을 알리는 파일 두 개 (GitHub Pages는 .nojekyll이 있어 .well-known을 그대로 올린다)
 APP_LINK_PATHS = ('/invite', '/invite/*', '/en/invite', '/en/invite/*')
 
@@ -1807,7 +1927,7 @@ if __name__ == '__main__':
     guides()
     write('/poop-condition-guide/', tools.poop_tool(page, faq_block, faq_ld, cta_band, ASSET_V))
     write('/walk-safety-index/', tools.walk_tool(page, faq_block, faq_ld, cta_band, ASSET_V))
-    guide_list('ko'); guide_list('en'); interview('ko'); interview('en'); interview('ko', 'churn'); download(); invite('ko'); invite('en'); app_links(); moved(); not_found(); sitemap(); rss('ko'); rss('en'); llms()
+    guide_list('ko'); guide_list('en'); interview('ko'); interview('en'); interview('ko', 'churn'); download(); invite('ko'); invite('en'); invite_friend('ko'); invite_friend('en'); app_links(); moved(); not_found(); sitemap(); rss('ko'); rss('en'); llms()
     (ROOT / '.cache/og').mkdir(parents=True, exist_ok=True)
     (ROOT / '.cache/og/pages.json').write_text(json.dumps(OG_PAGES, ensure_ascii=False, indent=1), encoding='utf-8')
     print('built', len(OG_PAGES), 'og pages')
