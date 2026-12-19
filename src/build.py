@@ -198,7 +198,7 @@ OG_CHIP = {'ko': {'poop': '강아지 가이드', 'walk': '강아지 가이드', 
 # 「응가메이트」 칩은 바로 위 로고와 겹쳐서 — 페이지 성격으로
 OG_CHIP_SLUG = {s: {'ko': '이용 안내', 'en': 'Policies'} for s in ('privacy', 'terms', 'location-terms', 'licenses')}
 OG_CHIP_SLUG.update({'support': {'ko': '고객 지원', 'en': 'Support'}, 'how-it-works': {'ko': '이렇게 써요', 'en': 'How it works'},
-                     'interview': {'ko': '5분 설문', 'en': '5-minute survey'}, 'invite': {'ko': '가족 초대', 'en': 'Family invite'}, 'invite-friend': {'ko': '친구 초대', 'en': 'Friend invite'}, '404': {'ko': '길을 잃었어요', 'en': 'Lost'}})
+                     'interview': {'ko': '5분 설문', 'en': '5-minute survey'}, 'invite': {'ko': '가족 초대', 'en': 'Family invite'}, 'invite-friend': {'ko': '친구 초대', 'en': 'Friend invite'}, 'w': {'ko': '똥책지도', 'en': 'Walk map'}, '404': {'ko': '길을 잃었어요', 'en': 'Lost'}})
 # 응댕이 포즈 — 승인된 9개 중에서 (~/Desktop/응가메이트/홈페이지_v3_레이어/응댕이/포즈/)
 OG_POSE = {'poop': '응가중', 'walk': '안녕', 'tool': '응가중', 'story': '배보여주기', 'notice': '귀쫑긋', 'brand': '안녕', 'plain': '앉아있기'}
 OG_POSE_SLUG = {  # 가이드 글 머리 포즈 — OG 장면(src/og_scenes.py)과 같은 포즈. 2026-10-30에 만든 주제별 포즈(src/art/poses-new) 포함
@@ -211,7 +211,7 @@ OG_POSE_SLUG = {  # 가이드 글 머리 포즈 — OG 장면(src/og_scenes.py)�
     'jindo-outdoor-potty-why': 'stubborn', 'large-dog-outdoor-potty-why': 'bigwalk',
     'cruelty-free-korean-brands': 'picket', 'heartworm-treatment-shortage': 'meds',
     'winter-paw-pad-deicer': 'coat', 'winter-dog-water-urine': 'bowl', 'winter-dog-ticks': 'magnify', 'dog-tooth-brushing': '애교', 'dogs-and-snow': 'blanket', 'double-coat-winter-shedding': '배보여주기', 'winter-dog-constipation': '응가전', 'heartworm-prevention-winter': 'meds', 'dog-christmas-gift': 'trophy', 'dog-scarf-warmth': 'coat', 'dog-favorite-potty-spots': 'leaves', 'korean-winter-foods-for-dogs': 'bowl', 'holiday-toxic-foods': 'tummy', 'winter-nose-color': 'magnify', 'mixed-dog-day': 'family', 'shelter-dog-day': 'door',
-    'guide': '안녕', 'notice': '귀쫑긋', 'interview': 'mic', 'support': 'letter', 'how-it-works': 'phone', 'invite': 'letter', 'invite-friend': '안녕', '404': '긁기',
+    'guide': '안녕', 'notice': '귀쫑긋', 'interview': 'mic', 'support': 'letter', 'how-it-works': 'phone', 'invite': 'letter', 'invite-friend': '안녕', 'w': 'leash', '404': '긁기',
 }
 
 
@@ -254,7 +254,7 @@ def og_kind(path, active):
     return {'guide': 'poop', 'story': 'story', 'notice': 'notice', 'how': 'brand'}.get(active, 'plain')
 
 
-def page(lang, key, title, desc, body, og_image, active=None, ko_path=None, en_path=None, og_type='website', ld=(), extra_head='', noindex=False, keywords='', intro=False, snap=False):
+def page(lang, key, title, desc, body, og_image, active=None, ko_path=None, en_path=None, og_type='website', ld=(), extra_head='', noindex=False, keywords='', intro=False, snap=False, analytics=True):
     ko_path = ko_path or url(key, 'ko')
     en_path = en_path or (url(key, 'en') if key in PATHS else None)
     path = ko_path if lang == 'ko' else en_path
@@ -300,7 +300,7 @@ def page(lang, key, title, desc, body, og_image, active=None, ko_path=None, en_p
 <link rel="preload" href="/assets/fonts/NanumSquareNeo-cBd.woff2" as="font" type="font/woff2" crossorigin>
 {PRETENDARD}
 <link rel="stylesheet" href="/assets/css/site.css?v={ASSET_V}">
-{POSTHOG}{extra_head}{ld_html}</head>
+{POSTHOG if analytics else ''}{extra_head}{ld_html}</head>
 <body>
 {intro_screen(lang) if intro else ''}{header(lang, active, ko_path, en_path or '/en/')}
 <main id="main">
@@ -1789,6 +1789,78 @@ def invite_friend(lang):
     (out / 'index.html').write_text(html, encoding='utf-8')
 
 
+# ═════════════════════════════════════════════════════════ 똥책지도 그림 한 장(/w/?t=…) — 카카오톡 카드에서 온 사람이 보는 페이지(12-19)
+# 앱이 카카오톡 카드를 보낼 때 올린 그림(공개 버킷 walk-share, 7일 뒤 지워진다)을 크게 보여 주고 「응가메이트 받기」 하나만 둔다.
+# 주소의 t(64자) = 올린 사람 폴더(32자) + 그림 토큰(32자) — 앱의 src/domains/walk/share/lib/walkShareLink.ts와 같은 모양. 강아지 이름 · 기록 · 자리는 주소에 없다.
+# 지키는 것: 주소의 t를 밖으로 내보내지 않는다 — 방문 통계 스니펫을 싣지 않고(주소가 통째로 실린다), 다른 페이지로 넘어갈 때 Referer도 보내지 않는다.
+WALK_SHARE_BUCKET_URL = 'https://mjdgzdurhzickxombuuh.supabase.co/storage/v1/object/public/walk-share/'
+WALK_SHARE = {
+    'ko': {'path': '/w/', 'title': '똥책지도 — 응가메이트', 'desc': '카카오톡으로 받은 강아지 산책 그림이에요. 응가메이트로 걸은 길과 응가·쉬 자리를 한 장에 남겨 보세요.',
+           'h': '강아지와 걸은 길,<br>똥책지도', 'lead': '카카오톡으로 받은 산책 그림이에요.', 'alt': '걸은 길을 그린 산책 그림',
+           'none_h': '지금은 볼 수 없는 그림이에요', 'none': '똥책지도 그림은 보낸 뒤 7일 동안만 볼 수 있어요.', 'get': '응가메이트 받기'},
+    'en': {'path': '/en/w/', 'title': 'Walk map — POOPIEMATE', 'desc': 'A dog walk picture shared from POOPIEMATE. Get the app to keep your own walks, with every poop and pee stop, on one map.',
+           'h': 'A walk with the dog,<br>drawn on a map', 'lead': 'A walk picture shared on KakaoTalk.', 'alt': 'A picture of the route walked',
+           'none_h': 'This picture can’t be viewed any more', 'none': 'Walk map pictures stay up for 7 days after they are sent.', 'get': 'Get POOPIEMATE'},
+}
+
+
+def walk_share(lang):
+    t = WALK_SHARE[lang]
+    body = f"""
+<section class="ws"><div class="wrap ws-in">
+<h1 class="h1">{t['h']}</h1>
+<p class="lead" data-ws-lead>{t['lead']}</p>
+<figure class="ws-frame" data-ws-frame><img data-ws-img alt="{escape(t['alt'])}" width="1080" height="1920" decoding="async" hidden></figure>
+<div class="ws-none" data-ws-none hidden><img src="/assets/img/mascot/scratch.webp?v={ASSET_V}" alt="" width="132" height="132">
+<p class="ws-none-h">{t['none_h']}</p><p>{t['none']}</p></div>
+<a class="btn-block ws-get" href="/download/?lang={lang}" data-ws-get>{t['get']}</a>
+</div></section>
+<script>
+(function () {{
+  // t는 소문자 16진수 64자일 때만 쓴다 — 그 밖의 글자는 그림 주소에 들어가지 않는다
+  var m = /[?&]t=([0-9a-f]{{64}})(?:&|$)/.exec(location.search);
+  var frame = document.querySelector('[data-ws-frame]'), img = document.querySelector('[data-ws-img]');
+  var none = document.querySelector('[data-ws-none]'), lead = document.querySelector('[data-ws-lead]');
+  var ua = navigator.userAgent || '', state = 'gone', sent = false;
+  var platform = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'ios' : (/Android/i.test(ua) ? 'android' : 'other');
+  function beacon(event, props) {{
+    // 주소의 t는 통계에 싣지 않는다 — 경로까지만
+    try {{
+      props.lang = '{lang}'; props.platform = platform; props.$current_url = location.origin + location.pathname; props.$process_person_profile = false;
+      var id = (window.crypto && crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
+      navigator.sendBeacon('https://us.i.posthog.com/i/v0/e/', new Blob([JSON.stringify({{api_key: '{POSTHOG_KEY}', event: event, distinct_id: id, properties: props}})], {{ type: 'text/plain' }}));
+    }} catch (e) {{}}
+  }}
+  function viewed(next) {{
+    state = next;
+    if (sent) return;
+    sent = true;
+    beacon('walk_share_page_viewed', {{ state: next }});
+  }}
+  function gone() {{
+    frame.hidden = true; lead.hidden = true; none.hidden = false;
+    viewed('gone');
+  }}
+  // 언어를 바꿔도 같은 그림이 보이게 — 언어 링크(머리 · 메뉴 · 바닥)에 그림의 값을 잇는다. 바닥은 이 스크립트 뒤에 있어 문서를 다 읽은 뒤에
+  document.addEventListener('DOMContentLoaded', function () {{
+    var langs = document.querySelectorAll('a[hreflang]');
+    for (var i = 0; m && i < langs.length; i++) if (langs[i].getAttribute('href').slice(-3) === '/w/') langs[i].href = langs[i].getAttribute('href') + '?t=' + m[1];
+  }});
+  document.querySelector('[data-ws-get]').addEventListener('click', function () {{ beacon('walk_share_page_get_clicked', {{ state: state }}); }});
+  if (!m) return gone();
+  var u = m[1].slice(0, 32), token = m[1].slice(32);
+  var folder = u.slice(0, 8) + '-' + u.slice(8, 12) + '-' + u.slice(12, 16) + '-' + u.slice(16, 20) + '-' + u.slice(20);
+  img.onload = function () {{ img.hidden = false; frame.classList.add('on'); viewed('picture'); }};
+  img.onerror = gone;
+  img.src = '{WALK_SHARE_BUCKET_URL}' + folder + '/' + token + '.jpg';
+}})();
+</script>
+"""
+    head = f'<meta name="referrer" content="no-referrer">\n<link rel="stylesheet" href="/assets/css/walk-share.css?v={ASSET_V}">\n'
+    write(t['path'], page(lang, 'walk_share', t['title'], t['desc'], body, '', ko_path=WALK_SHARE['ko']['path'], en_path=WALK_SHARE['en']['path'],
+                          extra_head=head, noindex=True, analytics=False))
+
+
 # 앱이 초대 링크를 바로 열 수 있게 — 이 사이트가 그 앱의 것임을 알리는 파일 두 개 (GitHub Pages는 .nojekyll이 있어 .well-known을 그대로 올린다)
 APP_LINK_PATHS = ('/invite', '/invite/*', '/en/invite', '/en/invite/*')
 
@@ -1963,7 +2035,7 @@ if __name__ == '__main__':
     guides()
     write('/poop-condition-guide/', tools.poop_tool(page, faq_block, faq_ld, cta_band, ASSET_V))
     write('/walk-safety-index/', tools.walk_tool(page, faq_block, faq_ld, cta_band, ASSET_V))
-    guide_list('ko'); guide_list('en'); interview('ko'); interview('en'); interview('ko', 'churn'); download(); invite('ko'); invite('en'); invite_friend('ko'); invite_friend('en'); app_links(); moved(); not_found(); sitemap(); rss('ko'); rss('en'); llms()
+    guide_list('ko'); guide_list('en'); interview('ko'); interview('en'); interview('ko', 'churn'); download(); invite('ko'); invite('en'); invite_friend('ko'); invite_friend('en'); walk_share('ko'); walk_share('en'); app_links(); moved(); not_found(); sitemap(); rss('ko'); rss('en'); llms()
     (ROOT / '.cache/og').mkdir(parents=True, exist_ok=True)
     (ROOT / '.cache/og/pages.json').write_text(json.dumps(OG_PAGES, ensure_ascii=False, indent=1), encoding='utf-8')
     print('built', len(OG_PAGES), 'og pages')
