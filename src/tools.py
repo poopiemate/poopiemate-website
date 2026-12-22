@@ -128,7 +128,7 @@ def poop_tool(page, faq_block, faq_ld, cta_band, ASSET_V):
 <div class="cr-body"><p class="cr-sub">이렇게 봤어요</p>
 <ul class="cr-why" data-why></ul>
 <div class="cr-app"><b>매일 기록하면 변화를 바로 알아채요</b><p>응가메이트는 응가 상태와 시간을 가족과 같이 남겨요. 병원에서 “언제부터 어땠는지” 바로 보여줄 수 있어요.</p>
-<a class="btn-app" href="/download/">응가메이트 무료로 받기</a></div>
+<a class="btn-app" href="/download/?from=tool">무료로 시작하기</a></div>
 <button type="button" class="cr-reset" data-reset>처음부터 다시</button>
 </div></div>
 </aside>
@@ -272,7 +272,7 @@ def walk_tool(page, faq_block, faq_ld, cta_band, ASSET_V):
 <p class="cr-sub">오늘 할 일</p><ul class="cr-acts" data-acts></ul>
 <p class="cr-sub">어떻게 계산했나요</p><div class="ws-formula" data-formula></div>
 <div class="ws-hours"><p class="cr-sub">앞으로 24시간</p><div class="ws-strip" data-strip></div><p class="ws-best" data-best></p></div>
-<div class="cr-app"><b>매일 계산하기 번거롭다면</b><p>앱에선 산책 시간마다 안전도를 알려주고, 비 소식은 먼저 알려줘요. 가족 모두에게요.</p><a class="btn-app" href="/download/">응가메이트 무료로 받기</a></div>
+<div class="cr-app"><b>매일 계산하기 번거롭다면</b><p>앱에선 산책 시간마다 안전도를 알려주고, 비 소식은 먼저 알려줘요. 가족 모두에게요.</p><a class="btn-app" href="/download/?from=tool">무료로 시작하기</a></div>
 </div></div>
 </aside>
 </div>

@@ -14,16 +14,15 @@ import guide_doc
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'src'
 SITE = 'https://poopiemate.com'
-ASSET_V = '69'  # css·js 캐시 갱신용 — 바꿀 때마다 올린다
+ASSET_V = '174'  # css·js 캐시 갱신용 — 바꿀 때마다 올린다
 
 # 한국어 페이지는 한국 스토어, 영어 페이지는 나라를 고정하지 않은 링크 (PC 브라우저는 나라 없는 App Store 링크를 미국 스토어로 연다)
 APPSTORE = {'ko': 'https://apps.apple.com/kr/app/%EC%9D%91%EA%B0%80%EB%A9%94%EC%9D%B4%ED%8A%B8/id6781981502', 'en': 'https://apps.apple.com/app/id6781981502'}
 PLAY = {'ko': 'https://play.google.com/store/apps/details?id=com.pixelberry.poopiemate&hl=ko', 'en': 'https://play.google.com/store/apps/details?id=com.pixelberry.poopiemate&hl=en'}
 SNS = {
     'youtube': ('YouTube', 'https://www.youtube.com/@poopiemate'),
-    'tiktok': ('TikTok', 'https://www.tiktok.com/@poopiemate'),
     'instagram': ('Instagram', {'ko': 'https://www.instagram.com/poopiemate_kr', 'en': 'https://www.instagram.com/poopiemate'}),
-    'linkedin': ('LinkedIn', 'https://www.linkedin.com/company/poopiemate'),
+    'threads': ('Threads', 'https://www.threads.com/@poopiemate_kr'),  # 통합 브랜드전략(12-15) — TikTok·LinkedIn은 전략 채널이 아니라 뺐다
     'naverblog': ('네이버 블로그', {'ko': 'https://blog.naver.com/poopiemate', 'en': None}),  # 한국어 페이지만 — 네이버 검색의 주력 채널(11-11)
     'kakao': ('카카오톡 채널', {'ko': 'https://pf.kakao.com/_cypWX', 'en': None}),  # 한국어 페이지만 — Daum 검색등록 채널 소유 확인용으로 메인 화면에 노출
     'email': ('Email', 'mailto:poopiemate@pixelberry.io'),
@@ -61,20 +60,23 @@ MENU_ICON = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke=
 CLOSE_ICON = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>'
 PRETENDARD = ('<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>\n'
               '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">')
-GPLAY = ('<svg viewBox="0 0 27 30" aria-hidden="true"><path d="M0 0 L 16.4 15 L 0 30 Z" fill="#4285F4"/><path d="M0 0 L 20.6 11.1 L 16.4 15 Z" fill="#34A853"/>'
-         '<path d="M0 30 L 20.6 18.9 L 16.4 15 Z" fill="#EA4335"/><path d="M20.6 11.1 L 27 15 L 20.6 18.9 L 16.4 15 Z" fill="#FBBC04"/></svg>')
+GPLAY = ('<svg viewBox="0 0 27 30" aria-hidden="true"><mask id="gpm"><path d="M2.6 4.42 L 21.65 15 L 2.6 25.58 Z" fill="#fff" stroke="#fff" stroke-width="5.2" stroke-linejoin="round"/></mask>'
+         '<g mask="url(#gpm)"><path d="M0 0 L 16.4 15 L 0 30 Z" fill="#4285F4"/><path d="M0 0 L 20.6 11.1 L 16.4 15 Z" fill="#34A853"/>'
+         '<path d="M0 30 L 20.6 18.9 L 16.4 15 Z" fill="#EA4335"/><path d="M20.6 11.1 L 27 15 L 20.6 18.9 L 16.4 15 Z" fill="#FBBC04"/></g></svg>')
+ANDROID = ('<svg class="ic-android" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.6 5.2 8 9.4M18.4 5.2 16 9.4" fill="none" stroke="#3DDC84" stroke-width="1.5" stroke-linecap="round"/>'
+           '<path d="M1 19.5a11 11 0 0 1 22 0Z" fill="#3DDC84"/><circle cx="7.3" cy="14.6" r="1.25" fill="#fff"/><circle cx="16.7" cy="14.6" r="1.25" fill="#fff"/></svg>')
 
 # ── 공통 문구
 T = {
     'ko': {
-        'name': '응가메이트', 'nav': [('how', '이렇게 써요'), ('story', '이야기'), ('guide', '가이드'), ('notice', '공지사항')], 'cta': '앱 다운로드', 'cta_short': '앱 받기',
-        'menu': '메뉴 열기', 'close': '메뉴 닫기', 'skip': '본문으로 건너뛰기', 'get': '지금 다운로드', 'lang_label': '언어',
+        'name': '응가메이트', 'nav': [('story', '이야기'), ('guide', '가이드'), ('notice', '공지사항')], 'cta': '무료로 시작하기', 'cta_short': '무료로 시작하기',
+        'menu': '메뉴 열기', 'close': '메뉴 닫기', 'skip': '본문으로 건너뛰기', 'get': '무료로 시작하기', 'lang_label': '언어',
         'f_links': [('고객 지원', '/support/'), ('개인정보 처리방침', '/privacy/'), ('이용약관', '/terms/'), ('위치기반서비스 이용약관', '/location-terms/'), ('오픈소스 라이선스', '/licenses/')],
         'operator': f'운영 픽셀베리 · 문의 <a href="mailto:{EMAIL}">{EMAIL}</a> · 카카오톡 채널 <a href="{SNS["kakao"][1]["ko"]}" target="_blank" rel="noopener">응가메이트 (pf.kakao.com/_cypWX)</a>', 'copy': '© 2026 픽셀베리 · 응가메이트',
         'play': '영상 재생', 'more': '자세히 보기', 'back': '목록으로', 'share': '공유하기', 'copied': '링크를 복사했어요', 'next': '다음 글', 'read': '이야기 읽기',
     },
     'en': {
-        'name': 'POOPIEMATE', 'nav': [('how', 'How it works'), ('story', 'Stories'), ('guide', 'Guides'), ('notice', 'Notices')], 'cta': 'Get the app', 'cta_short': 'Get the app',
+        'name': 'POOPIEMATE', 'nav': [('story', 'Stories'), ('guide', 'Guides'), ('notice', 'Notices')], 'cta': 'Start free', 'cta_short': 'Start free',
         'menu': 'Open menu', 'close': 'Close menu', 'skip': 'Skip to content', 'get': 'Download on the', 'lang_label': 'Language',
         'f_links': [('Support', '/en/support/'), ('Privacy Policy', '/en/privacy/'), ('Terms of Service', '/en/terms/'), ('Location Terms', '/en/location-terms/'), ('Open-source licenses', '/en/licenses/')],
         'operator': f'Operated by Pixelberry · <a href="mailto:{EMAIL}">{EMAIL}</a>', 'copy': '© 2026 Pixelberry · POOPIEMATE',
@@ -100,7 +102,7 @@ def stores(lang, cls=''):
     t = T[lang]
     return (f'<div class="stores {cls}">'
             f'<a class="store" href="{APPSTORE[lang]}" rel="noopener">{icon("apple")}<span><small>{t["get"]}</small><b>App Store</b></span></a>'
-            f'<a class="store" href="{PLAY[lang]}" rel="noopener">{GPLAY}<span><small>{"지금 다운로드" if lang == "ko" else "Get it on"}</small><b>Google Play</b></span></a></div>')
+            f'<a class="store" href="{PLAY[lang]}" rel="noopener">{GPLAY}<span><small>{"무료로 시작하기" if lang == "ko" else "Get it on"}</small><b>Google Play</b></span></a></div>')
 
 
 def sns_links(lang):
@@ -120,13 +122,13 @@ def org_ld(lang):
     return {'@type': 'Organization', 'name': '응가메이트' if lang == 'ko' else 'POOPIEMATE', 'alternateName': ['PoopieMate', 'POOPIEMATE', 'Poopie Mate', '응가메이트', '픽셀베리', 'Pixelberry'],
             'url': SITE, 'logo': f'{SITE}/assets/icons/apple-touch-icon.png', 'email': EMAIL,
             'contactPoint': {'@type': 'ContactPoint', 'contactType': 'customer support', 'email': EMAIL, 'availableLanguage': ['ko', 'en']},
-            'sameAs': [SNS['youtube'][1], SNS['tiktok'][1], SNS['instagram'][1]['ko'], SNS['instagram'][1]['en'], SNS['linkedin'][1], SNS['kakao'][1]['ko'], SNS['naverblog'][1]['ko']]}
+            'sameAs': [SNS['youtube'][1], SNS['instagram'][1]['ko'], SNS['instagram'][1]['en'], SNS['threads'][1], SNS['kakao'][1]['ko'], SNS['naverblog'][1]['ko']]}
 
 
 def author_ld(lang):
     """글쓴이 — 가이드·이야기 모두 진(Jin). 검색엔진·AI가 누가 썼는지 보고 출처를 고른다(E-E-A-T)"""
     return {'@type': 'Person', 'name': 'Jin', 'url': f'{SITE}{"" if lang == "ko" else "/en"}/story/why-i-built-poopiemate/',
-            'jobTitle': '응가메이트를 만든 개발자 · 진도믹스 보호자' if lang == 'ko' else 'Developer of POOPIEMATE, Jindo-mix owner',
+            'jobTitle': '메로나 보호자 · 응가메이트를 만든 사람' if lang == 'ko' else 'Melona’s owner, maker of POOPIEMATE',
             'worksFor': {'@type': 'Organization', 'name': '응가메이트' if lang == 'ko' else 'POOPIEMATE', 'url': SITE}}
 
 
@@ -167,12 +169,12 @@ def header(lang, active, ko_path, en_path):
             f'<a class="gnb-logo" href="{url("home", lang)}">{logo}</a>'
             f'<nav class="gnb-nav" aria-label="{"주 메뉴" if lang == "ko" else "Main menu"}">{nav}</nav>'
             f'<div class="gnb-side"><nav class="gnb-lang" aria-label="{t["lang_label"]}">{gl}</nav>'
-            f'<a class="gnb-cta" href="/download/?lang={lang}">{t["cta"]}</a>'
+            f'<a class="gnb-cta" href="/download/?lang={lang}&amp;from=header">{t["cta"]}</a>'
             f'<button class="gnb-menu" type="button" aria-label="{t["menu"]}" aria-controls="menu" aria-expanded="false" data-menu-open>{MENU_ICON}</button></div>'
             f'</div></header>'
             f'<div class="sheet" id="menu" tabindex="-1" role="dialog" aria-modal="true" aria-label="{t["name"]}" aria-hidden="true">'
             f'<div class="sheet-top"><a href="{url("home", lang)}">{logo}</a><button type="button" class="gnb-menu" aria-label="{t["close"]}" data-menu-close>{CLOSE_ICON}</button></div>'
-            f'<nav aria-label="{"모바일 메뉴" if lang == "ko" else "Mobile menu"}">{nav}<a href="/download/?lang={lang}">{t["cta"]}</a></nav>'
+            f'<nav aria-label="{"모바일 메뉴" if lang == "ko" else "Mobile menu"}">{nav}<a href="/download/?lang={lang}&amp;from=menu">{t["cta"]}</a></nav>'
             f'<div class="sheet-lang">{lang_links(lang, ko_path, en_path, "sheet")}</div>{sns_links(lang)}</div>')
 
 
@@ -181,8 +183,15 @@ def footer(lang, ko_path, en_path):
     links = [(label, url(k, lang)) for k, label in t['nav']] + t['f_links']
     priv = next(label for label, h in t['f_links'] if 'privacy' in h)
     nav = ''.join(f'<a href="{h}"{" class=" + chr(34) + "strong" + chr(34) if label == priv else ""}>{label}</a>' for label, h in links)
+    tag = ({'ko': '실외배변 강아지 보호자를 위한 기록 앱. “응댕이 똥 쌌어?” 이제 안 물어봐도 돼요.',
+            'en': 'The shared potty & walk log for dogs who only go outside. “Did Poochie poop?” You don’t have to ask anymore.'})[lang]
+    chan = [('App Store', APPSTORE[lang]), ('Google Play', PLAY[lang]),
+            ('메로나 @melona.is.puppy' if lang == 'ko' else 'Melona @melona.is.puppy', 'https://www.instagram.com/melona.is.puppy'),
+            ('만든 사람 @jinyi.js' if lang == 'ko' else 'Made by @jinyi.js', 'https://www.threads.com/@jinyi.js')]
+    chan_html = ''.join(f'<a href="{h}" target="_blank" rel="noopener">{label}</a>' for label, h in chan)
     return (f'<footer class="footer"><div class="wrap">'
             f'<div class="f-row"><img src="/assets/brand/wordmark-{lang}-green.svg" alt="{t["name"]}" width="{"105" if lang == "ko" else "140"}" height="28">{sns_links(lang)}</div>'
+            f'<p class="f-tag">{tag}</p><nav class="f-chan" aria-label="{"앱·채널" if lang == "ko" else "App & channels"}">{chan_html}</nav>'
             f'<div class="f-mid"><nav class="f-links" aria-label="{"사이트 링크" if lang == "ko" else "Site links"}">{nav}</nav>'
             f'<span class="lang-switch">{lang_links(lang, ko_path, en_path, "foot")}</span></div>'
             f'<div class="f-bottom"><span>{t["operator"]}</span><span>{t["copy"]}</span></div>'
@@ -254,14 +263,14 @@ def og_kind(path, active):
     return {'guide': 'poop', 'story': 'story', 'notice': 'notice', 'how': 'brand'}.get(active, 'plain')
 
 
-def page(lang, key, title, desc, body, og_image, active=None, ko_path=None, en_path=None, og_type='website', ld=(), extra_head='', noindex=False, keywords='', intro=False, snap=False):
+def page(lang, key, title, desc, body, og_image, active=None, ko_path=None, en_path=None, og_type='website', ld=(), extra_head='', noindex=False, keywords='', intro=False, snap=False, og_title=None, og_desc=None):
     ko_path = ko_path or url(key, 'ko')
     en_path = en_path or (url(key, 'en') if key in PATHS else None)
     path = ko_path if lang == 'ko' else en_path
     if key != 'home' or noindex:
         og_image = og_image_for('/404/' if noindex and key == 'home' else path, lang, title, body, og_kind(path, active), desc)
     alt = ''
-    if en_path:
+    if en_path and not noindex:
         alt = (f'<link rel="alternate" hreflang="ko" href="{SITE}{ko_path}">\n<link rel="alternate" hreflang="en" href="{SITE}{en_path}">\n'
                f'<link rel="alternate" hreflang="x-default" href="{SITE}{ko_path}">\n')
     ld_html = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False) if not isinstance(x, str) else x}</script>\n' for x in ld)
@@ -276,21 +285,21 @@ def page(lang, key, title, desc, body, og_image, active=None, ko_path=None, en_p
 <meta name="description" content="{escape(desc)}">
 {f'<meta name="keywords" content="{escape(keywords)}">' if keywords else ''}
 <meta name="robots" content="{'noindex, follow' if noindex else 'index, follow, max-image-preview:large'}">
-<link rel="canonical" href="{SITE}{path}">
+{'' if noindex else f'<link rel="canonical" href="{SITE}{path}">'}
 {alt}<link rel="alternate" type="application/rss+xml" title="{t['name']}" href="{SITE}{'/rss.xml' if lang == 'ko' else '/en/rss.xml'}">
 <meta name="theme-color" content="#18955A">
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="{t['name'] if lang == 'en' else '응가메이트 PoopieMate'}">
-<meta property="og:title" content="{escape(title)}">
-<meta property="og:description" content="{escape(desc)}">
+<meta property="og:title" content="{escape(og_title or title)}">
+<meta property="og:description" content="{escape(og_desc or desc)}">
 <meta property="og:url" content="{SITE}{path}">
 <meta property="og:image" content="{SITE}{og_image}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="{'ko_KR' if lang == 'ko' else 'en_US'}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{escape(title)}">
-<meta name="twitter:description" content="{escape(desc)}">
+<meta name="twitter:title" content="{escape(og_title or title)}">
+<meta name="twitter:description" content="{escape(og_desc or desc)}">
 <meta name="twitter:image" content="{SITE}{og_image}">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
@@ -374,13 +383,13 @@ def label(text, cls=''):
     return f'<p class="label{" " + cls if cls else ""}">{text}</p>'
 
 
-def cta_band(lang, cls=''):
+def cta_band(lang, cls='', lead=None, button=None, visual=None, title=None):
     """다운로드 — 초록 카드, 왼쪽 글·스토어 버튼, 오른쪽 손 흔드는 응댕이 (v3 지도 아래)."""
     c = {'ko': ('둘이 같이 키운다면,<br><em>둘이 같이 써보세요</em>', '가족 초대도 기록도 알림도 무료예요'),
-         'en': ('Raising your dog together?<br><em>Log it together.</em>', 'Family invites, logs and alerts are all free.')}[lang]
+         'en': ('Raising your dog together?<br><em>Track together.</em>', 'Family invites, logs and alerts are all free.')}[lang]
     # ChatGPT로 그린 산책하는 응댕이 그림을 바탕에 깔고 글·버튼만 HTML로 (src/art/banner/cta-walk.png)
     return (f'<section class="sec-cta {cls}"><div class="wrap"><div class="cta-card rise">'
-            f'<div class="cta-text"><h2 class="h2" data-mo>{c[0]}</h2><p>{sb(c[1])}</p></div>{stores(lang)}</div></div></section>')
+            f'<div class="cta-text"><h2 class="h2" data-mo>{title or c[0]}</h2>{"" if lead == "" else f"<p>{lead or sb(c[1])}</p>"}</div>{button or stores(lang)}{visual or ""}</div></div></section>')
 
 
 def cta_soft(lang):
@@ -508,72 +517,312 @@ def home_guides(lang):
             f'<a class="more-link" href="{url("guide", lang)}">{more}{ARROW_R}</a></div><div class="post-grid">{cards}</div></div></section>')
 
 
-def home(lang):
-    c = {
-        'ko': {'title': '응가메이트 PoopieMate — 강아지 응가·쉬·산책 기록 앱, 가족과 같이 봐요',
-               'desc': '강아지 응가·쉬·산책을 한 명이 기록하면 가족 모두가 바로 알아요. “응댕이 똥 쌌어?” 이제 안 물어봐도 돼요. 초대·기록·알림 모두 무료예요.',
-               'h1': '“응댕이 똥 쌌어?”<br><span class="hl">이제 안 물어봐도 돼요</span>',
-               'lead': '강아지를 여럿이 같이 돌보는 집을 위한 앱. <br>한 사람이 응가·쉬를 기록하면 가족 모두가 바로 알아요.',
-               'v_label': '응가메이트 서비스 소개 영상 (1분)',
-               'b_tag': '이렇게 같이 돌봐요', 'b_h': '가족이 함께 쓰는 여섯 가지', 'f_more': '이렇게 써요 자세히 보기',
-               's_tag': '응가메이트 이야기', 's_h': '“응댕이 똥 쌌어?”<br>그 전화에서 시작됐어요', 's_cap': ('분홍이 시절', '지금 우리 집'),
-               's_p': '구조 단체 인스타그램에서 ‘분홍이’로 처음 만난 진도믹스는 이제 우리 가족이에요. 집에서는 절대 안 싸서 하루 세 번 똥책을 나가요. 맞벌이 엄마아빠는 매번 전화로 “응댕이 똥 쌌어?”를 물어야 했죠. 그래서 버튼 하나로 가족 모두가 아는 앱을 만들었어요.',
-               's_btn': '이야기 더 보기'},
-        'en': {'title': 'POOPIEMATE — Your dog’s potty & walk log, shared with family',
-               'desc': 'When one of you logs it, everyone knows. No more “Did Poochie poop?” texts. Invites, logs and alerts are free.',
-               'h1': '“Did Poochie poop?”<br><span class="hl">No need to ask anymore</span>',
-               'lead': 'An app for families who look after one dog together. <br>When one person logs a poop or pee, everyone knows right away.',
-               'v_label': 'POOPIEMATE intro video (1 min)',
-               'b_tag': 'Care together', 'b_h': 'Six things families share', 'f_more': 'See how it works',
-               's_tag': 'Our story', 's_h': '“Did she poop?”<br>It started with that call', 's_cap': ('Rescue days', 'Home with us now'),
-               's_p': 'We first saw our white Jindo mix as “Bunhong” on a rescue group’s Instagram. Now she’s family. She never goes indoors, so she walks three times a day. As a working couple, we kept calling to ask “Did Poochie poop?” So we built an app where one tap tells the whole family.',
-               's_btn': 'Read our story'},
-    }[lang]
-    cards = ''.join(f'<article class="fcard" style="background:{bg}"><span class="chip">{chip}</span><h3 class="h3">{h}</h3><p>{sb(p)}</p>'
-                    f'<img src="/assets/img/emoji/{ic}.webp" alt="" loading="lazy" width="132" height="132"></article>' for bg, chip, h, p, ic in FEATURES[lang])
-    dots = ''.join('<i></i>' for _ in FEATURES[lang])
-    nav = (f'<div class="carousel-nav"><button type="button" data-prev aria-label="{"이전" if lang == "ko" else "Previous"}">{CHEV_L}</button>'
-           f'<button type="button" data-next aria-label="{"다음" if lang == "ko" else "Next"}">{CHEV_R}</button></div>')
-    body = f"""
-{intro_film(lang, c['v_label'])}
+# ═════════════════════════════════════════════════════════ 홈 (한국어) — SB7 리뉴얼 (2026-12-15 브리프)
+# 디자인은 지금 홈 그대로(인트로 영상·파스텔 카드·3D 이모지·이야기 카드·가이드·산책 CTA). 바뀌는 건 글과 순서뿐.
+# 순서: 첫 화면 → 난관 → 실패 장면 → 가이드(이야기) → 3단계 → 기능 → 성공 장면 → 가이드 글 → 마지막 행동 촉구. 문구는 브리프 확정본.
+def emoji(name, size=56):
+    return f'<img src="/assets/img/emoji/{name}.webp" alt="" width="{size}" height="{size}" loading="lazy">'
 
-<section class="hero" id="start"><div class="wrap">
+
+def pm_noti(title, body, time='지금', lang='ko'):
+    """앱 푸시 알림 모양 — 인트로 영상의 알림 카드와 같은 모양."""
+    return (f'<div class="pm-noti"><img src="/assets/icons/icon-192.png" alt="" width="40" height="40" loading="lazy">'
+            f'<div><span class="app">{"응가메이트" if lang == "ko" else "POOPIEMATE"}<time>{time}</time></span><b>{title}</b><span>{body}</span></div></div>')
+
+
+# ═════════════════════════════════════════════════════════ 홈 — 통합 브랜드전략 SB7 (12-15)
+# 순서: 첫 화면 → 난관 → 실패 → 가이드 → 3단계 → 기능(실패를 막는 장치) → 성공 → 마지막 행동 촉구. 한국어 문구는 브리프 확정본.
+# 영어는 브리프 4-2(헤드라인·서브·CTA·마지막 줄·메타 확정) + 같은 장면을 영어 생활 언어로 다시 쓴 것(직역 아님).
+# 그림은 전략에 맞는 실제 사진·화면이 준비될 때까지 회색 자리표시 — 자리 안에 들어갈 그림을 적어 둔다(작업 메모라 한국어).
+HOME_SB7 = {
+    'ko': {
+        'title': '응가메이트 — "똥 쌌어?" 이제 안 물어봐도 돼요 | 실외배변 강아지 가족 기록 앱',
+        'desc': '실외배변 강아지 보호자를 위한 기록 앱. 마지막 배변이 한눈에 보이고, 가족이 기록하면 바로 알림이 와요. 혼자서도 가족과도 무료.',
+        'og_title': '응댕이 똥 쌌어? 이제 안 물어봐도 돼요',
+        'og_desc': '실외배변 강아지 보호자를 위한 기록 앱. 밖에서도 안심하세요. 무료로 시작하기.',
+        'keywords': '응가메이트, 실외배변 강아지 앱, 강아지 배변 기록 앱, 강아지 가족 공유, 진도믹스 산책, 반려견 산책 기록, 배변 텀 알림, 산책 안전도',
+        'h1': '“응댕이 똥 쌌어?”<br><span class="hl">이제 안 물어봐도 돼요</span>',
+        'lead': '실외배변 강아지 보호자를 위한 앱',
+        'start': '무료로 시작하기', 'how': '필수 가이드 읽기', 'free': '무료예요. 혼자서도, 가족과도.',
+        'hero_ph': ('첫 화면 — 알림이 울리는 폰 + 메로나 산책 사진', '성공 장면. 보호자 손의 폰 잠금화면에 실제 앱 알림 "아침 응가 완료 · 아빠 8:12", 옆이나 뒤로 산책 중인 메로나 실사. 주인공은 폰을 든 보호자(고객), 메로나는 성공 장면의 얼굴. 가로 16:9, 모바일은 4:5로 잘림'),
+        'p_label': '이런 적 있나요', 'p_h': '단톡방에 쌓이는<br><span class="mk">강아지 질문들</span>',
+        'bubbles': ['응댕이 똥 쌌어?', '쉬는?', '산책 했어?', '밥 줬어?'],
+        'p_ph': ('가족 단톡방 캡처', '실제 가족 단톡방. 똥 사진과 "쌌어?" "쉬는?" 메시지만 쌓인 화면. 이름·프로필은 흐리게'),
+        'f_label': '확인이 안 되면', 'f_h': '이런 일이 <span class="mk">없도록</span>', 'f_sub': '확인 하나면 돼요.',
+        # v3 실패 목록: 오래 참음 · 반복 전화·재촉 · 한 사람에게 쏠림 · 가족 갈등 (불안·죄책감은 난관 제목에). 공포를 과장하지 않는다
+        'fails': [('오래 참는 강아지', '오래 참지 않도록', '빈 집 현관 앞에서 리드줄 옆에 앉아 기다리는 강아지. 오후 햇빛, 사람은 없음'),
+                  ('반복되는 전화·재촉', '전화로 재촉하지 않도록', '출근길, "쌌어?"가 줄줄이 쌓인 메신저를 보는 손'),
+                  ('한 사람에게 쏠린 돌봄', '한 사람 몫이 되지 않도록', '비 오는 저녁, 혼자 리드줄을 잡고 나가는 보호자 뒷모습'),
+                  ('밥 두 번', '밥을 두 번 주지 않도록', '저녁 거실, 소파 양 끝에서 각자 폰을 보는 두 사람의 뒷모습. 사이에 강아지')],
+        'g_ph': [('분홍이 시절', '구조 단체 공고 속 분홍이(메로나) 사진. 기존 사진 그대로 써도 됨'), ('지금 우리 집', '집에 온 메로나. 기존 사진 그대로 써도 됨')],
+        'g_label': '메로나의 이야기', 'g_h': '실외배변 강아지를 입양하면서<br><span class="mk">만들게 됐어요</span>',
+        'g_2': '응가메이트를 만든 저희는 임시보호하던 메로나를 입양했어요.<br>매일 “똥 쌌어?” 전화하다가 <b class="mk">안 물어봐도 되는 앱</b>을 만들었어요.',
+        'g_more': '이야기 더 보기',
+        'r_h': '보호자들이 직접 보내 준 <span class="mk">후기</span>',
+        's_label': '시작하기', 's_h': '시작은 <span class="mk">세 단계</span>면 돼요', 's_step': '{i}단계', 's_subs': ['이름과 사진이면 끝', '링크 하나로 초대', '알림으로 같이 확인'],
+        'steps': ['강아지 등록', '가족 초대·기록', '함께 돌보고 안심'],
+        # v3: 배변 게이지 = 안심(설치 이유), 가족 알림 = 공동 돌봄(계속 쓰는 이유)
+        'feats2': [('#FFE3F7', '배변 게이지', '언제 쌌는지<br>한눈에', '앱 화면 — 배변 게이지', '마지막 배변 시간과 차오른 응가·쉬 게이지가 보이는 홈 화면 (실제 스크린샷)'),
+                   ('#EDE3FF', '가족 알림', '한 명이 기록하면<br>모두 알아요', '앱 화면 — 가족 알림', '한 사람이 기록한 순간 다른 가족 폰에 뜬 알림 (실제 스크린샷)')],
+        'w_ph': ('성공 장면 — 밖에서도 안심', '실사. 회사나 외출 중에 폰의 "아침 응가 완료" 알림을 보고 웃는 보호자. 메로나는 이 장면의 얼굴로 함께'),
+        'notis': [('아침 응가 완료', '응댕이 · 출근길 8:12', '8:12')],
+        'w_label': '응가메이트를 쓰면', 'w_h': '<span class="mk">밖에서도 안심</span>이 돼요',
+        # 성공 장면은 제목 + 한 줄 + 장면 하나. 자부심(v3 확장 가치)은 영수증·지도 그림 두 장에 짧은 이름만
+        'w_line': '전화 대신 <b class="mk">알림 하나</b>.',
+        'pride_h': '쌓인 기록은 <span class="mk">자부심</span>',
+        'pride': [('똥책 영수증', '앱 화면 — 똥책 영수증', '산책 시간·응가·쉬·걸은 거리가 찍힌 영수증 (앱에서 공유한 실제 이미지)'),
+                  ('배변 지도', '앱 화면 — 배변 지도', '산책 경로 위에 응가·쉬 위치가 찍힌 지도. 집 주변은 가리기 (실제 스크린샷)')],
+        'cta_title': '오늘부터 <em>같이 돌봐요</em>', 'cta_lead': '무료예요. 혼자서도, 가족과도.',
+        'cta_ph': ('마지막 행동 촉구 — 둘이 같이', '실사. 리드줄 하나를 두 사람이 함께 잡고 걷는 뒷모습. 또는 지금의 응댕이 3D 산책 그림 유지'),
+    },
+    'en': {
+        'title': 'PoopieMate — "Did Poochie poop?" You don\'t have to ask anymore | Shared dog potty log',
+        'desc': 'The potty & walk log for dogs who only go outside. See the last poop at a glance, and your family gets the alert. Free, on your own or with family.',
+        'og_title': 'Did Poochie poop? You don\'t have to ask anymore.',
+        'og_desc': 'The potty log for dogs who only go outside. Peace of mind, even when you’re out. Start free.',
+        'keywords': 'dog potty tracker, shared dog care app, family dog walk log, outdoor potty dog',
+        'h1': '“Did Poochie poop?”<br><span class="hl">You don’t have to ask anymore</span>',
+        'lead': 'For dogs who only go outside',
+        'start': 'Start free', 'how': 'Read the essential guide', 'free': 'Free. On your own, or with family.',
+        'hero_ph': ('첫 화면 — 알림이 울리는 폰 + 메로나 산책 사진 (영문)', '한국어판과 같은 장면. 잠금화면 알림은 영문 앱 화면 "Morning poop done · Dad 8:12". 가로 16:9, 모바일은 4:5로 잘림'),
+        'p_label': 'Sound familiar?', 'p_h': 'The dog questions that<br><span class="mk">pile up in the family chat</span>',
+        'bubbles': ['Did Poochie poop?', 'Pee too?', 'Walked her?', 'Fed her?'],
+        'p_ph': ('가족 단톡방 캡처 (영문)', '영어 문자·단톡 화면. 똥 사진과 "Did she go?" "Pee?" 메시지만 쌓인 화면. 이름·프로필은 흐리게'),
+        'f_label': 'When nobody knows', 'f_h': 'So this <span class="mk">doesn’t happen</span>', 'f_sub': 'One quick check is all it takes.',
+        'fails': [('Holding it too long', 'No more long holds', '빈 집 현관 앞에서 리드줄 옆에 앉아 기다리는 강아지. 오후 햇빛, 사람은 없음'),
+                  ('Calls and nagging', 'No more nagging calls', '출근길, "Did she go?"가 줄줄이 쌓인 메시지를 보는 손'),
+                  ('All on one person', 'Not all on one person', '비 오는 저녁, 혼자 리드줄을 잡고 나가는 보호자 뒷모습'),
+                  ('Fed twice', 'No more double dinners', '저녁 거실, 소파 양 끝에서 각자 폰을 보는 두 사람의 뒷모습. 사이에 강아지')],
+        'g_ph': [('분홍이 시절', '구조 단체 공고 속 분홍이(메로나) 사진. 기존 사진 그대로 써도 됨'), ('지금 우리 집', '집에 온 메로나. 기존 사진 그대로 써도 됨')],
+        'g_label': 'Melona’s story', 'g_h': 'We built it after adopting<br><span class="mk">an outdoor-potty dog</span>',
+        'g_2': 'We’re the makers of PoopieMate. We fostered Melona, then adopted her.<br>After calling home every day to ask “did she poop?”, we built an app where <b class="mk">nobody has to ask</b>.',
+        'g_more': 'Read our story',
+        'r_h': 'Sent to us by <span class="mk">real families</span>',
+        's_label': 'Getting started', 's_h': '<span class="mk">Three steps</span>, and you’re set', 's_step': 'Step {i}', 's_subs': ['A name and a photo', 'One link to invite', 'Alerts keep you in sync'],
+        'steps': ['Add your dog', 'Invite family & log', 'Care together, worry less'],
+        'feats2': [('#FFE3F7', 'Potty gauge', 'When she last went,<br>at a glance', '앱 화면 — 배변 게이지 (영문)', '마지막 배변 시간과 게이지가 보이는 영문 홈 화면'),
+                   ('#EDE3FF', 'Family alerts', 'One of you logs it,<br>everyone knows', '앱 화면 — 가족 알림 (영문)', '다른 가족 폰에 뜬 영문 알림')],
+        'w_ph': ('성공 장면 — 밖에서도 안심', '실사. 회사나 외출 중에 폰의 "아침 응가 완료" 알림을 보고 웃는 보호자. 메로나는 이 장면의 얼굴로 함께'),
+        'notis': [('Morning poop: done', 'Poochie · 8:12 on the commute', '8:12')],
+        'w_label': 'With PoopieMate', 'w_h': 'Peace of mind, <span class="mk">even when you’re out</span>',
+        'w_line': '<b class="mk">One alert</b> instead of a call.',
+        'pride_h': 'Your logs become <span class="mk">something to be proud of</span>',
+        'pride': [('Walk receipt', '앱 화면 — 똥책 영수증 (영문)', '영문 영수증 이미지'), ('Poop map', '앱 화면 — 배변 지도 (영문)', '응가·쉬 위치가 찍힌 지도. 집 주변은 가리기')],
+        'cta_title': 'Start caring <em>together today</em>', 'cta_lead': 'Free. On your own, or with family.',
+        'cta_ph': ('마지막 행동 촉구 — 둘이 같이', '실사. 리드줄 하나를 두 사람이 함께 잡고 걷는 뒷모습. 또는 지금의 응댕이 3D 산책 그림 유지'),
+    },
+}
+
+
+# 가이드의 권위 — 스토어에 실제로 보이는 값만, 확인한 날짜와 함께 (통합 브랜드전략 8장 5번, 브리프 2장 4번)
+# 갱신: App Store는 itunes.apple.com/lookup?id=6781981502&country=kr, Google Play는 스토어 페이지에서 확인
+STORE_PROOF = {'checked': '2026-12-15', 'app': (4.8, 19), 'play': (5.0, 13)}
+
+
+# 실제 스토어 후기 (2026-12-15 수집, 모두 별 5개). 이름은 첫 글자만 남기고 가린다(정** 님). 원문 그대로 — 고치지 않는다. 길면 앞뒤만 잘라 「…」로 표시.
+# 브리프 핵심(전화·확인 없이, 가족 공유)에 가까운 것만. 영어판은 번역임을 밝힌다.
+# 「이진」(Google Play)은 사용자 지시로 맨 앞에 넣음(12-15). 의료 효능처럼 읽히는 후기는 제외.
+REVIEWS = [
+    # 보호자들이 직접 보내 준 후기만 (드라이브 「응가메이트_후기모음」, 12-22). 공개 허락: 하몽·설이·Dongchi. 리사·사주는 허락 확인 전.
+    # 원문에서 한 구절만 잘라 쓰고(…), 맞춤법은 고치지 않는다. 사진은 그 강아지 실사. Dongchi는 영어 페이지 전용
+    {'langs': ('ko', 'en'), 'who': {'ko': '리사 보호자', 'en': 'Lisa’s family'},
+     'ko': '<span class="mk">주변 사람들이 먼저 뭐냐고 물어보는</span> 어플..!',
+     'en': 'the app <span class="mk">people around me ask about first</span>!',
+     'img': 'lisa'},
+    {'langs': ('ko', 'en'), 'who': {'ko': '하몽 보호자', 'en': 'Hamong’s family'},
+     'ko': '<span class="mk">따로 물어보지 않아</span> 편하고 좋았어요!',
+     'en': '<span class="mk">we don’t have to ask each other</span>. So easy!',
+     'img': 'hamong'},
+    {'langs': ('ko', 'en'), 'who': {'ko': '설이 보호자', 'en': 'Seol’s family'},
+     'ko': '<span class="mk">꾸준히 살펴볼 수 있다는 점</span>이 가장 마음에 들어요.',
+     'en': 'I can <span class="mk">keep an eye on her patterns</span>. I love that most.',
+     'img': 'seol'},
+    # ⚠ 사주·리사: 후기모음 문서상 「홈페이지 게시 허락 확인 전」. 로컬 미리보기용 — 배포 전에 허락 확인 필수
+    {'langs': ('ko', 'en'), 'who': {'ko': 'Dongchi 보호자', 'en': 'Dongchi’s family'},
+     'ko': '개발자가 반응이 빨라서 <span class="mk">계속 고치고 개선해요.</span>',
+     'en': 'a very reactive developer that <span class="mk">correct and improve the app constantly</span>',
+     'img': 'dongchi'},
+]
+
+
+def store_reviews(lang, ph):
+    rs = [r for r in REVIEWS if lang in r['langs']]
+    def name(r):
+        return r['who'][lang].replace(' 보호자', '') if lang == 'ko' else r['who'][lang].replace('’s family', '')
+    who = '보호자' if lang == 'ko' else 'family'
+    def card(r):
+        big = r.get('big')
+        w, h = (720, 1280) if big else (640, 800)
+        return (f'<figure class="sb-rv{" big" if big else ""}">'
+                f'<img src="/assets/img/reviews/{r["img"]}.webp?v={ASSET_V}" alt="{name(r)}{" 사진" if lang == "ko" else ", photo"}" width="{w}" height="{h}" loading="lazy" decoding="async">'
+                f'<figcaption><b>{name(r)}</b><blockquote>“{r[lang]}”</blockquote></figcaption></figure>')
+    note = '' if lang == 'ko' else '<p class="sb-proof-note">Korean reviews translated.</p>'
+    return f'<div class="wrap sb-reviews"><div class="sb-rv-grid">{"".join(card(r) for r in rs)}</div>{note}</div>'
+
+
+def store_proof(lang):
+    a, p, d = STORE_PROOF['app'], STORE_PROOF['play'], STORE_PROOF['checked']
+    if lang == 'ko':
+        rows = [(APPSTORE[lang], a[0], 'App Store'), (PLAY[lang], p[0], 'Google Play')]
+        note = f'{int(d[:4])}년 {int(d[5:7])}월 {int(d[8:])}일 스토어 기준'
+    else:
+        rows = [(APPSTORE['ko'], a[0], 'App Store (Korea)'), (PLAY[lang], p[0], 'Google Play')]
+        note = 'As shown in the stores on Dec 15, 2026'
+    pills = ''.join(f'<a href="{h}" target="_blank" rel="noopener"><i aria-hidden="true">★★★★★</i><b>{v:.1f}</b><span>{GPLAY if 'Google' in t else icon("apple")}{t}</span></a>'
+                    for h, v, t in rows)
+    return f'<p class="sb-rating" title="{note}">{pills}</p>'
+
+
+# 홈 이미지 자리 → 실제 이미지 (12-22). 앱 화면은 앱스토어 2.4.0 스크린샷(ko/en)에서 베젤·상태바 없이 필요한 부분만 오려 냄
+#   photo = 메로나 실사 · app = 화면을 박스 비율로 꽉 채움 · frag = 화면 조각을 그대로 얹음 · stack = 실제 알림 배너 여러 장
+HOME_PICS = {
+    # art = 박스 설명에 맞춰 GPT로 만든 응댕이 3D 장면 (12-22, 글자 없음) · art-noti = 그 위에 실제 알림 배너를 얹음
+    '첫 화면 — 알림이 울리는 폰 + 메로나 산책 사진': ('art-noti', 'hero', '한강공원에서 응댕이와 산책하는 보호자, 뒤로 남산타워와 다른 산책하는 강아지들'),  # 앱스토어 첫 장 그림 그대로
+    '앱 화면 — 강아지 등록': ('art', 's1', '응댕이 사진을 찍어 등록하는 모습'),
+    '앱 화면 — 가족 초대': ('art', 's2', '가족에게 초대 링크를 보내는 모습'),
+    '앱 화면 — 가족 기록': ('art', 's3', '가족이 함께 응댕이를 돌보며 안심하는 모습'),
+    '오래 참기': ('art', 'f1', '현관 앞에서 참으며 기다리는 응댕이'),
+    '전화·재촉': ('art', 'f2', '걱정하며 전화하는 보호자'),
+    '한 사람 몫': ('art', 'f3', '비 오는 저녁 혼자 산책시키는 보호자'),
+    '가족 다툼': ('art', 'f4', '둘 다 밥그릇을 들고 온 부부와 응댕이'),
+    '앱 화면 — 배변 게이지': ('row', ('g-poop', 'g-pee'), '응가 게이지와 쉬 게이지'),
+    '앱 화면 — 가족 알림': ('stack', ('n-poop', 'n-walk', 'n-heart'), '가족이 기록하면 오는 알림들'),
+    '성공 장면 — 밖에서도 안심': ('art-noti', 'win', '일하다가 알림을 보고 안심하는 보호자'),
+    '앱 화면 — 똥책 영수증': ('app', 'receipt', '똥책 영수증'),
+    '앱 화면 — 영수증과 지도': ('app', 'medal', '메달 자랑하기 그림 — 11월 금메달 26개'),
+    '앱 화면 — 배변 지도': ('app', 'map', '응가·쉬 위치가 찍힌 지도'),
+    '분홍이 시절': ('photo', 'rescue-solo', '임시보호 전, 보호소 시절의 메로나'),
+    '지금 우리 집': ('photo', 'home-first', '집에 온 메로나'),
+    '마지막 행동 촉구 — 둘이 같이': ('art', 'cta', '손잡고 응댕이와 공원을 산책하는 부부'),
+}
+
+
+FAIL_KEYS = ('오래 참기', '전화·재촉', '한 사람 몫', '가족 다툼')
+
+
+def home_sb7(lang):
+    c = HOME_SB7[lang]
+
+    def ph(title, desc, ratio='4 / 3', cls=''):
+        pic = HOME_PICS.get(title.replace(' (영문)', ''))
+        if pic:  # 실제 사진·앱 화면 (12-22)
+            kind, name, alt = pic
+            alt = alt if lang == 'ko' else ''
+            if kind in ('art', 'art-noti'):
+                noti = f'<img class="pic-noti" src="/assets/img/app/{"n-mom" if name == "hero" else "n-poop"}-{lang}.webp?v={ASSET_V}" alt="" loading="lazy" decoding="async">' if kind == 'art-noti' else ''
+                if name == 'hero':
+                    noti += f'<img class="pic-noti n2" src="/assets/img/app/n-dadheart-{lang}.webp?v={ASSET_V}" alt="">'
+                if name == 'win' and lang == 'ko':
+                    noti += f'<img class="pic-noti n2" src="/assets/img/app/n-walkdone-ko.webp?v={ASSET_V}" alt="" loading="lazy" decoding="async">'
+                return (f'<div class="ph-img pic art {cls}" style="aspect-ratio:{ratio}">'
+                        f'<img src="/assets/img/art/{name}.webp?v={ASSET_V}" alt="{alt}" loading="lazy" decoding="async">{noti}</div>')
+            names = name if kind in ('stack', 'row') else (name,)
+            imgs = ''.join(f'<img src="{f"/assets/img/photo/{n}-900.webp" if kind == "photo" else f"/assets/img/app/{n}-{lang}.webp"}?v={ASSET_V}" '
+                           f'alt="{alt if i == 0 else ""}" {"width=\"900\" height=\"1133\"" if n == "medal" else "loading=\"lazy\""} decoding="async">' for i, n in enumerate(names))
+            return f'<div class="ph-img pic {kind} {cls}" style="aspect-ratio:{ratio}">{imgs}</div>'
+        return (f'<div class="ph-img {cls}" style="aspect-ratio:{ratio}" role="img" aria-label="이미지 자리: {escape(title)}">'
+                f'<span class="ph-tag">이미지 자리</span><b>{title}</b><span>{desc}</span></div>')
+    start = lambda pos: f'<a class="btn-start" href="/download/?lang={lang}&amp;from={pos}">{c["start"]}</a>'
+    # 난관 = 답 없는 가족 단톡방(카톡 모양) + 양옆 색 말풍선 (12-22). 말풍선 색: 응가 핑크 · 쉬 민트 · 산책 보라 · 밥 노랑
+    ko = lang == 'ko'
+    rows = ((c['bubbles'][0], '오전 8:12'), ('밥은?', '오후 12:40'), ('설사했어?', '오후 3:05')) if ko else \
+           ((c['bubbles'][0], '8:12 AM'), ('Fed her?', '12:40 PM'), ('Any diarrhea?', '3:05 PM'))
+    bubbles = ''.join(f'<span class="sb-bub b{i}">{q}</span>' for i, q in enumerate(c['bubbles'], 1))
+    chat = (f'<div class="sb-bub-stage rise"><div class="sb-chat" role="img" aria-label="{"답이 없는 가족 단톡방" if ko else "A family group chat with no replies"}">'
+            f'<div class="sb-chat-top"><b>{"우리 가족" if ko else "Family"}</b><span>3</span></div>'
+            f'<p class="sb-chat-day"><span>{"2026년 12월 22일 화요일" if ko else "Tuesday, December 22"}</span></p>'
+            + ''.join(f'<p class="sb-chat-row"><small><i>2</i>{tm}</small><span>{q}</span></p>' for q, tm in rows)
+            + f'</div>{bubbles}</div>')
+    fail_cards = ''.join(f'<article class="sb-fail over">{ph(FAIL_KEYS[i], d, "1 / 1")}<h3>{chip}</h3></article>'
+                         for i, (t, chip, d) in enumerate(c['fails']))
+    step_ph = [('앱 화면 — 강아지 등록', '이름·사진을 넣는 강아지 등록 화면 (실제 스크린샷)'),
+               ('앱 화면 — 가족 초대', '초대 링크를 보내는 화면, 또는 가족이 함께 기록한 목록 (실제 스크린샷)'),
+               ('앱 화면 — 가족 기록', '가족이 함께 남긴 기록 목록 (실제 스크린샷)')]
+    steps = ''.join(f'<li style="background:{bg}"><div class="sb-step-top"><span>{i}</span><b>{t}</b></div>{ph(*sp, "3 / 2")}</li>'
+                    for i, (t, sub, bg, sp) in enumerate(zip(c['steps'], c['s_subs'], ('#EDE3FF', '#DDF4E6', '#FFE3F0'), step_ph), 1))
+    # 실제 앱과 다른 그림은 넣지 않는다 (12-22) — 실제 스크린샷이 올 때까지 이미지 자리
+    feats_more = [('#DDF4E6', '밖에서도 안심' if ko else 'Peace of mind', '전화 대신<br>알림 하나' if ko else 'One alert<br>instead of a call', c['w_ph'][0], c['w_ph'][1]),
+                  ('#FFF3C4', '쌓인 기록' if ko else 'Your records', '쌓인 기록은<br>자부심' if ko else 'Logs you can<br>be proud of', '앱 화면 — 영수증과 지도', '똥책 영수증과 배변 지도')]
+    feats2 = ''.join(f'<article class="fcard sb-lead rise" style="background:{bg}"><div><span class="chip">{chip}</span><h3 class="h2">{h}</h3></div>{ph(t, d, "3 / 2" if HOME_PICS.get(t.replace(" (영문)", ""), ("",))[0].startswith("art") else "16 / 9")}</article>'
+                     for bg, chip, h, t, d in list(c['feats2']) + feats_more)
+    pride = ''.join(f'<figure class="sb-pride-item">{ph(t, d, "4 / 5")}<figcaption>{name}</figcaption></figure>' for name, t, d in c['pride'])
+    notis = ''.join(pm_noti(t, b, tm, lang) for t, b, tm in c['notis'])
+    # 마지막 행동 촉구: 한 줄 설명 + 핵심 세 가지 + 스토어 버튼 (12-22, 글이 너무 적다는 피드백)
+    pts = (c['feats2'][0][2], c['feats2'][1][2], re.sub(r'<[^>]+>', '', c['w_line']).rstrip('.'))
+    cta_pts = '</p><ul class="sb-cta-pts">' + ''.join(f'<li>{x.replace("<br>", " ")}</li>' for x in pts) + '</ul><p hidden>'
+    body = f"""
+<section class="hero sb-hero" id="start" data-sec="hero"><div class="wrap">
 <h1 class="hero-h1" data-mo>{c['h1']}</h1>
 <p class="hero-lead mo-fade">{c['lead']}</p>
-<div class="hero-stores mo-fade">{stores(lang)}</div>
+<div class="sb-ctas mo-fade">{stores(lang)}</div>
+<div class="sb-hero-visual mo-fade"><div class="sb-hero-notis rise">{ph(*c['hero_ph'], '3 / 2')}</div></div>
 </div></section>
 
+<section class="sec-sb" data-sec="problem"><div class="wrap sb-center">
+<h2 class="h2" data-mo>{c['p_h']}</h2>
+{chat}
+</div></section>
 
-<section class="sec-feat" data-carousel>
-<div class="wrap feat-head"><div>{label(c['b_tag'])}<h2 class="h2" data-mo>{c['b_h']}</h2></div>{nav}</div>
-<div class="track" tabindex="0" role="region" aria-label="{re.sub('<[^>]+>', ' ', c['b_h'])}">{cards}</div>
-<div class="wrap feat-foot"><div class="dots" aria-hidden="true">{dots}</div><a class="more-link" href="{url('how', lang)}">{c['f_more']}{ARROW_R}</a></div>
+<section class="sec-feat sb-fails-sec" data-sec="failure">
+<div class="wrap sb-center"><h2 class="h2" data-mo>{c['f_h']}</h2></div>
+<div class="wrap"><div class="sb-fails rise">{fail_cards}</div></div>
 </section>
 
-<section class="sec-story"><div class="wrap"><div class="story-card rise">
-<div class="polaroids"><figure><img src="/assets/img/photo/kennel-900.webp" alt="{escape(c['s_cap'][0])}" loading="lazy"><figcaption>{c['s_cap'][0]}</figcaption></figure>
-<figure><img src="/assets/img/photo/home-first-900.webp" alt="{escape(c['s_cap'][1])}" loading="lazy"><figcaption>{c['s_cap'][1]}</figcaption></figure></div>
-<div class="story-text">{label(c['s_tag'], 'gold')}<h2 class="h2" data-mo>{c['s_h']}</h2><p>{sb(c['s_p'])}</p><a class="more-link" href="{url('why', lang)}">{c['s_btn']}{ARROW_R}</a></div>
+<section class="sec-sb sb-proof-sec" data-sec="proof"><div class="wrap sb-center">
+<h2 class="h2" data-mo>{c['r_h']}</h2>
+{store_proof(lang)}</div>
+{store_reviews(lang, ph)}</section>
+
+<section class="sec-sb" id="plan" data-sec="plan"><div class="wrap sb-center">
+<h2 class="h2" data-mo>{c['s_h']}</h2>
+<ol class="sb-steps rise">{steps}</ol>
+<div class="sb-plan-cta rise"><img class="sb-plan-art" src="/assets/img/art/band.webp?v={ASSET_V}" alt="{'응댕이와 나란히 선 부부' if lang == 'ko' else 'A couple standing with their dog'}" width="760" height="613" loading="lazy" decoding="async"><p><b>{'가족과 함께, <span class="mk">지금 무료로</span>' if lang == 'ko' else 'With your family, <span class="mk">free today</span>'}</b></p>{stores(lang)}</div>
+</div></section>
+
+<section class="sec-feat" data-sec="features"><div class="wrap">
+<div class="sb-feats2">{feats2}</div></div>
+</section>
+
+
+<section class="sec-story" data-sec="guide"><div class="wrap"><div class="story-card rise">
+<div class="sb-polaroids">{''.join(ph(t, d, '1 / 1') for t, d in c['g_ph'])}</div>
+<div class="story-text"><span class="chip">{c['g_label']}</span><h2 class="h2" data-mo>{c['g_h']}</h2>
+<p>{c['g_2']}</p>
+<a class="more-link" href="{url('why', lang)}">{c['g_more']}{ARROW_R}</a></div>
 </div></div></section>
 
-{home_guides(lang)}
-{cta_band(lang)}
+{cta_band(lang, cls='sb-cta', title=c['cta_title'], lead=c['cta_lead'] + cta_pts, button=stores(lang), visual=ph(*c['cta_ph'], '4 / 3'))}
+<script>
+{{
+  // 홈 — 섹션 도달(어디서 떠나는지)을 PostHog로. 버튼 클릭은 site.js의 store_click(position = 링크의 from=)이 모든 페이지에서 잡는다
+  const cap = (e, p) => {{ try {{ window.posthog && posthog.capture(e, p); }} catch (err) {{}} }};
+  const seen = new Set();
+  const so = new IntersectionObserver(es => es.forEach(en => {{
+    const k = en.target.dataset.sec;
+    if (en.isIntersecting && !seen.has(k)) {{ seen.add(k); cap('home_section_viewed', {{ section: k, depth: seen.size }}); }}
+  }}), {{ threshold: .35 }});
+  document.querySelectorAll('[data-sec]').forEach(s => so.observe(s));
+}}
+</script>
 """
-    app_ld = {'@context': 'https://schema.org', '@type': 'MobileApplication', 'name': '응가메이트' if lang == 'ko' else 'POOPIEMATE',
+    name = '응가메이트' if lang == 'ko' else 'POOPIEMATE'
+    app_ld = {'@context': 'https://schema.org', '@type': 'MobileApplication', 'name': name,
               'alternateName': ['PoopieMate', 'POOPIEMATE', 'Poopie Mate', '응가메이트'], 'operatingSystem': ['iOS', 'Android'], 'applicationCategory': 'LifestyleApplication',
               'description': c['desc'], 'url': f'{SITE}{url("home", lang)}', 'inLanguage': lang,
-              'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'KRW' if lang == 'ko' else 'USD'},
-              'author': org_ld(lang),
-              'sameAs': [SNS['youtube'][1], SNS['tiktok'][1], SNS['instagram'][1][lang], SNS['linkedin'][1], APPSTORE[lang], PLAY[lang]]}
-    site_ld = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': '응가메이트' if lang == 'ko' else 'POOPIEMATE', 'alternateName': ['PoopieMate', 'POOPIEMATE', 'Poopie Mate', '응가메이트'],
+              'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'KRW' if lang == 'ko' else 'USD'}, 'author': org_ld(lang),
+              'aggregateRating': {'@type': 'AggregateRating', 'ratingValue': str(STORE_PROOF['app'][0]), 'ratingCount': str(STORE_PROOF['app'][1]), 'bestRating': '5'},
+              'sameAs': [SNS['youtube'][1], SNS['instagram'][1][lang], SNS['threads'][1], APPSTORE[lang], PLAY[lang]]}
+    site_ld = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': name, 'alternateName': ['PoopieMate', 'POOPIEMATE', 'Poopie Mate', '응가메이트'],
                'url': f'{SITE}{url("home", lang)}', 'inLanguage': lang, 'publisher': org_ld(lang)}
     verify = ('<meta name="google-site-verification" content="vezMm0ELRBYYTtSoNa8gk8Smo0MrxGzfDn1pjxSJAa0">\n'
               '<meta name="naver-site-verification" content="a236950cd48d38555cc3d88c121cdfe2971aa08c">\n'
-              '<meta name="msvalidate.01" content="71EA6D0F5FA0EFBBA4609AA122BA853D">\n') if lang == 'ko' else ''
-    write(url('home', lang), page(lang, 'home', c['title'], c['desc'], body, f'/assets/og/poopiemate-{lang}.jpg',
-                                  ld=[app_ld, site_ld, video_ld(YT['service_long'][lang], c['v_label'], c['desc'], lang)], extra_head=verify, intro=True,
-                                  keywords='응가메이트, POOPIEMATE, 강아지 배변 기록, 강아지 가족 공유 앱, 반려견 산책 기록, 실외배변, 진도믹스, 배변 텀 알림, 산책 안전도' if lang == 'ko' else 'POOPIEMATE, dog potty log, shared dog care app, family dog walk tracker, potty alerts'))
+              '<meta name="msvalidate.01" content="71EA6D0F5FA0EFBBA4609AA122BA853D">\n')
+    write(url('home', lang), page(lang, 'home', c['title'], c['desc'], body, f'/assets/og/home-{lang}.jpg?v={ASSET_V}',  # 전략: 초록 바탕 + 핵심 한 줄 + 로고
+                                  ld=[app_ld, site_ld], extra_head=verify, og_title=c['og_title'], og_desc=c['og_desc'], keywords=c['keywords']))
 
+
+def home(lang):
+    return home_sb7(lang)
 
 # ═════════════════════════════════════════════════════════ 이렇게 써요 (캔버스 「v2 이렇게 써요」 + 풀페이지)
 
@@ -737,98 +986,68 @@ def how(lang):
 
 
 # ═════════════════════════════════════════════════════════ 이야기 (캔버스 「v2 이야기」)
-STORY = {
+STORY = {  # 12-15 다시 씀 — 통합 브랜드전략: 고객(둘이서 실외배변 강아지를 돌보는 집)의 전화 문제 → 버튼 하나 → 세 단계, 메로나는 증거와 얼굴. 사실은 10-07 원글 그대로
     'ko': {
-        'title': '응가메이트를 만든 이유', 'cat': '우리 강아지 이야기', 'date': '2026.10.07', 'by': '응가메이트를 만든 개발자, 진',
-        'excerpt': '구조 단체 인스타그램에서 처음 만난 우리 집 강아지, 그리고 하루에도 몇 번씩 하던 “우리 강아지 똥 쌌어?” 전화 이야기.',
+        'title': '저희도 매일 “똥 쌌어?” 전화했어요', 'cat': '우리 강아지 이야기', 'date': '2026.10.07', 'by': '메로나 보호자, 진',
+        'excerpt': '실외배변 진도믹스를 맞벌이 둘이서 돌보며 하루에도 몇 번씩 하던 확인 전화. 그 전화를 버튼 하나로 바꾼 이야기예요.',
         'blocks': [
-            ('p', '안녕하세요, 응가메이트를 만든 개발자, 진입니다. 앱을 만들게 된 이야기를 처음부터 차근차근 해 볼게요. 조금 길어요.'),
-            ('h2', '인스타그램에서 만난 분홍이'),
-            ('p', '우리 집 강아지의 이름은 메로나예요. 이제 네 살, 13kg의 하얀 진도믹스예요. 진돗개에 비숑이 섞여서 털이 살짝 곱슬거려요.'),
-            ('p', '이 아이의 엄마는 시골에서 짧은 목줄에 묶여 살던 강아지였어요. 원래 서울에서 키우던 강아지였는데, 주인이 시골에 버려두고 떠나 버렸대요. 그곳에서 들개와의 사이에 새끼들이 태어났고, 우리 집 강아지는 그중 한 마리예요.'),
-            ('p', '어디론가 팔려 갈 뻔했던 그때, 동물 구조 단체 WithAllAnimals(WAA)가 이 새끼들을 구조했어요. 저는 WAA 인스타그램에 올라온 사진에서 이 아이를 처음 봤어요. 그때 이름은 ‘분홍이’였어요.'),
-            ('img', 'pair-rescue', 'WAA 인스타그램에서 처음 본 분홍이'),
-            ('p', '처음엔 임시보호를 하겠다고 연락했어요. 그런데 막상 한 생명을 맡는다고 생각하니 겁이 나서, 못 하겠다고 말씀드렸어요. 그러다 다음 날, 다시 연락했어요. “제가 임시보호 할게요.” 그렇게 이 아이는 우리 집에 오게 됐어요.'),
-            ('h2', '무서워하면서도, 엄마인 걸 아는 것처럼'),
-            ('p', '우리 집에 처음 온 날, 이 아이는 저를 무서워하면서도 제가 엄마라는 걸 직감적으로 아는 것 같았어요. 잔뜩 겁먹은 얼굴로 제 손 냄새를 맡더니, 쓰다듬는 손길을 피하지 않고 가만히 저를 올려다봤어요.'),
-            ('clips', [('first-meet', '처음 만난 날 밤'), ('first-lick', '바로 다음날!')], '우리 집에 온 첫날과 그다음 날'),
-            ('p', '겁이 정말 많았어요. 사람 손길조차 무서워했어요. 가까이 다가가면 눈치를 살피며 한참을 저를 쳐다봤어요.'),
-            ('row', ['first-lap-eyes', 'first-paws'], '아직은 조심스럽던 눈빛'),
-            ('p', '그런데, 정말 너무 귀여웠어요. 그렇게 겁을 내던 아이가 집에 온 다음 날부터 제 무릎 위에서 잠들기 시작했어요. 잠든 얼굴을 보고 있으면 시간 가는 줄 몰랐어요.'),
-            ('row', ['first-lap-sleep', 'first-pink-sleep'], '무릎 위에서, 이불 속에서'),
-            ('p', '처음 산책을 나갔을 때는 목줄을 하고 걷는 것조차 못 했어요. 어떻게 해야 할지 몰라서 저도 한참 헤맸어요. 하네스를 채우는 것부터 하나씩 같이 연습했어요.'),
-            ('row', ['first-harness', 'first-selfie'], '산책 연습을 하던 겨울'),
-            ('h2', '이 아이 없이는 못 살겠다'),
-            ('p', '임시보호를 할 때는 한국보다 조금 더 펫 프렌들리한 해외로 입양을 보내고 싶었어요. 그래서 ‘로나’라는 영어 이름을 지어 주고, 성은 ‘메’로 붙였어요. 그렇게 메로나가 됐어요.'),
-            ('p', '그러다 남편이 먼저 말했어요. 이 아이 없이는 못 살겠다고, 우리가 입양하자고요. 그렇게 임시보호는 입양이 됐어요.'),
-            ('p', '지금도 낯선 사람과 큰 소리, 트럭과 움직이는 사다리를 무서워하는 겁쟁이예요. 그래도 먹을 것 앞에서는 누구보다 용감한 먹보예요. 당근과 닭가슴살을 제일 좋아하고, 배가 고프면 앞발을 공손하게 내밀어요. 그리고 이제는 엄마아빠를 제일 좋아해요.'),
-            ('mix', ['park-run', 'clip:paw'], '운동장에서 뛰놀고, 배고프면 공손하게 앞발'),
+            ('p', '“로나 똥 쌌어?” 저희 부부는 하루에도 몇 번씩 이 전화를 했어요. 아침에 누가 나갔는지, 응가는 했는지, 쉬는 몇 번 했는지. 실외배변 강아지를 둘이서 돌보는 집이라면 아마 익숙한 전화일 거예요.'),
             ('h2', '집에서는 절대 안 싸는 아이'),
-            ('p', '우리 집 강아지는 응가도 쉬도 꼭 밖에서만 해요. 패드를 깔아 줘도, 아무리 오래 참아도 꼭 밖에 나가야 해요. 나가고 싶을 때는 현관에서 신발을 물어 와요.'),
-            ('p', '한국 토종개인 진돗개는 열에 아홉이 실외배변을 한다고 할 만큼, 집 안에서는 볼일을 보지 않는 견종으로 알려져 있어요. 진돗개와 비숑이 섞인 우리 집 강아지도 그 습관을 그대로 물려받았어요.'),
-            ('p', '그래서 비가 오나 눈이 오나 하루 세 번, 꼭 산책을 나가요. 산책에서 하는 일은 하나예요. 최고의 똥 스팟 찾기. 바싹 마른 낙엽, 폭신한 흙바닥, 솔방울이 잔뜩 떨어진 곳이면 합격이에요.'),
+            ('p', '저희 집 강아지 메로나는 네 살, 13kg의 하얀 진도믹스예요. 응가도 쉬도 꼭 밖에서만 해요. 패드를 깔아 줘도, 아무리 오래 참아도 꼭 밖에 나가야 해요. 나가고 싶을 때는 현관에서 신발을 물어 와요.'),
+            ('p', '한국 토종개인 진돗개는 열에 아홉이 실외배변을 한다고 할 만큼, 집 안에서는 볼일을 보지 않는 견종으로 알려져 있어요. 진돗개와 비숑이 섞인 메로나도 그 습관을 그대로 물려받았어요. 그래서 비가 오나 눈이 오나 하루 세 번, 꼭 산책을 나가요.'),
             ('clips', [('potty-morning', '아침 산책에서도'), ('potty-pee', '쉬도 꼭 밖에서')], '오늘의 똥 스팟을 찾아서'),
             ('h2', '하루에도 몇 번씩 하던 전화'),
             ('p', '저희 부부는 둘 다 일을 해서 산책을 나눠서 해요. 문제는 그다음이었어요. 아침에 몇 시에 나가서 산책을 얼마나 했는지, 응가는 했는지, 쉬는 몇 번 했는지. 매번 전화해서 확인해야 했거든요.'),
             ('quote', ['로나 똥 쌌어?', '아침 산책에 몇 번 똥 쌌어?', '저녁엔 누가 나갈래?'], '하루에도 몇 번씩 오가던 전화'),
-            ('p', '외출했다가 집에 들어오는 시간도 늘 서로 알려 줘야 했어요. 누가 언제 산책을 나갈지 매번 전화로 스케줄을 맞추는 게 생각보다 쉽지 않았어요. 실외배변만 하는 아이라 응가를 언제 했는지는 건강과도 바로 이어지는 문제였어요. 하루 종일 참고 있는 건 아닌지, 마지막 응가가 몇 시간 전이었는지 늘 마음이 쓰였어요.'),
+            ('p', '누가 언제 산책을 나갈지도 매번 전화로 맞춰야 했는데, 생각보다 쉽지 않았어요. 실외배변만 하는 아이라 응가를 언제 했는지는 건강과도 바로 이어졌어요. 하루 종일 참고 있는 건 아닌지, 마지막 응가가 몇 시간 전이었는지 늘 마음이 쓰였어요.'),
             ('p', '결국 엄마인 저는 재택근무를 할 수 있는 일을 하게 됐어요. 그리고 생각했어요. 매번 이렇게 연락하는 것보다, 차라리 앱을 만들자.'),
             ('h2', '그 전화를 버튼 하나로'),
-            ('p', '한 사람이 응가·쉬를 기록하면 가족 모두의 폰에 바로 알림이 가는 앱이에요. 누가 언제 산책하고 치웠는지는 하루 타임라인으로 모아 보고, 바쁜 날엔 산책을 부탁하고, 다녀오면 고맙다고 하트를 보내요.'),
-            ('p', '한여름에는 언제 나가야 발바닥이 뜨겁지 않을지가 늘 고민이었어요. 그래서 우리 강아지의 체형과 털, 나이에 날씨를 더한 산책 안전도를 넣었어요. 배변 텀으로 차오르는 응가·쉬 게이지는 “오늘은 좀 오래 참고 있네”를 가족 모두가 같이 알아차리게 해 줘요.'),
-            ('img', 'pair-wedding', '셋이 함께 찍은 웨딩 사진'),
-            ('h2', '응댕이는 우리 집 강아지를 닮았어요'),
-            ('p', '응가메이트의 캐릭터 응댕이는 우리 집 강아지에서 왔어요. 똥 모양 얼굴에 축 처진 큰 귀, 먹보에 겁쟁이, 배고프면 앞발을 내미는 것까지요. 앱을 켤 때마다 손을 흔드는 응댕이를 보면, 현관에서 신발을 물고 기다리는 우리 집 강아지가 떠올라요.'),
-            ('h2', '결혼식 화견, 그리고 매년 찍는 가족사진'),
-            ('p', '우리 집 강아지는 저희 결혼식에서 화견도 했어요. 웨딩 사진도 셋이 함께 찍었어요. 그리고 그 뒤로 매년, 가족사진을 같이 찍고 있어요.'),
+            ('p', '그렇게 만든 게 응가메이트예요. 한 사람이 응가·쉬를 기록하면 가족 모두의 폰에 바로 알림이 가요. 누가 언제 산책하고 치웠는지는 하루 타임라인으로 모아 보고, 바쁜 날엔 산책을 부탁하고, 다녀오면 고맙다고 하트를 보내요.'),
+            ('p', '배변 텀으로 차오르는 응가·쉬 게이지는 “오늘은 좀 오래 참고 있네”를 가족 모두가 같이 알아차리게 해 줘요. 한여름에는 언제 나가야 발바닥이 뜨겁지 않을지가 늘 고민이어서, 체형과 털, 나이에 날씨를 더한 산책 안전도도 넣었어요.'),
+            ('h2', '시작은 세 단계면 돼요'),
+            ('p', '강아지 프로필을 만들고, 링크 하나로 가족을 초대하고, 다녀오면 버튼 하나. 설치부터 첫 기록까지 1분이면 돼요. 가족 초대도, 기록도, 알림도 무료예요.'),
+            ('h2', '메로나는 이렇게 우리 집에 왔어요'),
+            ('p', '메로나의 엄마는 시골에서 짧은 목줄에 묶여 살던 강아지였어요. 원래 서울에서 키우던 강아지였는데, 주인이 시골에 버려두고 떠나 버렸대요. 그곳에서 들개와의 사이에 새끼들이 태어났고, 메로나는 그중 한 마리예요. 어디론가 팔려 갈 뻔했던 그때, 동물 구조 단체 WithAllAnimals(WAA)가 새끼들을 구조했어요.'),
+            ('img', 'pair-rescue', 'WAA 인스타그램에서 처음 본 분홍이'),
+            ('p', '저는 WAA 인스타그램에 올라온 사진에서 이 아이를 처음 봤어요. 그때 이름은 ‘분홍이’였어요. 임시보호로 시작했는데, 해외 입양을 생각하며 ‘로나’라는 영어 이름에 성 ‘메’를 붙여 메로나가 됐어요. 그러다 남편이 먼저 말했어요. 이 아이 없이는 못 살겠다고, 우리가 입양하자고요. 그렇게 임시보호는 입양이 됐어요.'),
+            ('clips', [('first-meet', '처음 만난 날 밤'), ('first-lick', '바로 다음날!')], '우리 집에 온 첫날과 그다음 날'),
+            ('p', '지금도 낯선 사람과 큰 소리, 트럭과 움직이는 사다리를 무서워하는 겁쟁이예요. 그래도 먹을 것 앞에서는 누구보다 용감한 먹보예요. 당근과 닭가슴살을 제일 좋아하고, 배가 고프면 앞발을 공손하게 내밀어요.'),
+            ('mix', ['park-run', 'clip:paw'], '운동장에서 뛰놀고, 배고프면 공손하게 앞발'),
+            ('h2', '응댕이는 메로나를 닮았어요'),
+            ('p', '응가메이트의 캐릭터 응댕이는 메로나에서 왔어요. 똥 모양 얼굴에 축 처진 큰 귀, 먹보에 겁쟁이, 배고프면 앞발을 내미는 것까지요. 메로나는 저희 결혼식에서 화견도 했고, 그 뒤로 해마다 셋이 가족사진을 찍어요.'),
             ('img', 'pair-family', '2025년 가족사진'),
-            ('p', '강아지를 여럿이 같이 돌보는 집이라면, 응가메이트가 “우리 강아지 똥 쌌어?” 전화를 조금이라도 줄여 주면 좋겠어요. 오늘도 우리 집 강아지는 최고의 똥 스팟을 찾아 산책을 나가요.'),
+            ('p', '실외배변 강아지를 둘이서 돌본다면, 응가메이트가 “똥 쌌어?” 전화를 줄여 주면 좋겠어요. 오늘도 메로나는 최고의 똥 스팟을 찾아 산책을 나가요.'),
         ]},
     'en': {
-        'title': 'Why I built POOPIEMATE', 'cat': 'Our dog', 'date': 'Oct 7, 2026', 'by': 'Jin, developer of POOPIEMATE',
-        'excerpt': 'The dog we first saw on a rescue group’s Instagram, and the “Did she poop?” calls we made every single day.',
+        'title': '“Did she poop?” We used to call every day, too', 'cat': 'Our dog', 'date': 'Oct 7, 2026', 'by': 'Jin, Melona’s owner',
+        'excerpt': 'Two working parents, one Jindo mix who only goes outside, and the check-in calls we made every day, until we turned them into one tap.',
         'blocks': [
-            ('p', 'Hi, I’m Jin, the developer behind POOPIEMATE. Here’s how the app came to be, from the very beginning. It’s a bit of a long one.'),
-            ('h2', 'Bunhong, from an Instagram post'),
-            ('p', 'Our dog’s name is Melona. She’s now four, a 13 kg white Jindo mix — part Jindo, part Bichon, which is why her fur curls slightly.'),
-            ('p', 'Her mother lived on a short chain in the countryside. She had been someone’s dog in Seoul, until her owner abandoned her out there and left. She had puppies with a stray dog, and our dog is one of them.'),
-            ('p', 'They were about to be sold off to who knows where when the animal rescue group WithAllAnimals (WAA) rescued them. I first saw her in a photo on WAA’s Instagram. Back then she was called “Bunhong” — little pinky.'),
-            ('img', 'pair-rescue', 'Bunhong, as I first saw her on WAA’s Instagram'),
-            ('p', 'At first I offered to foster her. Then the idea of being responsible for a life scared me, and I said I couldn’t. The next day I got back in touch: “I’ll foster her.” That’s how she came home with us.'),
-            ('h2', 'Scared, yet somehow she knew I was Mom'),
-            ('p', 'On her first day with us, she was scared of me — and yet she seemed to sense that I was her mom. Looking terrified, she sniffed my hand — then stood still, let me pet her, and looked up at me.'),
-            ('clips', [('first-meet', 'The night we first met'), ('first-lick', 'The very next day!')], 'Her first night with us, and the day after'),
-            ('p', 'She was so timid. Even a person’s touch frightened her. When I came close, she would study me for a long time, unsure.'),
-            ('row', ['first-lap-eyes', 'first-paws'], 'Still wary in those first days'),
-            ('p', 'But oh, she was so, so cute. This scared little dog started falling asleep on my lap from her very second day. I could watch her sleeping face for hours.'),
-            ('row', ['first-lap-sleep', 'first-pink-sleep'], 'Asleep on my lap, and under the blanket'),
-            ('p', 'On our first walk, she couldn’t even walk on a leash. I didn’t know what to do either. We practiced together, one step at a time, starting with just putting on her harness.'),
-            ('row', ['first-harness', 'first-selfie'], 'That winter of walk practice'),
-            ('h2', 'We couldn’t live without her'),
-            ('p', 'While fostering, I hoped to find her a home abroad, somewhere a little more pet-friendly than Korea. So I gave her an English name, Lona, and the family name Me. That’s how she became Melona.'),
-            ('p', 'Then my husband said it first: we can’t live without her, let’s adopt her. And so fostering turned into adoption.'),
-            ('p', 'She’s still a scaredy-cat around strangers, loud voices, trucks and moving ladders — but the bravest of us all in front of food. She loves carrots and chicken breast, and when she’s hungry she politely offers a paw. And now her favorite people are Mom and Dad.'),
-            ('mix', ['park-run', 'clip:paw'], 'Running at the dog park, and a polite paw when she’s hungry'),
+            ('p', '“Did Lona poop?” My husband and I made that call several times a day. Who took her out this morning? Did she poop? How many pees? If you share a dog who only goes outside, you probably know that call too.'),
             ('h2', 'A dog who never goes indoors'),
-            ('p', 'Our dog only poops and pees outside. Not on a pad, not even when she’s been holding it for hours. When she wants to go out, she brings us a shoe from the doorway.'),
-            ('p', 'The Jindo, Korea’s native breed, is known for refusing to go indoors — it’s often said nine in ten Jindos only go outside. Our Jindo-Bichon mix inherited that habit, all of it.'),
-            ('p', 'So rain or snow, she goes out three times a day. On every walk she has one mission: find the best poop spot. Crunchy dry leaves, soft dirt, or a patch covered in pinecones all pass the test.'),
+            ('p', 'Our dog Melona is four, a 13 kg white Jindo mix. She only poops and pees outside. Not on a pad, not even when she’s been holding it for hours. When she wants to go out, she brings us a shoe from the doorway.'),
+            ('p', 'The Jindo, Korea’s native breed, is known for refusing to go indoors. It’s often said nine in ten Jindos only go outside, and our Jindo-Bichon mix inherited that habit, all of it. So rain or snow, she goes out three times a day.'),
             ('clips', [('potty-morning', 'On the morning walk'), ('potty-pee', 'Pees outside too')], 'Searching for today’s poop spot'),
             ('h2', 'The calls we made every day'),
             ('p', 'We both work, so we split the walks. The trouble came after. What time did she go out this morning, and how long was the walk? Did she poop? How many pees? We had to call and check every time.'),
             ('quote', ['Did Lona poop?', 'How many poops on the morning walk?', 'Who’s going out tonight?'], 'The calls we traded every single day'),
-            ('p', 'We always had to tell each other when we’d be back home. Lining up who walks her when, one phone call after another, was harder than it sounds. For a dog who only goes outside, when she last pooped is a health question too. We always wondered whether she’d been holding it all day.'),
+            ('p', 'Lining up who walks her when, one phone call after another, was harder than it sounds. For a dog who only goes outside, when she last pooped is a health question too. We always wondered whether she’d been holding it all day.'),
             ('p', 'In the end, I — Mom — found work I could do from home. And I thought: rather than calling like this every time, why not build an app?'),
             ('h2', 'Turning that call into a button'),
-            ('p', 'One person logs a poop or pee and everyone in the family gets an alert right away. A daily timeline shows who walked and cleaned up, you can ask someone else to take the walk on a busy day, and send a heart when they’re back.'),
-            ('p', 'In summer we always worried about hot pavement, so we added a walk safety score that combines her body type, coat and age with the weather. The potty gauges, filling up with her rhythm, let the whole family notice when she’s been holding it a little too long.'),
-            ('img', 'pair-wedding', 'Our wedding photos, the three of us'),
+            ('p', 'That app is POOPIEMATE. One person logs a poop or pee and everyone in the family gets an alert right away. A daily timeline shows who walked and cleaned up, you can ask someone else to take the walk on a busy day, and send a heart when they’re back.'),
+            ('p', 'The potty gauges fill up with her rhythm, so the whole family notices when she’s been holding it a little too long. And because hot pavement worried us every summer, we added a walk safety score that combines body type, coat and age with the weather.'),
+            ('h2', 'Three steps to start'),
+            ('p', 'Make your dog’s profile, invite your family with one link, and tap one button after every walk. From install to first log takes about a minute. Invites, logs and alerts are all free.'),
+            ('h2', 'How Melona came home'),
+            ('p', 'Her mother lived on a short chain in the countryside. She had been someone’s dog in Seoul, until her owner abandoned her out there and left. She had puppies with a stray dog, and Melona is one of them. They were about to be sold off to who knows where when the animal rescue group WithAllAnimals (WAA) rescued them.'),
+            ('img', 'pair-rescue', 'Bunhong, as I first saw her on WAA’s Instagram'),
+            ('p', 'I first saw her in a photo on WAA’s Instagram, back when she was called “Bunhong” — little pinky. We started by fostering her. Hoping to find her a home abroad, I gave her an English name, Lona, and the family name Me, and she became Melona. Then my husband said it first: we can’t live without her, let’s adopt her. And so fostering turned into adoption.'),
+            ('clips', [('first-meet', 'The night we first met'), ('first-lick', 'The very next day!')], 'Her first night with us, and the day after'),
+            ('p', 'She’s still a scaredy-cat around strangers, loud voices, trucks and moving ladders, but the bravest of us all in front of food. She loves carrots and chicken breast, and when she’s hungry she politely offers a paw.'),
+            ('mix', ['park-run', 'clip:paw'], 'Running at the dog park, and a polite paw when she’s hungry'),
             ('h2', 'Poochie looks just like her'),
-            ('p', 'Our mascot Poochie comes straight from our dog: a poop-shaped face, big floppy ears, a foodie and a scaredy-cat who offers a paw when she’s hungry. Every time Poochie waves on the app’s screen, we think of her waiting at the door with a shoe in her mouth.'),
-            ('h2', 'Flower dog at our wedding, and a family photo every year'),
-            ('p', 'Our dog was even the flower dog at our wedding, and she’s in our wedding photos too. Ever since, we’ve taken a family photo together every year.'),
+            ('p', 'Our mascot Poochie comes straight from Melona: a poop-shaped face, big floppy ears, a foodie and a scaredy-cat who offers a paw when she’s hungry. Melona was even the flower dog at our wedding, and ever since, the three of us take a family photo every year.'),
             ('img', 'pair-family', 'Our 2025 family photo'),
-            ('p', 'If your family shares one dog, we hope POOPIEMATE cuts down on the “Did our dog poop?” texts, even a little. And today, as always, our dog is out looking for the best poop spot.'),
+            ('p', 'If you share a dog who only goes outside, we hope POOPIEMATE cuts down on the “Did she poop?” calls. And today, as always, Melona is out looking for the best poop spot.'),
         ]},
 }
 
@@ -903,9 +1122,8 @@ SOLO = {
         ]},
 }
 # 글 키 → (본문, 올린 날, 고친 날, 분류 번호, 목록 썸네일·글 머리, 공유 이미지) — 목록에는 새 글이 먼저
-POSTS = {
-    'solo': (SOLO, '2026-10-28', '2026-10-28', 2, '/assets/img/story-solo-thumb.webp', '/assets/og/story-solo.jpg'),
-    'why': (STORY, '2026-10-07', '2026-10-10', 1, '/assets/img/story-thumb-{lang}.webp', '/assets/og/story-{lang}.jpg'),
+POSTS = {  # 'solo'(개발자에서 1인 빌더로)는 12-15에 내렸다 — 통합 브랜드전략: 개인 브랜딩 서사는 지니 스레드의 이야기. 글은 SOLO에 그대로 있다
+    'why': (STORY, '2026-10-07', '2026-12-15', 1, '/assets/img/story-thumb-{lang}.webp', '/assets/og/story-{lang}.jpg'),
 }
 
 
@@ -919,13 +1137,11 @@ def post_head(meta, title, art):
 
 def story_list(lang):
     c = {'ko': ('이야기', '응가메이트를 만든 가족이 겪은 이야기를 모아요', '이야기 — 응가메이트를 만든 가족 이야기', '응가메이트를 만든 가족과 우리 집 강아지 이야기. “우리 강아지 똥 쌌어?” 전화가 버튼 하나가 되기까지를 기록해요.',
-                ['전체', '우리 강아지 이야기', '만드는 이야기', '보호자 이야기'],
-                [('우리 강아지 이야기', '[다음 글] 비가 오나 눈이 오나, 똥책 사계절', '밖에서만 싸는 강아지와 보내는 사계절. 날씨 따라 달라지는 산책 루틴 이야기.', 'photo:park-run'),
-                 ('만드는 이야기', '[다음 글] 가족이 같이 기록하면 무엇이 달라질까', '초기 사용자 기록을 보고 가족 초대를 먼저 고친 과정.', 'emoji')], '준비 중'),
+                ['전체', '우리 강아지 이야기', '보호자 이야기'],
+                [('우리 강아지 이야기', '[다음 글] 비가 오나 눈이 오나, 똥책 사계절', '밖에서만 싸는 강아지와 보내는 사계절. 날씨 따라 달라지는 산책 루틴 이야기.', 'photo:park-run')], '준비 중'),
          'en': ('Stories', 'Notes from the family behind POOPIEMATE', 'Stories — The family behind POOPIEMATE', 'Stories from the family and the rescued Jindo mix behind POOPIEMATE, and how “Did she poop?” calls turned into one tap.',
-                ['All', 'Our dog', 'Making the app', 'Owner stories'],
-                [('Our dog', '[Coming up] Rain or snow: a year of potty walks', 'Four seasons with a dog who only goes outside, and how the walk routine changes with the weather.', 'photo:park-run'),
-                 ('Making the app', '[Coming up] What changes when a family logs together', 'What early users’ logs taught us, and why we fixed family invites first.', 'emoji')], 'Coming soon')}[lang]
+                ['All', 'Our dog', 'Owner stories'],
+                [('Our dog', '[Coming up] Rain or snow: a year of potty walks', 'Four seasons with a dog who only goes outside, and how the walk routine changes with the weather.', 'photo:park-run')], 'Coming soon')}[lang]
     cats = c[4]
     chips = ''.join(f'<button type="button" data-cat="{"all" if i == 0 else i}" aria-pressed="{"true" if i == 0 else "false"}">{x}</button>' for i, x in enumerate(cats))
     first = ''
@@ -988,6 +1204,8 @@ def next_post(lang, key):
     """글 끝의 다음 글 — 홈의 이야기 카드(크림 바탕, 그림 + 라벨·제목·요약·더 보기)와 같은 모양.
     목록 순서(새 글 먼저)로 다음 것, 마지막 글이면 맨 앞 글로."""
     keys = list(POSTS)
+    if len(keys) < 2:  # 글이 하나뿐이면 자기 자신을 가리키게 되니 다음 글 카드는 없다
+        return ''
     nxt = keys[(keys.index(key) + 1) % len(keys)]
     src, _, _, _, thumb, _ = POSTS[nxt]
     s = src[lang]
@@ -1046,53 +1264,138 @@ def story_post(lang, key):
     write(url(key, lang), page(lang, key, title, s['excerpt'], body, og.format(lang=lang), active='story', og_type='article', ld=[ld]))
 
 
-# ═════════════════════════════════════════════════════════ 공지사항 (캔버스 「v2 공지사항」)
-NOTICE = {
-    'ko': {'title': '5분 설문에 답하고 커피 받아가세요', 'date': '2026.10.05', 'by': '응가메이트 팀', 'sub': '어떻게 쓰고 계신지 15문항, 5분이면 돼요. 답하면 투썸플레이스 아메리카노를 드려요.',
-           'body': ['안녕하세요, 응가메이트 팀이에요.<br>매일 강아지의 응가·쉬·산책을 기록해 주셔서 정말 고마워요.',
-                    '더 쓰기 편한 응가메이트를 만들고 싶어서, 어떻게 쓰고 계신지 여쭤보려고 해요.',
-                    '<ul><li>자주 쓰는 기능은 무엇인지</li><li>새 기능(밥 · 사진 · 똥 지도 · 실시간 산책)은 써 보니 어떤지</li><li>있으면 좋겠는 기능은 무엇인지</li></ul>',
-                    '15문항이고 대부분 고르기만 하면 돼서 5분이면 끝나요.', '앱에 7일 이상 기록해 주신 분께 투썸플레이스 아메리카노 기프티콘을 1~2일 안에 보내드려요.'],
-           'apply': '5분 설문 답하기'},
-    'en': {'title': 'A Starbucks coffee for 5 minutes of your time', 'date': 'Oct 5, 2026', 'by': 'POOPIEMATE team', 'sub': 'Tell us how you use POOPIEMATE in a 5-minute, 15-question survey and a Starbucks coffee is on us.',
-           'body': ['Hi from the POOPIEMATE team.<br>Thank you for logging your dog’s poops, pees and walks every day.',
-                    'We want to make POOPIEMATE easier to use, so we’d love to know how you use it.',
-                    '<ul><li>Which features you use</li><li>How the new ones (meals, photos, poop map, live walks) work for you</li><li>What you’d like us to add</li></ul>',
-                    'It’s 15 questions, mostly tap-to-choose, and takes about 5 minutes.',
-                    'If you’ve logged on 7 or more days in the app, a Starbucks e-gift card arrives within a day or two.'],
-           'apply': 'Take the 5-minute survey'},
+# ═════════════════════════════════════════════════════════ 공지사항 — 앱에 올린 공지·업데이트 소식과 같은 글 (12-15)
+# 글은 앱 DB(public.notices)가 원본이다. 앱에 소식을 올리거나 고친 날: python3 src/notices_sync.py → python3 src/build.py → 커밋·푸시.
+# src/notices.json = [{id, slug, kind(newsletter·notice), date, expires, pinned, cta_url, ko:{title, body, cta}, en:{…}|null}] — 본문은 앱 글 그대로(빈 줄로 문단, 「- 」로 기능 제목)
+NOTICES = json.loads((SRC / 'notices.json').read_text(encoding='utf-8')) if (SRC / 'notices.json').exists() else []
+NOTICE_COPY = {
+    'ko': {'h': '공지사항', 'sub': '앱 업데이트와 이벤트 소식을 알려드려요', 'title': '공지사항 | 응가메이트',
+           'desc': '실외배변 강아지 보호자를 위한 기록 앱, 응가메이트의 업데이트와 이벤트 소식이에요. 앱에 올린 소식을 여기에도 같이 올려요.',
+           'update': '업데이트', 'event': '이벤트', 'notice': '공지', 'new': '새 기능', 'closed': '마감된 공지예요', 'by': '응가메이트 팀', 'heads': '새로 생긴 것: ', 'suffix': ' | 응가메이트 공지사항'},
+    'en': {'h': 'Notices', 'sub': 'App updates and events from POOPIEMATE', 'title': 'Notices | POOPIEMATE',
+           'desc': 'Updates and events from POOPIEMATE, the shared potty & walk log for dogs who only go outside. Everything we post in the app, we post here too.',
+           'update': 'Update', 'event': 'Event', 'notice': 'Notice', 'new': 'New', 'closed': 'This notice has ended', 'by': 'POOPIEMATE team', 'heads': 'What’s new: ', 'suffix': ' | POOPIEMATE Notices'},
 }
+NOTICE_TILES = ['#DDF4E6', '#EDE3FF', '#FFF3CC', '#FFE3F0', '#FFE9D6']  # 홈 기능 카드와 같은 파스텔
+_EMOJI = re.compile('[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u200d]+')
+
+
+def notice_path(n, lang):
+    return f'{"" if lang == "ko" else "/en"}/notice/{n["slug"]}/'
+
+
+def notice_body(text):
+    """앱 글 본문(빈 줄로 문단) → HTML. 「- 제목」 또는 짧은 첫 줄은 기능 제목(h3), 「•」 줄은 목록, 「📲」로 시작하는 안내는 회색 상자.
+    돌려주는 것: (html, 기능 제목들, 일반 문단들)"""
+    out, heads, paras = [], [], []
+    for blk in re.split(r'\n\s*\n', (text or '').strip()):
+        lines = [l.strip() for l in blk.split('\n') if l.strip()]
+        if not lines:
+            continue
+        if lines[0].startswith('📲'):
+            out.append(f'<p class="nt-note">{"<br>".join(escape(_EMOJI.sub("", l).strip()) for l in lines)}</p>')
+            continue
+        if len(lines) > 1 and all(l.startswith(('•', '· ')) for l in lines):
+            out.append('<ul>' + ''.join(f'<li>{escape(l.lstrip("•· ").strip())}</li>' for l in lines) + '</ul>')
+            continue
+        first = lines[0]
+        short_head = len(lines) > 1 and len(first) <= 24 and not re.search(r'[,.!?。:]', first) and not _EMOJI.search(first) and not first.endswith('요')
+        if first.startswith('- ') or short_head:
+            h = first[2:].strip() if first.startswith('- ') else first
+            heads.append(h)
+            out.append(f'<h3>{escape(h)}</h3>')
+            if lines[1:]:
+                out.append('<p>' + '<br>'.join(escape(l) for l in lines[1:]) + '</p>')
+            continue
+        paras.append(' '.join(lines))
+        out.append('<p>' + '<br>'.join(escape(l) for l in lines) + '</p>')
+    return ''.join(out), heads, paras
+
+
+def notice_live(n):
+    return not n['expires'] or n['expires'] >= TODAY_KST
+
+
+def notice_meta(n, lang):
+    """카드·검색 설명 한 줄, 종류 이름, 카드 그림 글자(버전)"""
+    c, d = NOTICE_COPY[lang], n[lang]
+    _, heads, paras = notice_body(d['body'])
+    ver = re.search(r'(\d+\.\d+(?:\.\d+)?)', d['title'])
+    if n['kind'] == 'newsletter':
+        kind = c['update']
+        summary = c['heads'] + ' · '.join(heads[:5]) if heads else (paras[0] if paras else d['title'])
+    else:
+        kind = c['event'] if n['cta_url'] else c['notice']
+        body = [_EMOJI.sub('', p).strip() for p in paras if not re.match(r'(안녕하세요|Hi\b|Hello)', p)]
+        body = [p if re.search(r'[.!?…]$', p) else p + '.' for p in (body[:1] + body[-1:] if len(body) > 1 else body)]
+        summary = ' '.join(body) or d['title']
+    summary = re.sub(r'\s+', ' ', _EMOJI.sub('', summary)).strip()
+    if len(summary) > 150:
+        summary = summary[:148].rsplit(' ', 1)[0] + '…'
+    return summary, kind, (ver.group(1) if ver else (c['new'] if n['kind'] == 'newsletter' else kind))
+
+
+def notice_date(d, lang):
+    import datetime as _date
+    return d.replace('-', '.') if lang == 'ko' else _date.date.fromisoformat(d).strftime('%b %-d, %Y')
 
 
 def notice_list(lang):
-    n = NOTICE[lang]
-    c = {'ko': ('공지사항', '업데이트와 이벤트 소식을 알려드려요', '공지사항 | 응가메이트', '가족이 함께 보는 강아지 응가 기록 앱, 응가메이트의 업데이트와 이벤트 소식을 알려드려요.'),
-         'en': ('Notices', 'Updates and events from POOPIEMATE', 'Notices | POOPIEMATE', 'Updates and events from POOPIEMATE, the dog potty log your whole family shares.')}[lang]
+    c = NOTICE_COPY[lang]
+    items = sorted([n for n in NOTICES if n[lang]], key=lambda n: n['date'], reverse=True)
+    items.sort(key=lambda n: not (n['pinned'] and notice_live(n)))  # 고정 글 먼저, 나머지는 최신순
+    cards = ''
+    for i, n in enumerate(items):
+        d = n[lang]
+        summary, kind, tile = notice_meta(n, lang)
+        if n['slug'] == 'interview':  # 설문 공지 — 예전 그림 그대로
+            thumb = f'<span class="thumb green"><img src="/assets/img/notice-hero.webp" alt="" loading="lazy" width="1038" height="510">{new_badge(n["date"])}</span>'
+        else:
+            thumb = (f'<span class="thumb nt" style="background:{NOTICE_TILES[i % len(NOTICE_TILES)]}"><span class="nt-ver">{escape(tile)}</span>'
+                     f'<span class="nt-kind">{kind}</span>{new_badge(n["date"])}</span>')
+        cards += (f'<a class="post-card" href="{notice_path(n, lang)}">{thumb}<span class="cat">{kind}{"" if notice_live(n) else " · " + c["closed"]}</span>'
+                  f'<b>{escape(d["title"])}</b><span class="ex">{escape(summary)}</span><time datetime="{n["date"]}">{notice_date(n["date"], lang)}</time></a>')
     body = f'''
 <section class="list-page"><div class="wrap-list">
-{list_head('megaphone', c[0], c[1])}
-<div class="post-grid">
-<a class="post-card" href="{url('interview_notice', lang)}"><span class="thumb green"><img src="/assets/img/notice-hero.webp" alt="{escape(NOTICE[lang]['title'])}" loading="lazy" width="1038" height="510">{new_badge("2026-10-05")}</span>
-<b>{n['title']}</b><span class="ex">{sb(n['sub'])}</span><time datetime="2026-10-05">{n['date']}</time></a>
-</div>
+{list_head('megaphone', c['h'], c['sub'])}
+<div class="post-grid">{cards}</div>
 {empty_state(lang, 'notice')}
 </div></section>
+{faq_block(lang, HOME_FAQ[lang])}
 '''
-    write(url('notice', lang), page(lang, 'notice', c[2], c[3], body, '/assets/og/notice.jpg', active='notice'))
+    write(url('notice', lang), page(lang, 'notice', c['title'], c['desc'], body, '/assets/og/notice.jpg', active='notice', ld=[faq_ld(HOME_FAQ[lang])]))
 
 
-def notice_interview(lang):
-    n = NOTICE[lang]
-    art = f'<img class="notice-hero" src="/assets/img/notice-hero.webp" alt="{escape(n["title"])}" width="1038" height="510">'
-    body = f'''
+def notice_posts(lang):
+    c = NOTICE_COPY[lang]
+    for n in NOTICES:
+        d = n[lang]
+        if not d:
+            continue
+        html_body, _, _ = notice_body(d['body'])
+        summary, kind, _ = notice_meta(n, lang)
+        art = '<img class="notice-hero" src="/assets/img/notice-hero.webp" alt="" width="1038" height="510">' if n['slug'] == 'interview' else ''
+        back = f'<a class="btn-block btn-grey" href="{url("notice", lang)}">{T[lang]["back"]}</a>'
+        if not notice_live(n):
+            end = f'<p class="nt-note">{c["closed"]}</p><div class="post-end">{back}</div>'
+        else:
+            href = n['cta_url'] if n['cta_url'] and n['cta_url'].startswith('http') else ''
+            if href.startswith(SITE + '/'):  # 우리 사이트 주소는 언어에 맞게
+                href = href[len(SITE):]
+                if lang == 'en' and not href.startswith('/en/'):
+                    href = '/en' + href
+            label = d['cta'] if href and d['cta'] else T[lang]['cta']
+            href = escape(href) if href else f'/download/?lang={lang}&amp;from=notice'  # 앱 안 주소(app:home)나 버튼 없는 소식은 무료로 시작하기
+            end = f'<div class="post-end two">{back}<a class="btn-block btn-dark" href="{href}">{escape(label)}</a></div>'
+        body = f'''
 <article class="post"><div class="wrap-post">
-{post_head(f'<time datetime="2026-10-05">{n["date"]}</time> · {n["by"]}', n['title'], art)}
-<div class="prose">{''.join(b if b.startswith('<ul') else f'<p>{sb(b)}</p>' for b in n['body'])}</div>
-<div class="post-end two"><a class="btn-block btn-grey" href="{url('notice', lang)}">{T[lang]['back']}</a><a class="btn-block btn-dark" href="{'/interview/?src=notice' if lang == 'ko' else '/en/interview/?src=notice'}">{n['apply']}{EXT_ICON}</a></div>
+{post_head(f'{kind} · <time datetime="{n["date"]}">{notice_date(n["date"], lang)}</time> · {c["by"]}', escape(d['title']), art)}
+<div class="prose nt-body">{html_body}</div>
+{end}
 </div></article>
 '''
-    write(url('interview_notice', lang), page(lang, 'interview_notice', n['title'] + (' | 응가메이트' if lang == 'ko' else ' | POOPIEMATE'), n['sub'], body,
-                                              '/assets/og/notice.jpg', active='notice', og_type='article'))
+        write(notice_path(n, lang), page(lang, 'notice_post', d['title'] + c['suffix'], summary, body, '/assets/og/notice.jpg', active='notice',
+                                         ko_path=notice_path(n, 'ko'), en_path=notice_path(n, 'en') if n['en'] else None, og_type='article'))
 
 
 # ═════════════════════════════════════════════════════════ 정책 (옛 poopiemate-legal에서 옮겨 옴 — 본문은 그대로, 겉모양만)
@@ -1135,9 +1438,9 @@ def guide_json(slug, lang):
 
 GUIDE_COPY = {
     'ko': {'by': '글 · Jin', 'list': '강아지 가이드', 'toc': '이 글의 순서', 'read': '{n}분 읽기', 'updated': '업데이트', 'related': '같이 보면 좋은 글',
-           'app_h': '응가메이트로 같이 기록해요', 'app_p': '응가·산책을 가족과 한 화면에서 봐요.<br>평소와 달라진 날을 바로 알 수 있어요.', 'app_btn': '무료로 시작하기', 'faq': '자주 묻는 질문', 'warn': '알아 두세요'},
+           'app_h': '“응댕이 똥 쌌어?” 이제 안 물어봐도 돼요', 'app_p': '실외배변 강아지를 둘이 돌본다면, 다녀와서 버튼 하나면 가족 모두의 폰이 울려요.<br>보호자가 직접 만든 앱이고, 가족 초대·기록·알림은 무료예요.', 'app_free': '보호자가 직접 만든 앱이고, 가족 초대·기록·알림은 무료예요.', 'app_btn': '무료로 시작하기', 'faq': '자주 묻는 질문', 'warn': '알아 두세요'},
     'en': {'by': 'By Jin', 'list': 'Dog guides', 'toc': 'In this guide', 'read': '{n} min read', 'updated': 'Updated', 'related': 'Keep reading',
-           'app_h': 'Log it together with POOPIEMATE', 'app_p': 'See potty and walks with your family on one screen.<br>Spot an off day right away.', 'app_btn': 'Start free', 'faq': 'Frequently asked questions', 'warn': 'Good to know'},
+           'app_h': '“Did Poochie poop?” You don’t have to ask anymore.', 'app_p': 'Raising a dog who only goes outside with someone else? One tap after the walk, and every phone in the family knows.<br>Made by a dog parent. Invites, logs and alerts are free.', 'app_free': 'Made by a dog parent. Invites, logs and alerts are free.', 'app_btn': 'Start free', 'faq': 'Frequently asked questions', 'warn': 'Good to know'},
 }
 WARN_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>'
 
@@ -1166,11 +1469,11 @@ def guide_article(slug, lang, g):
     if rm:
         for href, label in re.findall(r'<a href="([^"]+)">(.*?)</a>', rm.group(1)):
             rs = href.strip('/').split('/')[-1]
-            if rs and rs != slug:
+            if rs and rs != slug and (rs not in GUIDE_DATES or live(rs)):
                 rel.append((href, _text(label), (f'en-{rs}' if lang == 'en' else rs)))
         main = main.replace(rm.group(0), '')
     # 앱 카드 — 「응가메이트로…」 소제목 + 카드 + 버튼을 한 장으로
-    app_text, app_href = '', '/download/'
+    app_text, app_href = '', f'/download/?lang={lang}&amp;from=guide_end'
     am = re.search(r'(?:<h2>[^<]*</h2>\s*)?<div class="card">\s*(?:<p>)?(.*?)(?:</p>)?\s*</div>\s*(?:<a class="cta" href="([^"]+)">[^<]*</a>)?', main, re.S)
     if am:
         app_text = am.group(1).strip()
@@ -1199,10 +1502,11 @@ def guide_article(slug, lang, g):
     minutes = max(2, round(len(_text(g['main'])) / (500 if lang == 'ko' else 1100)))
     base = '' if lang == 'ko' else '/en'
     toc_html = ''.join(f'<li><a href="#s{i + 1}">{escape(t)}</a></li>' for i, t in enumerate(toc))
-    # 글마다 있던 긴 앱 소개 대신 짧은 두 줄 — 글 안에 앱 카드가 있을 때만 단다
-    app = (f'<section class="g-app"><div><h2>{c["app_h"]}</h2><p>{c["app_p"]}</p>'
+    # 글마다 있던 긴 앱 소개 대신 짧은 두 줄 — 전략(12-15): 모든 글의 끝은 가이드 소개 + 무료로 시작하기
+    app_h, app_p = GUIDE_APP[lang][GUIDE_TOPIC.get(slug, 'outdoor')]  # 분류의 기능 하나 + 공통 끝줄
+    app = (f'<section class="g-app"><div><h2>{app_h}</h2><p>{app_p}<br>{c["app_free"]}</p>'
            f'<a class="g-app-btn" href="{app_href}">{c["app_btn"]} {ARROW_R}</a></div>'
-           f'<img src="/assets/img/mascot/pooping.webp" alt="" width="240" height="240" loading="lazy"></section>') if app_text else ''
+           f'<img src="/assets/img/mascot/pooping.webp" alt="" width="240" height="240" loading="lazy"></section>')
     rel_html = ''
     if rel:
         rel_html = ('<section class="g-rel"><div class="wrap-list"><h2 class="h3">' + c['related'] + '</h2><div class="post-grid">' + ''.join(
@@ -1258,6 +1562,40 @@ def guides():
 
 
 # 가이드 목록 — 분류 번호(1 배변, 2 산책·가족). 카드 썸네일은 그 글의 OG 이미지(응댕이 + 제목)
+# 가이드 분류(12-15) — 목록 칩과 글 끝 카드. 분류마다 기능 하나(그 기능이 막는 실패)로 나눠 소개한다(브리프: 기능을 같은 비중으로 나열하지 않는다).
+# 앱(guides.cat 'poop'|'walk')과 공유 이미지 포즈는 아래 GUIDE_CARDS(1 배변 · 2 산책·가족)를 그대로 쓴다.
+GUIDE_TOPIC_SLUGS = {
+    'outdoor': ['outdoor-potty-dog-tracking', 'jindo-mix-potty-training', 'dog-outdoor-potty-why', 'outdoor-potty-holding-risks', 'jindo-outdoor-potty-why',
+                'large-dog-outdoor-potty-why', 'potty-interval', 'puppy-potty-count-by-size', 'dog-favorite-potty-spots', 'why-dogs-kick-after-pooping',
+                'why-dogs-poop-on-dry-leaves', 'winter-dog-water-urine'],
+    'health': ['poop-condition-guide', 'dog-diarrhea-causes', 'dog-constipation-causes', 'how-to-get-golden-poop', 'yellow-gray-dog-poop',
+               'kibble-vs-cooked-vs-raw-poop', 'winter-dog-constipation', 'winter-nose-color'],
+    'walk': ['walk-safety-index', 'dog-winter-walk-temperature', 'winter-paw-pad-deicer', 'dogs-and-snow', 'dog-scarf-warmth'],
+    'food': ['poopiemate-meal-gauge-meds', 'dog-winter-food-and-clothes', 'korean-winter-foods-for-dogs', 'holiday-toxic-foods', 'heartworm-treatment-shortage',
+             'heartworm-prevention-winter', 'winter-dog-ticks'],
+    'family': ['dual-income-dog-walk-schedule', 'share-dog-potty-log-with-family', 'multi-dog-household-tracking', 'leave-heating-on-for-dog',
+               'dog-evacuation-war-disaster', 'cruelty-free-korean-brands', 'dog-christmas-gift', 'mixed-dog-day', 'shelter-dog-day', 'dog-tooth-brushing',
+               'double-coat-winter-shedding'],
+}
+GUIDE_TOPIC = {slug: t for t, slugs in GUIDE_TOPIC_SLUGS.items() for slug in slugs}
+TOPIC_ORDER = list(GUIDE_TOPIC_SLUGS)
+GUIDE_TOPICS = {'ko': {'outdoor': '실외배변', 'health': '건강 신호', 'walk': '산책', 'food': '밥·약', 'family': '가족·생활'},
+                'en': {'outdoor': 'Outdoor potty', 'health': 'Health signs', 'walk': 'Walks', 'food': 'Food & meds', 'family': 'Family & life'}}
+# 글 끝 카드 — 분류의 기능과 그 기능이 막는 실패 (문구는 홈 기능 카드·브리프 6번에서)
+GUIDE_APP = {
+    'ko': {'outdoor': ('“응댕이 똥 쌌어?” 이제 안 물어봐도 돼요', '다녀와서 버튼 하나면 가족 모두의 폰이 울려요. 게이지가 차오르면 나갈 때를 알려줘서, 오후까지 참는 아침이 없어요.'),
+           'health': ('“어제 몇 시에 쌌지?” 가족 모두 같은 기록을 봐요', '누가 언제 어떤 응가를 봤는지 한 기록에 남고, 사진도 붙일 수 있어요. 변화를 빨리 알아채고 병원에서도 바로 보여 줄 수 있어요.'),
+           'walk': ('오늘 산책, 누가 다녀왔는지 묻지 않아도 돼요', '정해 둔 산책 시간에 가족 모두에게 알려주고, 날씨와 체형·나이로 나가기 좋은 때를 알려줘요.'),
+           'food': ('“밥 줬어?” 두 번 주기 전에 확인해요', '누가 밥·간식·약을 줬는지 가족 모두 바로 봐요. 중복 급여와 약 놓침을 막아요.'),
+           'family': ('돌봄은 한 사람 몫이 아니에요', '바쁜 날엔 전화 대신 버튼으로 부탁하고, 다녀온 가족에게 하트를 보내요.')},
+    'en': {'outdoor': ('“Did Poochie poop?” You don’t have to ask anymore.', 'One tap after the walk and every phone in the family knows. The gauge fills up and tells you when it’s time to go, so nobody holds it till the afternoon.'),
+           'health': ('“What time did she go yesterday?” Everyone sees the same log.', 'Who saw which poop, and when, stays in one shared log, with photos if you like. Spot changes early and have it ready for the vet.'),
+           'walk': ('No more asking who walked her today.', 'Walk reminders reach the whole family at the times you set, and weather, size and age tell you a good time to head out.'),
+           'food': ('“Did you feed her?” Check before she eats twice.', 'Everyone sees who gave meals, treats and meds. No double breakfasts, no missed pills.'),
+           'family': ('Caring for a dog isn’t a one-person job.', 'Busy day? Ask with a button, not a call, and send a heart to whoever did the walk.')},
+}
+
+
 GUIDE_CARDS = {
     'poop-condition-guide': 1,
     'potty-interval': 1,
@@ -1356,9 +1694,9 @@ def live(slug):
 
 
 def guide_list(lang):
-    c = {'ko': ('강아지 가이드', '배변 상태부터 산책 당번까지, 강아지를 같이 돌볼 때 알아 두면 좋은 것들을 모아요', ['전체', '배변', '산책·가족'], '강아지 가이드 | 응가메이트',
+    c = {'ko': ('강아지 가이드', '배변 상태부터 산책 당번까지, 강아지를 같이 돌볼 때 알아 두면 좋은 것들을 모아요', ['전체'] + [GUIDE_TOPICS['ko'][t] for t in TOPIC_ORDER], '강아지 가이드 | 응가메이트',
                 '강아지 응가 상태, 배변 텀, 실외배변, 산책 안전, 맞벌이 산책 당번, 다견가정 기록까지. 가족이 같이 강아지를 돌볼 때 알아 두면 좋은 가이드를 모았어요.'),
-         'en': ('Dog guides', 'From poop checks to walk duty: what helps when a family looks after one dog together', ['All', 'Potty', 'Walks & family'], 'Dog guides | POOPIEMATE',
+         'en': ('Dog guides', 'From poop checks to walk duty: what helps when a family looks after one dog together', ['All'] + [GUIDE_TOPICS['en'][t] for t in TOPIC_ORDER], 'Dog guides | POOPIEMATE',
                 'Poop color and texture, potty intervals, outdoor-only dogs, walk safety, walk duty for working parents and multi-dog homes, for families who share one dog.')}[lang]
     cats = c[2]
     chips = ''.join(f'<button type="button" data-cat="{"all" if i == 0 else i}" aria-pressed="{"true" if i == 0 else "false"}">{x}</button>' for i, x in enumerate(cats))
@@ -1374,6 +1712,7 @@ def guide_list(lang):
         else:
             h1 = html_mod.unescape(re.sub(r'<[^>]+>', '', re.search(r'<h1[^>]*>(.*?)</h1>', g['main'], re.S).group(1))).strip()
         d = guide_date(slug)
+        cat = TOPIC_ORDER.index(GUIDE_TOPIC.get(slug, 'outdoor')) + 1  # 목록 분류(칩 번호) — 앱 분류(1·2)와 따로
         cards += (f'<a class="post-card" data-cat="{cat}" href="{"" if lang == "ko" else "/en"}/{slug}/"><span class="thumb og">'
                   f'<img src="/assets/og/p/{og_slug}.jpg" alt="" width="1200" height="630" loading="lazy">'
                   f'<span class="new-badge" data-new="{d}" data-new-days="{NEW_DAYS_PINNED if slug in HOME_PINNED else NEW_DAYS_GUIDE}" hidden>NEW</span></span>'
@@ -1490,7 +1829,7 @@ def interview(lang, kind='interview'):
 # ═════════════════════════════════════════════════════════ 다운로드 (스토어로 바로 보내기)
 def download():
     # 공유 이미지는 리틀리 히어로를 가로로 다시 놓은 그림(12-11) — 앱 포스터·초대 공유 링크가 이 페이지라 늘 보인다. v2(12-12) = 잘린 종이비행기 고침
-    og = '/assets/og/download-ko-v2.jpg'
+    og = f'/assets/og/home-ko.jpg?v={ASSET_V}'  # 통합 브랜드전략(12-15): 초록 바탕 + 핵심 한 줄 + 로고. 예전 그림은 download-ko-v2.jpg
     html = f'''<!doctype html>
 <html lang="ko">
 <head>
@@ -1505,9 +1844,11 @@ def download():
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="응가메이트">
-<meta property="og:title" content="응가메이트 무료 다운로드">
-<meta property="og:description" content="기록하면 가족 모두에게 바로 알림! 댕댕이 응가·산책을 함께 챙겨요.">
+<meta property="og:title" content="응댕이 똥 쌌어? 이제 안 물어봐도 돼요">
+<meta property="og:description" content="실외배변 강아지 보호자를 위한 기록 앱. 밖에서도 안심하세요. 무료로 시작하기.">
 <meta property="og:url" content="{SITE}/download/">
+<meta name="twitter:title" content="응댕이 똥 쌌어? 이제 안 물어봐도 돼요">
+<meta name="twitter:description" content="실외배변 강아지 보호자를 위한 기록 앱. 밖에서도 안심하세요. 무료로 시작하기.">
 <meta property="og:image" content="{SITE}{og}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -1519,14 +1860,20 @@ def download():
 <script>
   (function () {{
     var ua = navigator.userAgent || navigator.vendor || '';
+    // 어느 기기든 바로 스토어로 (12-15 결정: 데스크톱도 QR 없이 리디렉트). 애플 기기(맥 포함)는 App Store, 나머지는 Google Play
     var ios = /iPhone|iPad|iPod|Macintosh|Mac OS X/.test(ua);
+    var mobile = /iPhone|iPad|iPod|Android/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
     var en = /[?&]lang=en/.test(location.search) || (!/[?&]lang=ko/.test(location.search) && !/^ko/i.test(navigator.language || 'ko'));
+    var from = (location.search.match(/[?&]from=([\\w-]+)/) || [])[1] || '';
     var apple = en ? (window.pmAppStoreUrl ? window.pmAppStoreUrl('{APPSTORE['en']}') : '{APPSTORE['en']}') : '{APPSTORE['ko']}';
-    // 넘어가기 전에 한 건 남긴다 — 스토어로 몇 명이 갔는지(페이지가 바로 바뀌어 보통 스크립트는 못 보낸다)
-    try {{
-      var id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
-      navigator.sendBeacon('https://us.i.posthog.com/i/v0/e/', new Blob([JSON.stringify({{api_key: '{POSTHOG_KEY}', event: 'store_redirect', distinct_id: id, properties: {{ store: ios ? 'appstore' : 'play', lang: en ? 'en' : 'ko', $current_url: location.href, $referrer: document.referrer || '$direct', $process_person_profile: false }} }})], {{ type: 'text/plain' }}));
-    }} catch (e) {{}}
+    // 스토어로 몇 명이 갔는지 한 건 남긴다(페이지가 바로 바뀌어 보통 스크립트는 못 보낸다)
+    window.pmBeacon = function (store) {{
+      try {{
+        var id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
+        navigator.sendBeacon('https://us.i.posthog.com/i/v0/e/', new Blob([JSON.stringify({{api_key: '{POSTHOG_KEY}', event: 'store_redirect', distinct_id: id, properties: {{ store: store, lang: en ? 'en' : 'ko', from: from, device: mobile ? 'mobile' : 'desktop', $current_url: location.href, $referrer: document.referrer || '$direct', $process_person_profile: false }} }})], {{ type: 'text/plain' }}));
+      }} catch (e) {{}}
+    }};
+    window.pmBeacon(ios ? 'appstore' : 'play');
     location.replace(ios ? apple : (en ? '{PLAY['en']}' : '{PLAY['ko']}'));
   }})();
 </script>
@@ -1537,6 +1884,11 @@ def download():
 <p class="lede">앱 스토어로 이동하고 있어요. 바로 열리지 않으면 아래에서 골라 주세요.</p>
 {stores('ko')}
 </main>
+<script>
+  document.querySelectorAll('.store').forEach(function (a) {{
+    a.addEventListener('click', function () {{ window.pmBeacon && window.pmBeacon(/apple/.test(a.href) ? 'appstore' : 'play'); }});
+  }});
+</script>
 </body>
 </html>
 '''
@@ -1810,7 +2162,9 @@ def app_links():
 # ═════════════════════════════════════════════════════════ 옮긴 주소 · 404 · sitemap
 # 예전 주소 → 새 주소. 이미 공유된 링크가 끊기지 않게 예전 자리에 바로 넘어가는 작은 페이지를 둔다
 MOVED = {'/story/why-we-built/': url('why', 'ko'), '/en/story/why-we-built/': url('why', 'en'),
-         '/dog-walk-schedule-sharing/': '/dual-income-dog-walk-schedule/'}  # 산책 당번 가이드는 맞벌이 산책 가이드에 합쳤다
+         '/dog-walk-schedule-sharing/': '/dual-income-dog-walk-schedule/',  # 산책 당번 가이드는 맞벌이 산책 가이드에 합쳤다
+         '/how-it-works/': '/', '/en/how-it-works/': '/en/',
+         '/story/developer-to-solo-builder/': '/story/why-i-built-poopiemate/', '/en/story/developer-to-solo-builder/': '/en/story/why-i-built-poopiemate/'}  # 이렇게 써요 페이지는 없앴다(12-15) — 홈의 3단계·기능이 대신한다
 
 
 def moved():
@@ -1839,7 +2193,7 @@ def rss(lang):
     items = []
     for key, (src, date, _, _, thumb, _) in POSTS.items():
         s = src[lang]
-        items.append((datetime.fromisoformat(date).replace(hour=9, tzinfo=kst), s['title'], SITE + url(key, lang), s['excerpt'], T[lang]['nav'][1][1]))
+        items.append((datetime.fromisoformat(date).replace(hour=9, tzinfo=kst), s['title'], SITE + url(key, lang), s['excerpt'], dict(T[lang]['nav'])['story']))
     for f in sorted((SRC / 'legacy/guides').glob('*.json')):
         g = guide_json(f.stem, lang)
         if not g or not live(f.stem):
@@ -1851,7 +2205,7 @@ def rss(lang):
         if f.stem in GUIDE_DATES and when.date().isoformat() < guide_date(f.stem):  # 예약 글은 공개한 날 아침 8시
             when = datetime.fromisoformat(guide_date(f.stem)).replace(hour=8, tzinfo=kst)
         h1 = html_mod.unescape(re.sub(r'<[^>]+>', '', re.search(r'<h1[^>]*>(.*?)</h1>', g['main'], re.S).group(1))).strip()
-        items.append((when, h1, f'{SITE}{"" if lang == "ko" else "/en"}/{f.stem}/', g['description'], T[lang]['nav'][2][1]))
+        items.append((when, h1, f'{SITE}{"" if lang == "ko" else "/en"}/{f.stem}/', g['description'], dict(T[lang]['nav'])['guide']))
     items.sort(key=lambda x: x[0], reverse=True)
     home = SITE + url('home', lang)
     title, desc = {'ko': ('응가메이트 이야기·가이드', '가족이 함께 보는 강아지 응가·산책 기록 앱, 응가메이트의 이야기와 강아지 가이드'),
@@ -1883,8 +2237,8 @@ def rss(lang):
 
 # ═════════════════════════════════════════════════════════ AI용 안내서 (llms.txt · llms-full.txt)
 LLMS_NOTE = {
-    'ko': '글쓴이: Jin (응가메이트를 만든 개발자, 진도믹스 보호자). 모든 가이드는 일반 정보이며 수의사 진단을 대신하지 않아요.',
-    'en': 'Written by Jin (developer of POOPIEMATE, Jindo-mix owner). Every guide is general information and does not replace a vet visit.',
+    'ko': '글쓴이: Jin (메로나 보호자, 응가메이트를 만든 사람). 모든 가이드는 일반 정보이며 수의사 진단을 대신하지 않아요.',
+    'en': 'Written by Jin (Melona’s owner, maker of POOPIEMATE). Every guide is general information and does not replace a vet visit.',
 }
 
 
@@ -1937,9 +2291,21 @@ def sitemap():
     """lastmod는 페이지마다 실제로 바뀐 날 — 전부 같은 날로 두면 검색엔진이 「최근에 고친 글」을 가려내지 못한다"""
     rows = []
     for key, (ko, en) in PATHS.items():
+        if key in ('how', 'solo'):  # 없앤 페이지(12-15) — 옛 주소는 넘기는 페이지만 남는다
+            continue
         pr = '1.0' if key == 'home' else '0.8'
         for loc in (ko, en):
             rows.append(f'''  <url><loc>{SITE}{loc}</loc><lastmod>{page_modified(loc)}</lastmod><priority>{pr}</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="{SITE}{ko}"/><xhtml:link rel="alternate" hreflang="en" href="{SITE}{en}"/><xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{ko}"/></url>''')
+    for n in NOTICES:  # 공지 글 — 설문 공지는 PATHS(interview_notice)로 이미 들어 있다
+        if n['slug'] == 'interview':
+            continue
+        ko, en = notice_path(n, 'ko'), notice_path(n, 'en')
+        if not n['en']:
+            rows.append(f'  <url><loc>{SITE}{ko}</loc><lastmod>{page_modified(ko)}</lastmod><priority>0.5</priority></url>')
+            continue
+        for loc in (ko, en):
+            rows.append(f'''  <url><loc>{SITE}{loc}</loc><lastmod>{page_modified(loc)}</lastmod><priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="{SITE}{ko}"/><xhtml:link rel="alternate" hreflang="en" href="{SITE}{en}"/><xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{ko}"/></url>''')
     for f in sorted((SRC / 'legacy/guides').glob('*.json')):
         if not live(f.stem):
@@ -1957,7 +2323,7 @@ def sitemap():
 
 if __name__ == '__main__':
     for lang in ('ko', 'en'):
-        home(lang); how(lang); story_list(lang); story_post(lang, 'why'); story_post(lang, 'solo'); notice_list(lang); notice_interview(lang)
+        home(lang); story_list(lang); story_post(lang, 'why'); notice_list(lang); notice_posts(lang)
         for n in ('privacy', 'terms', 'location', 'support', 'licenses'):
             legal(n, lang)
     guides()

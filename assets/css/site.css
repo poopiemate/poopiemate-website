@@ -805,3 +805,539 @@ main.invite h1.fade { animation: invite-fade .35s ease; }
 @media (prefers-reduced-motion: reduce) { .invite-hero .invite-pose, .invite-hero .invite-dog { transition: none; } main.invite h1.fade { animation: none; } }
 .invite-open { margin-top: 4px; font-size: 14px; font-weight: 700; color: var(--brand-text); text-decoration: underline; text-underline-offset: 3px; }
 @media (min-width: 900px) { main.invite h1 { font-size: 34px; } }
+
+
+/* ═══ 홈(한국어) — SB7 리뉴얼 (2026-12-15 브리프). 기존 홈 디자인 그대로 — 글·순서만 바뀌고, 새 섹션도 같은 카드·3D 이모지·색만 쓴다 ═══ */
+.sec-sb { padding: clamp(96px, 10vw, 130px) 0 0; }
+.sb-center { text-align: center; }
+.sb-p { margin: 18px 0 0; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.7; color: var(--fg-2); }
+.sb-punch { margin: 26px 0 0; font-family: var(--font-title); font-size: clamp(21px, 2vw, 26px); line-height: 1.45; font-weight: 800; letter-spacing: -0.03em; color: var(--brand-text); }
+.sb-free { margin: 18px 0 0; font-size: 15px; color: var(--fg-3); }
+.hero-lead b { color: var(--fg); font-weight: 800; }
+.label.mute { color: var(--fg-3); }
+.sb-emojis { display: flex; justify-content: center; align-items: flex-end; gap: 6px; margin-bottom: 20px; }
+.sb-emojis img:nth-child(1) { transform: rotate(-10deg); }
+.sb-emojis img:nth-child(3) { transform: rotate(10deg); }
+/* 실패 장면 — 회색으로 톤을 낮춘 상자 */
+.sb-fail-box { padding: clamp(40px, 6vw, 72px) clamp(20px, 5vw, 64px); border-radius: clamp(28px, 3vw, 40px); background: var(--surface-soft); box-shadow: inset 0 0 0 1px var(--line); }
+.sb-fails { list-style: none; margin: 36px 0 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.sb-fail { display: flex; flex-direction: column; gap: 14px; padding: 24px 22px; border-radius: 24px; background: var(--base); box-shadow: 0 1px 2px rgba(25, 31, 40, .04); }
+.sb-fail img { width: 52px; height: 52px; filter: saturate(.6); }
+.sb-fail p { margin: 0; font-size: 16px; line-height: 1.55; font-weight: 700; color: var(--fg); }
+.sb-fail-box > .sb-p { margin-top: 32px; }
+.sb-fail-box .mark { color: var(--fg); background: linear-gradient(transparent 58%, var(--highlight) 58%); }
+/* 3단계 — fcard와 같은 파스텔 카드 */
+.sb-steps { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 16px; }
+.sb-step { position: relative; min-height: 260px; padding: 30px 28px 140px; border-radius: 28px; }
+.sb-step .h3 { margin-top: 14px; }
+.sb-step p { margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: var(--fg-2); }
+.sb-step img { position: absolute; right: 24px; bottom: 22px; width: 112px; height: 112px; object-fit: contain; }
+.sb-note { margin: 24px 0 0; text-align: center; font-family: var(--font-title); font-size: 18px; font-weight: 800; color: var(--brand-text); }
+@media (min-width: 800px) { .sb-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* 기능 카드 — 막는 실패 한 줄 */
+.fcard .stop { position: absolute; left: 28px; bottom: 30px; max-width: calc(100% - 190px); margin: 0; font-size: 13px; font-weight: 800; line-height: 1.4; color: var(--fg-3); }
+/* 성공 장면 — 인트로 영상과 같은 알림 카드 */
+.sb-win { display: grid; gap: 44px; align-items: center; }
+.sb-notis { display: grid; gap: 12px; max-width: 420px; width: 100%; margin: 0 auto; padding: 28px 22px; border-radius: clamp(28px, 3vw, 40px); background: var(--brand-tint); }
+.pm-noti { display: flex; gap: 12px; align-items: center; padding: 12px 16px 12px 12px; border-radius: 20px; background: var(--base); box-shadow: 0 8px 22px rgba(14, 60, 34, .10); }
+.pm-noti img { width: 40px; height: 40px; border-radius: 10px; flex: none; }
+.pm-noti div { display: flex; flex-direction: column; line-height: 1.35; min-width: 0; flex: 1; }
+.pm-noti .app { display: flex; justify-content: space-between; font-size: 12px; color: var(--fg-3); }
+.pm-noti time { color: var(--fg-4); }
+.pm-noti b { font-family: var(--font-title); font-size: 15px; font-weight: 800; color: var(--fg); }
+.pm-noti div > span:last-child { font-size: 13px; color: var(--fg-2); }
+.js .sb-notis.rise .pm-noti { opacity: 0; transform: translateY(-10px); transition: opacity .4s ease, transform .5s cubic-bezier(.2, .9, .3, 1.2); }
+.js .sb-notis.rise.in .pm-noti { opacity: 1; transform: none; }
+.js .sb-notis .pm-noti:nth-child(2) { transition-delay: .35s; }
+.js .sb-notis .pm-noti:nth-child(3) { transition-delay: .7s; }
+@media (min-width: 900px) { .sb-win { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; } }
+@media (prefers-reduced-motion: reduce) { .js .sb-notis .pm-noti { opacity: 1 !important; transform: none !important; transition: none; } }
+@media (max-width: 899px) { .sb-win .sb-notis { order: 1; } }
+
+/* ─── 홈 v3 (12-15 통합 브랜드전략) — 기존 홈의 톤앤매너(가운데 큰 제목·파스텔 카드·칩·크림 이야기 카드·하늘색 행동 촉구) 그대로.
+   그림은 전략에 맞는 실제 사진·화면이 준비될 때까지 회색 자리표시(.ph-img)에 「어떤 그림이 들어갈지」를 적어 둔다 ─── */
+.ph-img { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 6px; width: 100%; padding: 22px 24px; border-radius: 22px; background: #E5E8EB; border: 1.5px dashed #B0B8C1; color: #4E5968; text-align: left; overflow: hidden; }
+.ph-img .ph-tag { align-self: flex-start; padding: 3px 9px; border-radius: 999px; background: #fff; font-size: 12px; font-weight: 800; color: #6B7684; }
+.ph-img b { font-family: var(--font-title); font-size: 16px; font-weight: 800; color: #333D4B; }
+.ph-img > span:last-child { font-size: 13.5px; line-height: 1.55; }
+/* 첫 화면 — 버튼 하나(무료로 시작하기) + 보조(어떻게 쓰나요?) */
+.sb-hero { padding-bottom: clamp(56px, 6vw, 80px); }
+.sb-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 32px; }
+.btn-start { display: inline-flex; align-items: center; justify-content: center; height: 58px; padding: 0 30px; border-radius: 18px; background: var(--brand); color: #fff; font-family: var(--font-title); font-size: 18px; font-weight: 800; text-decoration: none; box-shadow: 0 10px 24px rgba(24, 149, 90, .28); transition: transform .15s ease, background .15s ease; }
+.btn-start:hover { background: var(--brand-deep); transform: translateY(-1px); }
+.btn-ghost { display: inline-flex; align-items: center; height: 58px; padding: 0 24px; border-radius: 18px; background: var(--surface); color: var(--fg-2); font-family: var(--font-title); font-size: 17px; font-weight: 800; text-decoration: none; }
+.sb-free { margin: 16px 0 0; font-size: 14.5px; color: var(--fg-3); }
+.sb-hero-visual { max-width: 880px; margin: 48px auto 0; }
+@media (max-width: 599px) { .sb-hero-visual .ph-img { aspect-ratio: 4 / 5 !important; } .btn-start, .btn-ghost { height: 54px; font-size: 16.5px; } .btn-start { flex: 1 1 100%; } }
+/* 난관 — 단톡방 자리 둘레로 기존 인트로처럼 말풍선 */
+.sb-bub-stage { position: relative; max-width: 620px; margin: 44px auto 16px; padding: 46px 0; }
+.sb-bub-stage .ph-img.narrow { max-width: 420px; margin: 0 auto; }
+.sb-bub { position: absolute; padding: 10px 18px; border-radius: 20px; font-family: var(--font-title); font-size: clamp(15px, 1.6vw, 20px); font-weight: 800; color: #fff; white-space: nowrap; box-shadow: 0 10px 20px rgba(25, 31, 40, .10); }
+.sb-bub::after { content: ""; position: absolute; left: 22px; bottom: -8px; border: 9px solid transparent; border-top-color: inherit; border-bottom: 0; }
+/* 앱 색과 맞춤: 응가 핑크 · 쉬 민트 · 산책 보라 · 밥 노랑 */
+.sb-bub.b1 { left: 0; top: 0; background: #E88ADD; border-color: #E88ADD; transform: rotate(-4deg); }
+.sb-bub.b2 { right: 0; top: 22px; background: #4FD1A5; border-color: #4FD1A5; transform: rotate(5deg); }
+.sb-bub.b3 { right: -12px; top: 52%; background: #9B7BE8; border-color: #9B7BE8; transform: rotate(-3deg); }
+.sb-bub.b4 { left: -16px; top: 70%; background: #FFD84D; border-color: #FFD84D; color: #5A4500; transform: rotate(3deg); }
+.sb-bub.b5 { left: 18%; bottom: 0; background: #9B7BE8; border-color: #9B7BE8; transform: rotate(-2deg); }
+@media (max-width: 599px) { .sb-bub { font-size: 14px; padding: 8px 13px; } .sb-bub.b3 { right: 0; } .sb-bub.b4 { left: 0; } }
+/* 카드 묶음 — 기존 fcard(파스텔·칩·굵은 제목) 모양 그대로, 3D 자리에 그림 자리 */
+.sb-fcard { display: flex; flex-direction: column; width: auto; height: auto; min-height: 0; list-style: none; }
+.sb-fcard .ph-img { margin-top: auto; padding-top: 18px; }
+.sb-fcard > p:last-of-type { margin-bottom: 22px; }
+.sb-fcard .stop { font-size: 13px; font-weight: 800; color: var(--fg-3); }
+.sb-fcard.muted { background: var(--surface-soft); box-shadow: inset 0 0 0 1px var(--line); }
+.sb-fcard.muted .h3 { margin-bottom: 22px; }
+.sb-grid4, .sb-grid3 { display: grid; gap: 16px; margin: 40px 0 0; padding: 0; }
+@media (min-width: 700px) { .sb-grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .sb-grid4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 800px) { .sb-grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.sb-fails-sec .sb-p { margin-top: 36px; }
+.sb-fails-sec .mark, .sb-p .mark { color: var(--fg); background: linear-gradient(transparent 58%, var(--highlight) 58%); }
+.sec-feat .track .sb-fcard { width: min(80vw, 340px); flex: none; }
+/* 기능 — 가족 기록 공유가 주인공(넓은 카드) */
+.sb-lead { display: grid; gap: 28px; width: auto; height: auto; margin-top: 40px; padding: clamp(30px, 5vw, 56px); border-radius: clamp(28px, 3vw, 40px); }
+.sb-lead .h2 { margin-top: 14px; }
+.sb-lead p { font-size: clamp(16px, 1.3vw, 18px); }
+.sb-lead .stop { font-size: 14px; font-weight: 800; color: var(--fg-3); }
+@media (min-width: 900px) { .sb-lead { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; } }
+.sb-more-head { margin-top: 56px; align-items: center; }
+.sb-sub { margin: 0; font-family: var(--font-title); font-size: clamp(19px, 1.8vw, 22px); font-weight: 800; }
+.sb-more-head + .track { margin-top: 20px; }
+/* 이야기 — 폴라로이드 두 장 자리 */
+.sb-polaroids { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 420px; margin: 0 auto; }
+.sb-polaroids .ph-img { background: #F2EEDD; border-color: #CFC7A6; padding: 16px; }
+.sb-polaroids .ph-img:first-child { transform: rotate(-4deg); }
+.sb-polaroids .ph-img:last-child { transform: rotate(3deg) translateY(8px); }
+/* 성공 장면 — 사진 자리 위로 앱 알림 두 개 */
+.sb-win-visual { position: relative; }
+.sb-win-visual .ph-img { justify-content: flex-start; border-radius: clamp(28px, 3vw, 40px); }
+.sb-win-visual .sb-notis { position: absolute; left: 16px; right: 16px; bottom: 16px; width: auto; max-width: none; padding: 0; background: none; gap: 8px; }
+@media (max-width: 899px) { .sb-win-visual { order: 1; } }
+/* 마지막 행동 촉구 — 하늘색 카드 그대로, 응댕이 그림 자리에 그림 자리 */
+.cta-card.sb-cta, .sb-cta .cta-card { min-height: 0; padding-bottom: 40px; background: #D5ECFD; }
+.sb-cta .cta-card .btn-start { justify-self: center; }
+.sb-cta .cta-card .ph-img { background: rgba(255, 255, 255, .55); border-color: #9CC6E8; max-width: 520px; justify-self: center; }
+@media (min-width: 900px) { .sb-cta .cta-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); text-align: left; align-items: center; padding: 56px; } .sb-cta .cta-card .btn-start { justify-self: start; grid-column: 1; } .sb-cta .cta-card .ph-img { grid-column: 2; grid-row: 1 / span 2; } }
+.sb-fcard .chip, .sb-lead .chip { align-self: flex-start; }
+.sb-lead .stop, .sb-fcard .stop { position: static; max-width: none; margin-top: 12px; }
+.sb-grid2 { display: grid; gap: 16px; margin-top: 48px; }
+@media (min-width: 700px) { .sb-grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* 푸터 — 한 줄 소개 + 앱·채널 글자 링크 (브리프 2장 푸터) */
+.f-tag { margin: 16px 0 0; font-size: 14px; line-height: 1.6; color: var(--fg-2); }
+.f-chan { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: 13.5px; }
+.f-chan a { color: var(--fg-3); text-decoration: none; }
+.f-chan a:hover { color: var(--fg); text-decoration: underline; }
+
+/* ─── 공지사항 (12-15) — 앱에 올린 소식과 같은 글. 카드 그림은 버전 글자(파스텔), 본문은 앱 글 그대로 */
+.post-card .thumb.nt { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: clamp(18px, 2.4vw, 26px); }
+.thumb.nt .nt-ver { font-family: var(--font-title); font-size: clamp(40px, 4.6vw, 56px); line-height: 1; font-weight: 800; letter-spacing: -0.03em; color: var(--fg); }
+.thumb.nt .nt-kind { margin-top: 10px; font-size: 14px; font-weight: 800; color: var(--fg-2); }
+.nt-body h3 { margin: 1.7em 0 .3em; font-family: var(--font-title); font-size: 19px; line-height: 1.45; font-weight: 800; letter-spacing: -0.02em; }
+.nt-body h3 + p { margin-top: 0; }
+.nt-note { margin: 0 0 1.25em; padding: 14px 18px; border-radius: 16px; background: var(--surface); font-size: 15px; line-height: 1.65; color: var(--fg-2); }
+.post .nt-note + .post-end { margin-top: 16px; }
+.post-end.two .btn-block { padding: 0 12px; text-align: center; line-height: 1.3; }
+
+/* ─── 홈 SB7 — 형광펜과 글 덜어내기 (12-15)
+   섹션마다 제목 한 곳 + 본문 한 곳만 형광펜. 화면에 들어오면 왼쪽부터 칠해진다.
+   카드는 칩 · 제목 · 한 줄 · 「막는 실패」(취소선 알약) 네 겹이라, 글로 읽히지 않게 무게를 나눈다 ─── */
+.mk { color: var(--fg); background: linear-gradient(transparent 56%, var(--highlight) 56%, var(--highlight) 94%, transparent 94%) no-repeat 0 0 / 100% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 .06em; }
+b.mk { font-weight: 800; }
+.js .mk { background-size: 0% 100%; transition: background-size .9s cubic-bezier(.3, .7, .2, 1) .25s; }
+.js .mk.in { background-size: 100% 100%; }
+@media (prefers-reduced-motion: reduce) { .js .mk { background-size: 100% 100%; transition: none; } }
+.sb-p b { color: var(--fg); font-weight: 800; }
+
+/* 본문 단락 — 줄을 짧게, 단락 사이를 넉넉히. 회색 덩어리가 아니라 장면 몇 줄로 보이게 */
+.sec-sb .sb-p, .sb-fails-sec .sb-p { font-size: clamp(16px, 1.25vw, 17.5px); line-height: 1.75; color: var(--fg-3); }
+.sec-sb .sb-p + .sb-p { margin-top: 22px; }
+.sb-center .sb-p { max-width: 34em; margin-left: auto; margin-right: auto; }
+.sb-punch { margin-top: 34px; font-size: clamp(23px, 2.3vw, 30px); }
+
+/* 실패 카드 — 좁은 4칸에서 제목이 네 줄로 늘어지지 않게 */
+.sb-grid4 .h3 { font-size: clamp(18px, 1.45vw, 20px); line-height: 1.45; }
+.sb-fcard p { line-height: 1.6; }
+
+/* 막는 실패 — 「막아요 · …」 글 줄 대신 취소선 알약 하나 */
+.fcard .stop, .sb-fcard .stop { position: static; max-width: none; display: inline-flex; align-items: center; gap: 7px; align-self: flex-start; margin: 14px 0 0; padding: 6px 12px 6px 6px; border-radius: 999px; background: rgba(255, 255, 255, .72); font-size: 13px; font-weight: 700; line-height: 1.3; color: var(--fg-3); }
+.fcard .stop span { padding: 3px 8px; border-radius: 999px; background: var(--fg); color: var(--on-color); font-family: var(--font-title); font-size: 11.5px; font-weight: 800; }
+.fcard .stop s { text-decoration-thickness: 2px; text-decoration-color: var(--poop); }
+.sb-fcard > p.stop { margin-bottom: 22px; }
+
+/* 이미지 자리 설명은 본문이 아니라 메모 — 작고 옅게 */
+.ph-img > span:last-child { font-size: 12.5px; line-height: 1.5; color: var(--fg-4); }
+.ph-img b { font-size: 15px; }
+
+/* 모바일 — 실패 장면 네 장을 세로로 쌓으면 화면 네 개 분량이라, 옆으로 넘기는 한 줄로 */
+@media (max-width: 699px) {
+  .sb-grid4 { display: flex; gap: 12px; margin-left: calc(var(--gutter, 20px) * -1); margin-right: calc(var(--gutter, 20px) * -1); padding: 0 var(--gutter, 20px) 6px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gutter, 20px); scrollbar-width: none; }
+  .sb-grid4::-webkit-scrollbar { display: none; }
+  .sb-grid4 > .sb-fcard { flex: 0 0 78%; scroll-snap-align: start; }
+}
+
+/* ─── 가이드의 권위 — 스토어 평점 (실제 값 + 확인 날짜) ─── */
+.sb-proof { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 26px; max-width: 440px; }
+.sb-proof .proof { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border-radius: 20px; background: var(--base); text-decoration: none; color: var(--fg); box-shadow: 0 1px 2px rgba(25, 31, 40, .05); transition: transform .15s ease; }
+.sb-proof .proof:hover { transform: translateY(-2px); }
+.sb-proof b { font-family: var(--font-title); font-size: clamp(30px, 3vw, 38px); font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+.sb-proof .stars { position: relative; display: inline-block; width: max-content; font-size: 15px; line-height: 1; letter-spacing: 2px; color: var(--line-strong); }
+.sb-proof .stars::before { content: "★★★★★"; }
+.sb-proof .stars::after { content: "★★★★★"; position: absolute; left: 0; top: 0; width: var(--r); overflow: hidden; white-space: nowrap; color: #F5B400; }
+.sb-proof .src { margin-top: 4px; font-size: 13px; font-weight: 700; color: var(--fg-3); }
+.sb-proof-note { margin: 8px 0 0 !important; font-size: 12.5px !important; color: var(--fg-4) !important; }
+
+/* ─── 가이드의 권위 — 실제 스토어 후기 네 장 (원문 그대로, 핵심 한 구절만 형광펜) ─── */
+.sb-reviews { margin-top: clamp(40px, 5vw, 64px); }
+.sb-reviews .sb-sub { margin: 0 0 18px; }
+.sb-review-row { display: grid; gap: 14px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sb-review { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 14px 14px 20px; border-radius: 24px; background: var(--base); box-shadow: inset 0 0 0 1px var(--line); }
+.sb-review .ph-img { padding: 16px 18px; border-radius: 16px; }
+.sb-review .stars { position: relative; display: inline-block; width: max-content; margin: 4px 6px 0; font-size: 15px; line-height: 1; letter-spacing: 2px; color: var(--line-strong); }
+.sb-review .stars::before { content: "★★★★★"; }
+.sb-review .stars::after { content: "★★★★★"; position: absolute; left: 0; top: 0; width: var(--r); overflow: hidden; white-space: nowrap; color: #F5B400; }
+.sb-review blockquote { flex: 1; margin: 0 6px; font-family: var(--font-title); font-size: clamp(16px, 1.25vw, 17.5px); font-weight: 700; line-height: 1.6; letter-spacing: -0.015em; color: var(--fg-2); }
+.sb-review blockquote .mk { color: var(--fg); }
+.sb-review figcaption { display: flex; flex-direction: column; gap: 2px; margin: 4px 6px 0; }
+.sb-review figcaption b { font-size: 14px; font-weight: 800; color: var(--fg); }
+.sb-review figcaption span { font-size: 12.5px; color: var(--fg-4); }
+.sb-reviews > .sb-proof-note { margin-top: 12px !important; }
+@media (max-width: 1099px) { .sb-review-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 699px) {
+  .sb-review-row { display: flex; margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter) 6px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gutter); scrollbar-width: none; }
+  .sb-review-row::-webkit-scrollbar { display: none; }
+  .sb-review { flex: 0 0 80%; scroll-snap-align: start; }
+}
+
+/* 성공 장면 — 제목 + 한 줄 + 장면 하나 */
+.sb-win-line { margin: 22px 0 0; font-family: var(--font-title); font-size: clamp(20px, 1.9vw, 26px); font-weight: 800; line-height: 1.45; letter-spacing: -0.02em; color: var(--fg-2); }
+.sb-win-line b { color: var(--fg); }
+
+/* ─── 홈 단순화 (12-15) — 섹션마다 메시지 하나 ─── */
+.sb-fails { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 40px; }
+@media (min-width: 900px) { .sb-fails { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; } }
+.sb-fail { margin: 0; }
+.sb-fail .ph-img { border-radius: 24px; }
+.sb-fail h3 { margin: 14px 4px 0; font-family: var(--font-title); font-size: clamp(15px, 1.3vw, 18px); font-weight: 800; line-height: 1.45; letter-spacing: -0.02em; color: var(--fg); }
+
+.sb-steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; max-width: 900px; margin: 40px auto 0; padding: 0; }
+.sb-steps li { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 26px 24px 28px; border-radius: 28px; text-align: left; box-shadow: none; }
+.sb-steps li span { display: block; width: auto; height: auto; border-radius: 0; background: none; font-family: var(--font-title); font-size: clamp(40px, 4vw, 56px); font-weight: 800; line-height: 1; color: var(--fg); }
+.sb-steps li b { font-family: var(--font-title); font-size: clamp(17px, 1.6vw, 21px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; color: var(--fg); }
+@media (max-width: 699px) { .sb-steps { grid-template-columns: minmax(0, 1fr); max-width: 360px; } .sb-steps li { flex-direction: row; align-items: center; padding: 18px 22px; } .sb-steps li span { font-size: 34px; } }
+#plan .sb-ctas { margin-top: 32px; justify-content: center; }
+.sb-reviews .sb-sub, .sb-reviews .sb-proof-note { text-align: center; }
+@media (max-width: 699px) { .sb-fail .ph-img > span:not(.ph-tag) { display: none; } }
+
+/* v3 (12-22) — 기능 두 장 · 자부심 줄 */
+.sb-feats2 { display: grid; gap: 16px; }
+@media (min-width: 900px) { .sb-feats2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sb-feats2 .sb-lead { grid-template-columns: minmax(0, 1fr); } }
+.sb-feats2 .sb-lead { margin-top: 0; }
+.sb-pride { margin-top: clamp(56px, 7vw, 96px); }
+.sb-pride .h3 { font-size: clamp(22px, 2.2vw, 30px); }
+.sb-pride-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 880px; margin: 28px auto 0; }
+.sb-pride-item { margin: 0; }
+.sb-pride-item .ph-img { border-radius: 24px; }
+.sb-pride-item figcaption { margin-top: 12px; text-align: center; font-family: var(--font-title); font-size: 17px; font-weight: 800; color: var(--fg); }
+.sb-proof-sec .sb-proof { margin: 28px auto 0; }
+.sb-proof-sec .sb-reviews { margin-top: 36px; }
+.sb-proof-sec .sb-review-row { grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); max-width: calc(var(--n, 2) * 300px); margin: 0 auto; }
+.sb-proof-sec .sb-review .ph-img { border-radius: 18px; }
+@media (max-width: 699px) { .sb-proof-sec .sb-review-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0; overflow: visible; } .sb-proof-sec .sb-review { flex: none; } }
+.sb-proof-sec .sb-review-row { max-width: none; }
+@media (min-width: 700px) and (max-width: 1099px) { .sb-proof-sec .sb-review-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* 후기 — 사진이 먼저, 평점은 작은 한 줄 (12-22) */
+.sb-rating { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 18px 0 0; }
+.sb-rating a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; background: var(--surface-soft); color: var(--fg-2); font-size: 14px; font-weight: 700; text-decoration: none; }
+.sb-rating i { font-style: normal; color: #F5B400; }
+.sb-rating b { font-family: var(--font-title); font-weight: 800; color: var(--fg); }
+.sb-proof-sec .sb-reviews { margin-top: 40px; }
+.sb-proof-sec .sb-review-row { gap: 18px; }
+.sb-proof-sec .sb-review { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; gap: 14px; }
+.sb-proof-sec .sb-review .ph-img { border-radius: 24px; }
+.sb-proof-sec .sb-review blockquote { margin: 0 4px; font-family: var(--font-title); font-size: clamp(16px, 1.3vw, 18px); font-weight: 800; line-height: 1.5; letter-spacing: -0.02em; color: var(--fg); }
+.sb-proof-sec .sb-review figcaption { margin: 0 4px; font-size: 14px; font-weight: 600; color: var(--fg-3); }
+
+/* 글이 비어 보이지 않게 — 한 줄 설명 + 앱 화면 느낌의 코드 그림 (12-22) */
+.sb-sub-line { margin: 14px auto 0; max-width: 30em; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.6; color: var(--fg-3); }
+.sb-steps li small { margin-top: -10px; font-size: 14.5px; font-weight: 600; color: var(--fg-3); }
+.sb-feats2 .sb-lead .h2 { margin-top: 14px; }
+/* 세 단계 — 작은 숫자 배지 + 제목 + 앱 화면 (12-22) */
+.sb-steps li { gap: 10px; padding: 22px 22px 22px; }
+.sb-step-top { display: flex; align-items: center; gap: 10px; }
+.sb-steps li .sb-step-top span { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--fg); color: #fff; font-size: 15px; opacity: 1; }
+.sb-steps li small { margin: 0 0 6px 40px; }
+.sb-steps li .ph-img { align-self: stretch; margin-top: auto; border-radius: 18px; background: rgba(255, 255, 255, .6); }
+@media (max-width: 699px) { .sb-steps li { flex-direction: column; align-items: stretch; } .sb-steps li .sb-step-top span { font-size: 15px; } }
+.sb-review-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 24px; background: var(--surface-soft); }
+/* 후기 카드 — 사진 위 이름표, 아래 파스텔 말풍선 (12-22) */
+.sb-proof-sec .sb-review { gap: 0; }
+.sb-review-pic { position: relative; }
+.sb-review-pic::after { content: ""; position: absolute; inset: 55% 0 0; border-radius: 0 0 24px 24px; background: linear-gradient(transparent, rgba(0, 0, 0, .45)); pointer-events: none; }
+.sb-review-name { position: absolute; left: 16px; bottom: 14px; z-index: 1; font-family: var(--font-title); font-size: clamp(22px, 2vw, 28px); font-weight: 800; letter-spacing: -0.02em; color: #fff; text-shadow: 0 2px 10px rgba(0, 0, 0, .25); }
+.sb-proof-sec .sb-review blockquote { position: relative; margin: 16px 0 0; padding: 16px 18px; border-radius: 20px; background: var(--tint); font-size: clamp(15px, 1.2vw, 17px); }
+.sb-proof-sec .sb-review blockquote::before { content: ""; position: absolute; left: 22px; top: -9px; border: 10px solid transparent; border-bottom-color: var(--tint); border-top: 0; }
+.sb-proof-sec .sb-review figcaption { display: none; }
+.sb-proof-sec .sb-review blockquote .mk { background: none; font-weight: 800; color: var(--fg); }
+.sb-proof-sec .sb-review blockquote { font-weight: 600; color: var(--fg-2); }
+
+/* 후기 — 같은 크기 사진 카드 5장, 옆으로 넘기기 (12-22) */
+.sb-rv-grid { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 max(20px, calc((100vw - 1080px) / 2)) 12px; scrollbar-width: none; }
+.sb-rv-grid::-webkit-scrollbar { display: none; }
+.sb-proof-sec .sb-reviews.wrap { max-width: none; padding: 0; }
+.sb-rv { position: relative; flex: 0 0 calc((min(1080px, 100vw - 40px) - 48px) / 4); margin: 0; overflow: hidden; border-radius: 28px; background: var(--surface-soft); aspect-ratio: 4 / 5; scroll-snap-align: center; }
+.sb-rv img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sb-rv::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(0, 0, 0, .62)); }
+.sb-rv figcaption { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 20px 20px 22px; color: #fff; }
+.sb-rv figcaption b { display: block; font-family: var(--font-title); font-size: 15px; font-weight: 800; }
+.sb-rv figcaption small { font-size: 13px; font-weight: 600; opacity: .8; }
+.sb-rv blockquote { margin: 8px 0 0; font-family: var(--font-title); font-size: clamp(17px, 1.4vw, 20px); font-weight: 800; line-height: 1.4; letter-spacing: -0.02em; }
+.sb-rv blockquote .mk { background: none; color: #FFE27A; }
+@media (max-width: 899px) { .sb-rv { flex-basis: 62%; } .sb-rv-grid { gap: 12px; } }
+@media (max-width: 599px) { .sb-rv { flex-basis: 78%; } }
+
+/* 이미지 자리에 들어간 실제 이미지 (12-22) */
+.ph-img.pic { padding: 0; border: 0; overflow: hidden; background: #fff; display: block; }
+.ph-img.pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ph-img.pic.app img { object-position: center top; }
+.ph-img.pic.app { background: #fff; box-shadow: inset 0 0 0 1px rgba(25, 31, 40, .06); }
+/* 화면 조각 — 베젤 없이 카드 위에 얹기 (12-22) */
+.ph-img.pic.frag, .ph-img.pic.stack { display: flex; flex-direction: column; justify-content: center; gap: 10px; overflow: visible; border-radius: 0; background: none !important; box-shadow: none; }
+.ph-img.pic.frag img, .ph-img.pic.stack img { width: 100%; height: auto; object-fit: contain; filter: drop-shadow(0 8px 16px rgba(25, 31, 40, .10)); }
+.ph-img.pic.stack img:nth-child(2) { transform: translateX(3%); }
+.ph-img.pic.stack img:nth-child(3) { transform: translateX(-2%); }
+.ph-img.pic.app { border-radius: 28px; box-shadow: 0 12px 28px rgba(25, 31, 40, .10); }
+.sb-steps li .ph-img.pic.frag { margin-top: 10px; }
+.sb-pride-item .ph-img.pic.app { max-width: 300px; margin: 0 auto; }
+.fcard .ph-img.pic img { position: static; right: auto; bottom: auto; }
+.ph-img.pic.row { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 14px; overflow: visible; border-radius: 0; background: none !important; box-shadow: none; }
+.ph-img.pic.row img { flex: 1 1 0; min-width: 0; width: auto; height: auto; max-height: 100%; object-fit: contain; filter: drop-shadow(0 10px 18px rgba(25, 31, 40, .12)); }
+/* 12-22 GPT 장면 그림 (art) + 실제 알림 배너 얹기 */
+.ph-img.pic.art { position: relative; border-radius: 28px; background: none; }
+.ph-img.pic.art .pic-noti { position: absolute; top: 7%; right: 3.5%; width: min(40%, 360px); height: auto; object-fit: contain; filter: drop-shadow(0 10px 22px rgba(25, 31, 40, .16)); }
+.sb-win-visual .ph-img.pic.art .pic-noti { left: 6%; right: 6%; width: 88%; }
+.sb-steps li .ph-img.pic.art { margin-top: 12px; border-radius: 18px; }
+.sb-fail .ph-img.pic.art { border-radius: 24px; }
+@media (max-width: 599px) { .sb-hero-visual .ph-img.pic.art .pic-noti { width: 52%; left: 4%; right: auto; top: 4%; } }
+@media (max-width: 699px) { .sb-hero-visual .ph-img.pic.art > img:first-child { object-position: 26% center; } }
+/* 12-22 난관: 답 없는 가족 단톡방 (카톡 모양) + 양옆 색 말풍선 */
+.sb-bub-stage .sb-chat { position: relative; width: min(100%, 380px); margin: 0 auto; padding: 0 16px 34px; border-radius: 30px; background: #BACEE0; box-shadow: 0 18px 40px rgba(25, 31, 40, .12); text-align: left; overflow: hidden; }
+.sb-chat-top { display: flex; align-items: center; gap: 6px; padding: 18px 6px 12px; font-size: 16px; color: #191F28; }
+.sb-chat-top span { color: #5A6B7B; font-weight: 600; }
+.sb-chat-day { margin: 4px 0 18px; text-align: center; }
+.sb-chat-day span { display: inline-block; padding: 5px 12px; border-radius: 99px; background: rgba(0, 0, 0, .10); font-size: 11.5px; color: #fff; }
+.sb-chat-row { display: flex; justify-content: flex-end; align-items: flex-end; gap: 6px; margin: 0 0 10px; }
+.sb-chat-row small { display: flex; flex-direction: column; align-items: flex-end; font-size: 11px; line-height: 1.3; color: #556677; white-space: nowrap; }
+.sb-chat-row small i { font-style: normal; font-weight: 700; color: #FEE500; }
+.sb-chat-row > span { position: relative; padding: 9px 13px; border-radius: 14px; background: #FEE500; font-size: 16px; font-weight: 500; letter-spacing: -0.01em; color: #191F28; }
+.sb-chat-row:first-of-type > span::after { content: ""; position: absolute; right: -5px; top: 7px; border: 6px solid transparent; border-left-color: #FEE500; border-right: 0; border-top-width: 2px; }
+.sb-chat-row:last-child { margin-bottom: 0; }
+.sb-bub-stage { max-width: 640px; padding: 34px 0 30px; }
+.sb-bub.b1 { left: 0; top: 4px; } .sb-bub.b2 { right: 4px; top: 18%; } .sb-bub.b3 { right: -6px; top: 62%; } .sb-bub.b4 { left: -4px; top: 68%; }
+@media (max-width: 699px) { .sb-bub-stage { padding: 40px 0 44px; } .sb-bub-stage .sb-chat { width: min(78%, 320px); } .sb-bub.b1 { top: 0; } .sb-bub.b2 { top: 12px; } .sb-bub.b3 { right: 0; top: auto; bottom: 4px; } .sb-bub.b4 { left: 0; top: auto; bottom: 14px; } }
+/* 12-22 실패 카드: 글자를 그림 위에 얹음 (그림 밑 덩그러니 X) */
+.sb-fail.over { position: relative; padding: 0; background: none; box-shadow: none; border-radius: 24px; overflow: hidden; }
+.sb-fail.over .ph-img { border-radius: 24px; }
+.sb-fail.over h3 { position: absolute; left: 12px; top: 12px; margin: 0; padding: 7px 14px; border-radius: 99px; background: #fff; box-shadow: 0 4px 12px rgba(25, 31, 40, .10); font-size: clamp(14px, 1.2vw, 17px); line-height: 1.3; }
+
+/* 12-22 마지막 행동 촉구: 핵심 세 가지 + 스토어 버튼 + GPT 장면 */
+.sb-cta-pts { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 10px; justify-items: center; }
+.sb-cta-pts li { position: relative; padding-left: 30px; font-size: clamp(16px, 1.4vw, 18px); font-weight: 700; color: var(--fg); text-align: left; }
+.sb-cta-pts li::before { content: ""; position: absolute; left: 0; top: .15em; width: 20px; height: 20px; border-radius: 50%; background: var(--brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.4l3 3 6-6.6' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.sb-cta .cta-card .stores { justify-content: center; margin-top: 4px; }
+.sb-cta .cta-card .ph-img.pic.art { background: none; max-width: 560px; border-radius: 24px; }
+@media (min-width: 900px) { .sb-cta-pts { justify-items: start; } .sb-cta .cta-card { height: auto; grid-template-rows: auto auto; row-gap: 28px; } .sb-cta .cta-card .stores { grid-column: 1; grid-row: 2; justify-content: flex-start; } .sb-cta .cta-card .cta-text { align-self: end; } }
+
+/* 실패 카드: 라벨이 얼굴·응댕이를 가리지 않게 그림을 아래로 조금 줄여 둠 */
+.sb-fail.over .ph-img.pic.art img { transform: scale(.84); transform-origin: 50% 100%; }
+.sb-fail.over:nth-child(1) .ph-img.pic.art { background: #EBDEFE; }
+.sb-fail.over:nth-child(2) .ph-img.pic.art { background: #FEF2C5; }
+.sb-fail.over:nth-child(3) .ph-img.pic.art { background: #CEEAFD; }
+.sb-fail.over:nth-child(4) .ph-img.pic.art { background: #FDDDEE; }
+.sb-cta .cta-card { background: #D5ECFD; }
+.sb-cta .cta-card .ph-img.pic.art { border-radius: 28px; box-shadow: 0 14px 30px rgba(30, 80, 120, .14); }
+
+/* 12-22 기능 네 칸: 밖에서도 안심(그림+실제 알림) · 쌓인 기록(영수증+지도) */
+.sb-feats2 .ph-img.pic.art { border-radius: 22px; }
+.sb-feats2 .ph-img.pic.art .pic-noti { top: 7%; right: 4%; left: auto; width: 54%; }
+.sb-feats2 .ph-img.pic.row img { border-radius: 18px; }
+.sb-feats2 + .sb-ctas, .sec-feat .sb-ctas { margin-top: 40px; }
+/* 마지막 행동 촉구: 무료로 시작하기 버튼을 가장 크게 */
+.sb-cta .cta-card .stores a { transform: scale(1.12); transform-origin: left center; margin-right: 18px; }
+@media (max-width: 899px) { .sb-cta .cta-card .stores a { transform-origin: center; margin: 6px 0; } }
+@media (max-width: 599px) { .sb-fail.over h3 { left: 8px; top: 8px; padding: 6px 10px; font-size: 12.5px; letter-spacing: -0.03em; } }
+
+/* 12-22 메모: 단계 그림 더 크게 · 기록 카드는 영수증 한 장 · 이야기 카드 라벨 */
+.sb-steps { max-width: none; }
+.sb-steps li { padding: 20px 16px 16px; }
+.sb-steps li .sb-step-top, .sb-steps li small { padding-left: 6px; }
+.sb-steps li .ph-img.pic.art { margin-top: 8px; }
+.sb-feats2 .ph-img.pic.app { max-width: 300px; aspect-ratio: 4 / 5 !important; margin: 0 auto; }
+.story-text .chip { display: inline-block; margin-bottom: 14px; }
+@media (min-width: 600px) { .sb-hero-visual .pic-noti { width: min(36%, 330px); right: 2.2%; top: 6%; } }
+
+.sb-feats2 .ph-img.pic.art .pic-noti { top: 12%; right: 3%; left: auto; width: 60%; }
+
+/* 12-22 메모 3차: 별점 크게(권위) · 실패 카드 글자는 카드 안 아래 · 기록 카드 = 출석 화면 */
+.sb-rating { gap: 14px; margin-top: 28px; }
+.sb-rating a { flex-direction: column; gap: 4px; min-width: 200px; padding: 22px 34px 20px; border-radius: 28px; background: #FFF6D6; font-size: 15px; }
+.sb-rating i { font-size: 22px; letter-spacing: 3px; }
+.sb-rating b { font-size: clamp(48px, 5.4vw, 68px); line-height: 1.05; letter-spacing: -0.03em; }
+.sb-rating span { font-weight: 700; color: var(--fg-2); }
+@media (max-width: 599px) { .sb-rating { gap: 10px; } .sb-rating a { flex: 1 1 0; min-width: 0; padding: 18px 10px 16px; border-radius: 22px; } .sb-rating i { font-size: 17px; letter-spacing: 2px; } }
+.sb-fail.over { display: flex; flex-direction: column; gap: 0; }
+.sb-fail.over:nth-child(1) { background: #EBDEFE; } .sb-fail.over:nth-child(2) { background: #FEF2C5; }
+.sb-fail.over:nth-child(3) { background: #CEEAFD; } .sb-fail.over:nth-child(4) { background: #FDDDEE; }
+.sb-fail.over .ph-img.pic.art { border-radius: 0; }
+.sb-fail.over .ph-img.pic.art img { transform: none; }
+.sb-fail.over h3 { position: static; order: 2; margin: 0; padding: 2px 10px 20px; border-radius: 0; background: none; box-shadow: none; text-align: center; font-size: clamp(15px, 1.35vw, 19px); }
+@media (max-width: 599px) { .sb-fail.over h3 { padding: 0 6px 14px; font-size: 13.5px; } }
+.sb-feats2 .ph-img.pic.app { max-width: 420px; aspect-ratio: auto !important; background: none; }
+.sb-feats2 .ph-img.pic.app img { border-radius: 22px; box-shadow: 0 10px 30px rgba(25, 31, 40, .10); }
+.sb-feats2 .ph-img.pic.app img { width: 100%; height: auto; object-fit: contain; }
+.sb-fail.over .ph-img.pic.art { background: none !important; }
+.sb-fail.over .ph-img.pic.art img { -webkit-mask-image: linear-gradient(#000 78%, transparent 99%); mask-image: linear-gradient(#000 78%, transparent 99%); }
+.sb-feats2 .ph-img.pic.app { padding-top: 16px; background: #fff; border-radius: 22px; box-shadow: 0 10px 30px rgba(25, 31, 40, .10); } .sb-feats2 .ph-img.pic.app img { border-radius: 0; box-shadow: none; }
+
+/* 12-22 메모: 안심 카드 알림을 카드 폭 가득 크게 — 그림 위쪽에 따로 둠 */
+.sb-feats2 .ph-img.pic.art:has(.pic-noti) { display: flex; flex-direction: column; aspect-ratio: auto !important; overflow: visible; background: none; }
+.sb-feats2 .ph-img.pic.art .pic-noti { position: static; order: -1; width: 100%; height: auto; margin: 0 0 4px; }
+.sb-feats2 .ph-img.pic.art:has(.pic-noti) > img:first-child { height: auto; aspect-ratio: 3 / 2; border-radius: 18px; }
+
+/* 12-22 메모: 카톡은 하나씩 띵 띵 올라오고, 양옆 말풍선은 앞으로(Z) 떠오름 */
+@keyframes sb-ding { 0% { opacity: 0; translate: 0 18px; scale: .7; } 60% { opacity: 1; translate: 0 -3px; scale: 1.06; } 100% { opacity: 1; translate: 0 0; scale: 1; } }
+@keyframes sb-zpop { 0% { opacity: 0; scale: .3; box-shadow: 0 0 0 rgba(25, 31, 40, 0); } 65% { opacity: 1; scale: 1.14; box-shadow: 0 26px 40px rgba(25, 31, 40, .22); } 100% { opacity: 1; scale: 1; box-shadow: 0 16px 28px rgba(25, 31, 40, .16); } }
+@keyframes sb-zfloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .js .sb-bub-stage.rise .sb-chat-row, .js .sb-bub-stage.rise .sb-bub { opacity: 0; }
+  .js .sb-bub-stage.rise.in .sb-chat-row { transform-origin: 100% 100%; animation: sb-ding .5s cubic-bezier(.2, .9, .3, 1.2) both; }
+  .js .sb-bub-stage.rise.in .sb-chat-row:nth-of-type(2) { animation-delay: .5s; }
+  .js .sb-bub-stage.rise.in .sb-chat-row:nth-of-type(3) { animation-delay: 1.2s; }
+  .js .sb-bub-stage.rise.in .sb-chat-row:nth-of-type(4) { animation-delay: 1.9s; }
+  .js .sb-bub-stage.rise.in .sb-bub { animation: sb-zpop .6s cubic-bezier(.2, .9, .3, 1.3) both, sb-zfloat 3.6s ease-in-out infinite; }
+  .js .sb-bub-stage.rise.in .sb-bub.b1 { animation-delay: 2.6s, 3.2s; }
+  .js .sb-bub-stage.rise.in .sb-bub.b2 { animation-delay: 2.85s, 3.6s; }
+  .js .sb-bub-stage.rise.in .sb-bub.b3 { animation-delay: 3.1s, 4s; }
+  .js .sb-bub-stage.rise.in .sb-bub.b4 { animation-delay: 3.35s, 4.4s; }
+}
+
+/* 12-22 메모 4차: 실패 카드 — 그림에 위·옆 여백, 글자는 흰 띠 + 체크, 순서대로 등장 */
+.sb-fail.over { padding: 0 0 14px; }
+.sb-fail.over .ph-img.pic.art { margin: 22px 16px 0; width: auto; }
+.sb-fail.over .ph-img.pic.art img { -webkit-mask-image: none; mask-image: none; border-radius: 16px; }
+.sb-fail.over h3 { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 12px 14px 0; padding: 12px 10px; border-radius: 16px; background: #fff; box-shadow: 0 4px 12px rgba(25, 31, 40, .06); }
+.sb-fail.over h3::before { content: ""; flex: none; width: 20px; height: 20px; border-radius: 50%; background: #1FA463 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.4l3 3 6-6.6' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; }
+@media (max-width: 599px) { .sb-fail.over { padding-bottom: 10px; } .sb-fail.over .ph-img.pic.art { margin: 12px 8px 0; } .sb-fail.over h3 { gap: 5px; margin: 8px 8px 0; padding: 9px 4px; border-radius: 12px; font-size: 12.5px; letter-spacing: -0.04em; } .sb-fail.over h3::before { width: 15px; height: 15px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .js .rise .sb-fail.over { opacity: 0; }
+  .js .rise.in .sb-fail.over { animation: sb-ding .55s cubic-bezier(.2, .9, .3, 1.15) both; }
+  .js .rise.in .sb-fail.over:nth-child(2) { animation-delay: .25s; } .js .rise.in .sb-fail.over:nth-child(3) { animation-delay: .5s; } .js .rise.in .sb-fail.over:nth-child(4) { animation-delay: .75s; }
+}
+/* 별점(권위): 브랜드 초록 카드 + 흰 띠 속 금색 별 */
+.sb-rating { gap: 16px; margin-top: 44px; }
+.sb-rating a { position: relative; min-width: 230px; padding: 40px 36px 22px; border-radius: 30px; background: linear-gradient(160deg, #22B06C, #148A52); box-shadow: 0 18px 36px rgba(20, 138, 82, .28); color: #fff; }
+.sb-rating i { position: absolute; left: 50%; top: -18px; transform: translateX(-50%); padding: 7px 16px 8px; border-radius: 99px; background: #fff; box-shadow: 0 6px 16px rgba(25, 31, 40, .14); font-size: 21px; line-height: 1; letter-spacing: 3px; white-space: nowrap; color: #FFB800; }
+.sb-rating b { color: #fff; font-size: clamp(56px, 6vw, 76px); }
+.sb-rating b::after { content: " / 5"; font-size: .3em; font-weight: 700; letter-spacing: 0; opacity: .75; }
+.sb-rating span { color: #fff; font-size: 16px; opacity: .95; }
+@media (max-width: 599px) { .sb-rating a { min-width: 0; padding: 32px 8px 16px; } .sb-rating i { font-size: 15px; letter-spacing: 1.5px; padding: 6px 11px 7px; top: -15px; } }
+
+/* 12-22 메모 5차: 단계 아래 버튼은 띠 안에 · 안심 카드 알림 두 개가 차례로 */
+.sb-plan-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: 16px; padding: 22px 30px; border-radius: 28px; background: #E4F6EC; }
+.sb-plan-cta p { margin: 0; font-family: var(--font-title); font-size: clamp(19px, 1.9vw, 26px); letter-spacing: -0.02em; color: var(--fg); }
+@media (max-width: 699px) { .sb-plan-cta { flex-direction: column; justify-content: center; padding: 22px 14px; text-align: center; } }
+.sb-feats2 .ph-img.pic.art .pic-noti.n2 { order: -1; margin: 0 0 6px; }
+.sb-feats2 .ph-img.pic.art .pic-noti:not(.n2) { order: -2; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .sb-feats2 .rise .pic-noti, .js .sb-feats2 .pic-noti { opacity: 0; }
+  .js .sb-feats2 article.in .pic-noti, .js .sb-feats2 .in .pic-noti { transform-origin: 50% 0; animation: sb-ding .55s cubic-bezier(.2, .9, .3, 1.2) .5s both; }
+  .js .sb-feats2 article.in .pic-noti.n2, .js .sb-feats2 .in .pic-noti.n2 { animation-delay: 1.5s; }
+}
+.sb-feats2 .ph-img.pic.app { max-width: 340px; padding-top: 0; }
+.sb-feats2 .ph-img.pic.app img { aspect-ratio: auto; } .sb-feats2 .ph-img.pic.app { height: auto !important; }
+
+/* 12-22 메모: 아래 두 카드 길이 줄이기 + 등장 인터랙션 */
+.sb-feats2 .ph-img.pic.app { max-width: 300px; background: none; box-shadow: none; }
+.sb-feats2 .ph-img.pic.app img { border-radius: 24px; box-shadow: 0 12px 30px rgba(25, 31, 40, .12); }
+.sb-feats2 .ph-img.pic.art:has(.pic-noti) > img:first-child { aspect-ratio: 3 / 1.75; object-position: 50% 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .sb-feats2 article.in .ph-img.pic.app img, .js .sb-feats2 article.in .ph-img.pic.row img, .js .sb-feats2 article.in .ph-img.pic.stack img { animation: sb-ding .55s cubic-bezier(.2, .9, .3, 1.2) .35s both; }
+  .js .sb-feats2 article.in .ph-img.pic.row img:nth-child(2), .js .sb-feats2 article.in .ph-img.pic.stack img:nth-child(2) { animation-delay: .7s; }
+  .js .sb-feats2 article.in .ph-img.pic.stack img:nth-child(3) { animation-delay: 1.05s; }
+  .sb-feats2 article { transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s ease, opacity .7s ease; }
+  .sb-feats2 article.in:hover { transform: translateY(-6px); box-shadow: 0 18px 36px rgba(25, 31, 40, .10); }
+}
+
+/* 12-22 메모: 별점 — 흰 카드 + 3D 별 */
+.sb-rating { gap: 18px; margin-top: 34px; }
+.sb-rating a { min-width: 250px; padding: 26px 34px 24px; border-radius: 30px; background: #fff; box-shadow: 0 14px 34px rgba(25, 31, 40, .10), 0 0 0 1px rgba(25, 31, 40, .04); color: var(--fg); gap: 2px; transition: transform .3s cubic-bezier(.2, .7, .2, 1), box-shadow .3s ease; }
+.sb-rating a:hover { transform: translateY(-5px); box-shadow: 0 22px 44px rgba(25, 31, 40, .14), 0 0 0 1px rgba(25, 31, 40, .04); }
+.sb-rating i { position: static; transform: none; display: block; width: 190px; aspect-ratio: 900 / 190; padding: 0; border-radius: 0; background: url(/assets/img/art/stars.webp?v=174) center / contain no-repeat; box-shadow: none; font-size: 0; letter-spacing: 0; }
+.sb-rating b { margin-top: 8px; color: var(--fg); }
+.sb-rating b::after { color: var(--fg-3); opacity: 1; }
+.sb-rating span { color: var(--fg-2); opacity: 1; }
+@media (max-width: 599px) { .sb-rating a { min-width: 0; padding: 20px 8px 18px; } .sb-rating i { width: 78%; top: auto; padding: 0; font-size: 0; } }
+/* 12-22 메모: 카톡은 처음부터 보이고, 옆 말풍선만 애니메이션 */
+.js .sb-bub-stage.rise { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .sb-bub-stage.rise .sb-chat-row { opacity: 1; animation: none; }
+  .js .sb-bub-stage.rise.in .sb-chat-row { animation: none; }
+  .js .sb-bub-stage.rise.in .sb-bub.b1 { animation-delay: .3s, .9s; }
+  .js .sb-bub-stage.rise.in .sb-bub.b2 { animation-delay: .7s, 1.3s; }
+  .js .sb-bub-stage.rise.in .sb-bub.b3 { animation-delay: 1.1s, 1.7s; }
+  .js .sb-bub-stage.rise.in .sb-bub.b4 { animation-delay: 1.5s, 2.1s; }
+}
+
+/* 12-22 메모: 무료 시작 띠에 가족 그림 */
+.sb-plan-cta { position: relative; flex-wrap: nowrap; justify-content: flex-start; gap: 22px; margin-top: 56px; padding: 26px 34px 26px 250px; background: #E0F7EA; min-height: 132px; }
+.sb-plan-cta .sb-plan-art { position: absolute; left: 26px; bottom: 0; width: 210px; height: auto; border-radius: 0; }
+.sb-plan-cta p { flex: 1; text-align: left; }
+.sb-plan-cta .sb-ctas, .sb-plan-cta .stores { margin: 0; flex: none; }
+@media (max-width: 899px) { .sb-plan-cta { flex-direction: column; align-items: center; margin-top: 16px; padding: 18px 14px 24px; text-align: center; } .sb-plan-cta .sb-plan-art { position: static; width: 190px; } .sb-plan-cta p { text-align: center; } }
+@media (max-width: 899px) { .sb-plan-cta .sb-ctas, .sb-plan-cta .stores { justify-content: center; } }
+@media (min-width: 900px) { .sb-plan-cta { margin-top: 16px; min-height: 196px; padding-left: 262px; overflow: hidden; } .sb-plan-cta .sb-plan-art { left: 30px; bottom: 4px; width: 216px; } }
+
+/* 12-22 메모: 띠 문구 꾸미기 */
+.sb-plan-cta p { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; font-size: clamp(22px, 2.3vw, 32px); line-height: 1.25; }
+.sb-plan-cta p .chip { background: #fff; color: #148A52; font-family: var(--font); font-size: 13px; font-weight: 800; letter-spacing: 0; padding: 5px 12px; border-radius: 99px; box-shadow: 0 4px 10px rgba(20, 138, 82, .12); }
+.sb-plan-cta p b { font-weight: 800; }
+@media (max-width: 899px) { .sb-plan-cta p { align-items: center; } }
+
+/* 12-22 메모: 메달 자랑하기 그림, 더 크게 */
+.sb-feats2 .ph-img.pic.app { max-width: 400px; }
+.sb-feats2 .ph-img.pic.app img { border-radius: 26px; }
+
+/* 12-22 메모: 메달 그림은 효과 없이 항상 보이게 */
+.js .sb-feats2 article .ph-img.pic.app img, .js .sb-feats2 article.in .ph-img.pic.app img { opacity: 1 !important; animation: none !important; }
+.sb-feats2 .ph-img.pic.app { overflow: visible; min-height: 120px; }
+
+/* 12-22 메모: 첫 화면 알림 두 개가 차례로 */
+.js .sb-hero-notis.rise { opacity: 1; transform: none; }
+@media (min-width: 600px) { .sb-hero-visual .pic-noti.n2 { top: calc(6% + min(36%, 330px) * .158 + 10px); } }
+@media (max-width: 599px) { .sb-hero-visual .ph-img.pic.art .pic-noti.n2 { top: calc(4% + 52% * .158 * .8 + 8px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .js .sb-hero-notis.rise .pic-noti { opacity: 0; }
+  .js .sb-hero-notis.rise.in .pic-noti { animation: sb-ding .55s cubic-bezier(.2, .9, .3, 1.2) .9s both; }
+  .js .sb-hero-notis.rise.in .pic-noti.n2 { animation-delay: 2s; }
+}
+.sb-hero-notis .ph-img.pic.art { container-type: inline-size; }
+@media (min-width: 600px) { .sb-hero-visual .sb-hero-notis .ph-img.pic.art .pic-noti.n2 { top: calc(6% + min(36cqw, 330px) * .158 + 10px); } }
+@media (max-width: 599px) { .sb-hero-visual .sb-hero-notis .ph-img.pic.art .pic-noti.n2 { top: calc(4% + 52cqw * .158 + 8px); } }
+/* 12-22 메모: 후기 이름을 칩으로 */
+.sb-rv figcaption b { display: inline-block; padding: 5px 12px; border-radius: 99px; background: #fff; color: #191F28; font-size: 13.5px; line-height: 1.2; box-shadow: 0 4px 10px rgba(0, 0, 0, .18); }
+.sb-rv blockquote { margin-top: 10px; }
+/* 12-22 메모: 첫 화면 알림 두 개 사이 여백 */
+@media (min-width: 600px) { .sb-hero-visual .sb-hero-notis .ph-img.pic.art .pic-noti.n2 { top: calc(6% + min(36cqw, 330px) * .158 + 22px); } }
+@media (max-width: 599px) { .sb-hero-visual .sb-hero-notis .ph-img.pic.art .pic-noti.n2 { top: calc(4% + 52cqw * .158 + 14px); } }
+/* 12-22 메모: 후기 이름 칩에 말꼬리 */
+.sb-rv figcaption b { position: relative; border-radius: 14px; padding: 6px 13px; }
+.sb-rv figcaption b::after { content: ""; position: absolute; left: 14px; bottom: -6px; width: 12px; height: 8px; background: #fff; clip-path: polygon(0 0, 100% 0, 15% 100%); }
+.sb-rv blockquote { margin-top: 14px; }
+
+/* 별점 카드: 스토어 로고 */
+.sb-rating span { display: inline-flex; align-items: center; gap: 7px; }
+.sb-rating span svg { width: 18px; height: 18px; flex: none; }
+.sb-rating span svg:not([viewBox="0 0 27 30"]) { width: 19px; height: 19px; margin-top: -2px; color: var(--fg); fill: currentColor; }
+.sb-rating span svg.ic-android { width: 22px; height: 22px; margin-top: -3px; }
+@media (max-width: 599px) { .sb-rating span { display: block; text-align: center; font-size: 14px; line-height: 1.35; } .sb-rating span svg { display: inline-block; vertical-align: -3px; margin: 0 5px 0 0 !important; } }

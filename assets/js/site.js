@@ -19,7 +19,7 @@
     var h = a.getAttribute('href') || '';
     var store = /apps\.apple\.com/.test(h) ? 'appstore' : /play\.google\.com/.test(h) ? 'play' : /^\/download\//.test(h) ? 'download' : null;
     if (!store) return;
-    window.posthog.capture('store_click', { store: store, lang: document.documentElement.lang, text: (a.textContent || '').trim().slice(0, 40), section: (a.closest('section, header, footer, nav') || {}).className || '' });
+    window.posthog.capture('store_click', { store: store, position: (h.match(/[?&]from=([\w-]+)/) || [])[1] || '', lang: document.documentElement.lang, text: (a.textContent || '').trim().slice(0, 40), section: (a.closest('section, header, footer, nav') || {}).className || '' });
   }, true);
   if (window.pmAppStoreUrl) {
     document.querySelectorAll('a[href^="https://apps.apple.com/app/"]').forEach(function (a) { a.href = window.pmAppStoreUrl(a.href); });
@@ -186,6 +186,16 @@
       es.forEach(function (e) { if (e.isIntersecting) { showMo(e.target); mio.unobserve(e.target); } });
     }, { threshold: 0.3 });
     moOnce.forEach(function (el) { mio.observe(el); });
+  }
+
+  // 형광펜 — 화면에 들어오면 칠한다
+  var mks = [].slice.call(document.querySelectorAll('.mk'));
+  if (reduce || !('IntersectionObserver' in window)) mks.forEach(function (el) { el.classList.add('in'); });
+  else {
+    var kio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); kio.unobserve(e.target); } });
+    }, { threshold: 1, rootMargin: '0px 0px -12% 0px' });
+    mks.forEach(function (el) { kio.observe(el); });
   }
 
   // 이렇게 써요 단계 — 화면에 가장 크게 들어온 단계만 아이콘이 영상으로 바뀌고 재생된다
