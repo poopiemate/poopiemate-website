@@ -119,12 +119,12 @@ def app_copy(p):
 APP_TITLE_PX = 76
 
 
-def page_html(p, slug='', app=False):
+def page_html(p, slug='', app=False, hero=False):
     from og_scenes import stage_html
     a = ROOT / 'assets'
-    sc = stage_html(slug)
+    sc = stage_html(slug, hero)
     full = Path(__file__).resolve().parent / 'art/scenes' / f'{slug.removeprefix("en-")}.png'  # ChatGPT로 그린 장면 한 장(네이버 커버와 같은 그림) — 캔버스 전체에, 오른쪽 아래 기준
-    if full.exists() and not app:
+    if full.exists() and not app and not hero:  # 글자 없는 히어로는 글 머리와 같은 포즈 하나로(장면 그림은 오른쪽에 치우쳐 있다)
         bg, accent, _ = THEME[p['kind']]
         ground = 'transparent'
         scene = f'<img src="file://{full}" style="position:absolute;inset:0;width:1200px;height:630px;object-fit:cover;object-position:right bottom;z-index:0">'
@@ -133,7 +133,10 @@ def page_html(p, slug='', app=False):
     else:  # 장면이 없는 페이지는 예전처럼 포즈 하나
         bg, accent, _ = THEME[p['kind']]
         ground = 'rgba(25,31,40,.08)'
-        scene = f'<img class="it sh" src="file://{POSES}/{p["pose"]}.png" style="left:930px;bottom:34px;height:420px;transform:translateX(-50%);z-index:5">'
+        new = Path(__file__).resolve().parent / 'art/poses-new' / f'{p["pose"]}.png'
+        scene = f'<img class="it sh" src="file://{new if new.exists() else POSES / (p["pose"] + ".png")}" style="left:930px;bottom:34px;height:420px;transform:translateX(-50%);z-index:5">'
+    if hero:  # 무대(x≈930)를 가운데(600)로
+        scene = f'<div style="position:absolute;left:-330px;top:0;width:1700px;height:630px">{scene}</div>'
     dark = bg in ('#18955A',)
     fg = '#FFFFFF' if dark else '#191F28'
     mark = f'{a}/brand/wordmark-{p["lang"]}-{"white" if dark else "green"}.svg'
@@ -142,6 +145,11 @@ def page_html(p, slug='', app=False):
     sub = f'<p class="sub">{app_sub}</p>' if app_sub else ''
     # 앱은 모든 글이 같은 크기(제목 76 · 부제 40) — 글마다 크기가 달라 보이지 않게
     size = APP_TITLE_PX if app else head_size(p['head'])
+    if hero:
+        text = '<style>.glow{left:150px}.ground{left:160px;right:160px}</style>'
+    else:
+        text = (f'<div class="t">' + ('' if app else f'<img class="mark" src="file://{mark}">') + '<div class="copy">'
+                + ('' if app else f'<span class="chip">{p["chip"]}</span>') + f'<h1>{head}</h1>{sub}</div></div>')
     return f'''<!doctype html><html lang="{p['lang']}"><head><meta charset="utf-8"><style>
 @font-face{{font-family:N;src:url("file://{a}/fonts/NanumSquareNeo-dEb.woff2");font-weight:800}}
 @font-face{{font-family:N;src:url("file://{a}/fonts/NanumSquareNeo-cBd.woff2");font-weight:700}}
@@ -164,7 +172,7 @@ h1{{text-wrap:{'pretty' if app else 'balance'};margin:{0 if app else 22}px 0 0;f
 .ph figcaption{{padding:12px 0 14px;text-align:center;font-size:20px;font-weight:800;color:#4E5968}}
 .ph:not(:has(figcaption)){{padding-bottom:12px}}
 </style></head><body><div class="c"><span class="glow"></span><span class="ground"></span>
-<div class="t">{'' if app else f'<img class="mark" src="file://{mark}">'}<div class="copy">{'' if app else f'<span class="chip">{p["chip"]}</span>'}<h1>{head}</h1>{sub}</div></div>
+{text}
 {scene}</div></body></html>'''
 
 
@@ -186,7 +194,17 @@ def page_ogs(only=None):
             done_f.write_text(json.dumps(done, indent=1))
             print('og', slug, flush=True)
 
-    jobs = []
+    hout = ROOT / 'assets/og/h'  # 글자 없는 히어로 그림 — 가이드 글의 공유 이미지(제목은 og:title이 말한다)
+    hout.mkdir(parents=True, exist_ok=True)
+
+    def one_hero(slug, src, h):
+        shot(src, TMP / f'h-{slug}.png', 1200, 630).save(hout / f'{slug}.jpg', quality=86, optimize=True, progressive=True)
+        with lock:
+            done['h:' + slug] = h
+            done_f.write_text(json.dumps(done, indent=1))
+            print('og hero', slug, flush=True)
+
+    jobs, hjobs = [], []
     for slug, p in specs.items():
         if only and slug not in only:
             continue
@@ -194,6 +212,14 @@ def page_ogs(only=None):
         h = hashlib.sha1(src.encode()).hexdigest()
         if done.get(slug) != h or not (out / f'{slug}.jpg').exists():
             jobs.append((slug, src, h))
+        if p.get('hero'):
+            src = page_html(p, slug, hero=True)
+            h = hashlib.sha1(src.encode()).hexdigest()
+            if done.get('h:' + slug) != h or not (hout / f'{slug}.jpg').exists():
+                hjobs.append((slug, src, h))
+    with ThreadPoolExecutor(4) as ex:
+        for f in [ex.submit(one_hero, *j) for j in hjobs]:
+            f.result()
     with ThreadPoolExecutor(4) as ex:
         for f in [ex.submit(one, *j) for j in jobs]:
             f.result()

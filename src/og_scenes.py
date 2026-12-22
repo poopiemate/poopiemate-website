@@ -128,11 +128,26 @@ def item_html(it):
 EN_CAP = {'분홍이 시절': 'Bunhong days', '지금 우리 집': 'Home now', '처음 만난 날': 'The day we met', '같이 걷는 길': 'Our walks'}
 
 
-def stage_html(slug):
+def _cut(it):
+    """그림이 옆에서 잘려 있는 레이어(캔버스 끝에 붙여 쓰던 나무) — 가운데로 옮기면 잘린 면이 보인다"""
+    from PIL import Image
+    if 'src' not in it or not Path(it['src']).exists():
+        return False
+    im = Image.open(it['src'])
+    if im.mode != 'RGBA':
+        return False
+    a = im.getchannel('A')
+    w, h = im.size
+    return max(sum(1 for y in range(h) if a.getpixel((x, y)) > 128) for x in (0, 1, 2, w - 3, w - 2, w - 1)) > h * .12
+
+
+def stage_html(slug, hero=False):
     sc = stage(slug)
     if not sc:
         return None
     bg, items = sc
+    if hero:
+        items = [it for it in items if not _cut(it)]
     if slug.startswith('en-'):
         items = [dict(it, cap=EN_CAP.get(it['cap'], it['cap'])) if it.get('cap') else it for it in items]
         items = [dict(it, src=it['src'].with_name(it['src'].stem + '-en.png')) if it.get('src') and it['src'].with_name(it['src'].stem + '-en.png').exists() else it for it in items]  # 글자 들어간 포즈(팻말)는 영어판 따로

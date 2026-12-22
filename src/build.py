@@ -15,7 +15,7 @@ import guide_doc
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'src'
 SITE = 'https://poopiemate.com'
-ASSET_V = '174'  # css·js 캐시 갱신용 — 바꿀 때마다 올린다
+ASSET_V = '175'  # css·js 캐시 갱신용 — 바꿀 때마다 올린다
 
 # 한국어 페이지는 한국 스토어, 영어 페이지는 나라를 고정하지 않은 링크 (PC 브라우저는 나라 없는 App Store 링크를 미국 스토어로 연다)
 APPSTORE = {'ko': 'https://apps.apple.com/kr/app/%EC%9D%91%EA%B0%80%EB%A9%94%EC%9D%B4%ED%8A%B8/id6781981502', 'en': 'https://apps.apple.com/app/id6781981502'}
@@ -252,7 +252,33 @@ def og_image_for(path, lang, title, body, kind, desc=''):
     chip = OG_CHIP_SLUG.get(base, {}).get(lang) or OG_CHIP[lang][kind]
     OG_PAGES[slug] = {'lang': lang, 'head': head, 'sub': sub, 'chip': chip, 'kind': kind,
                       'pose': OG_POSE_SLUG.get(base, OG_POSE[kind])}
+    if base in GUIDE_CARDS or base in tools.TOOL_SLUGS:
+        # 가이드 글의 공유 이미지는 글 머리 그림(글자 없는 장면, src/og.py가 assets/og/h/에 그린다) — 제목·설명은 og:title·og:description이 말한다(12-22).
+        # 제목이 들어간 카드(assets/og/p/)는 목록·관련 글 썸네일로 계속 쓴다.
+        OG_PAGES[slug]['hero'] = True
+        return f'/assets/og/h/{slug}.jpg'
     return f'/assets/og/p/{slug}.jpg'
+
+
+GUIDE_COPY_NAME = {'ko': '강아지 가이드', 'en': 'Dog guides', 'story': {'ko': '이야기', 'en': 'Stories'}, 'notice': {'ko': '공지사항', 'en': 'Notices'}}
+
+
+def default_og(lang):
+    """기본 공유 이미지 — 다운로드 페이지와 같은 그림(초록 바탕 + 핵심 한 줄 + 로고). 홈과 이야기·가이드·공지사항 목록, 머리 그림이 없는 공지 글이 쓴다."""
+    return f'/assets/og/home-{lang}.jpg?v={ASSET_V}'
+
+
+def crumbs_ld(lang, *trail):
+    """홈 › 목록 › 글 — 검색 결과에 주소 대신 길이 보이게. trail = (이름, 경로)…"""
+    items = [(T[lang]['name'], url('home', lang)), *trail]
+    return {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': f'{SITE}{p_}'} for i, (n, p_) in enumerate(items)]}
+
+
+def list_ld(lang, name, path, entries):
+    """목록 페이지(가이드·이야기·공지사항) — 글 이름과 주소를 순서대로"""
+    return {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': name, 'url': f'{SITE}{path}', 'inLanguage': lang, 'publisher': org_ld(lang),
+            'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'url': f'{SITE}{u}'} for i, (n, u) in enumerate(entries)]}}
 
 
 def og_kind(path, active):
@@ -264,12 +290,15 @@ def og_kind(path, active):
     return {'guide': 'poop', 'story': 'story', 'notice': 'notice', 'how': 'brand'}.get(active, 'plain')
 
 
-def page(lang, key, title, desc, body, og_image, active=None, ko_path=None, en_path=None, og_type='website', ld=(), extra_head='', noindex=False, keywords='', intro=False, snap=False, og_title=None, og_desc=None, analytics=True):
+def page(lang, key, title, desc, body, og_image, active=None, ko_path=None, en_path=None, og_type='website', ld=(), extra_head='', noindex=False, keywords='', intro=False, snap=False, og_title=None, og_desc=None, analytics=True, og_fixed=False):
     ko_path = ko_path or url(key, 'ko')
     en_path = en_path or (url(key, 'en') if key in PATHS else None)
     path = ko_path if lang == 'ko' else en_path
     if key != 'home' or noindex:
+        given = og_image
         og_image = og_image_for('/404/' if noindex and key == 'home' else path, lang, title, body, og_kind(path, active), desc)
+        if og_fixed and given:  # 목록(이야기·가이드·공지사항)은 기본 공유 이미지, 이야기·공지 글은 그 글의 머리 그림 — 페이지별 카드는 사이트 안 썸네일로만
+            og_image = given
     alt = ''
     if en_path and not noindex:
         alt = (f'<link rel="alternate" hreflang="ko" href="{SITE}{ko_path}">\n<link rel="alternate" hreflang="en" href="{SITE}{en_path}">\n'
@@ -577,7 +606,7 @@ HOME_SB7 = {
         'cta_ph': ('마지막 행동 촉구 — 둘이 같이', '실사. 리드줄 하나를 두 사람이 함께 잡고 걷는 뒷모습. 또는 지금의 응댕이 3D 산책 그림 유지'),
     },
     'en': {
-        'title': 'PoopieMate — "Did Poochie poop?" You don\'t have to ask anymore | Shared dog potty log',
+        'title': 'PoopieMate — Potty & walk log for dogs who only go outside',
         'desc': 'The potty & walk log for dogs who only go outside. See the last poop at a glance, and your family gets the alert. Free, on your own or with family.',
         'og_title': 'Did Poochie poop? You don\'t have to ask anymore.',
         'og_desc': 'The potty log for dogs who only go outside. Peace of mind, even when you’re out. Start free.',
@@ -716,7 +745,9 @@ def home_sb7(lang):
                 if name == 'win' and lang == 'ko':
                     noti += f'<img class="pic-noti n2" src="/assets/img/app/n-walkdone-ko.webp?v={ASSET_V}" alt="" loading="lazy" decoding="async">'
                 return (f'<div class="ph-img pic art {cls}" style="aspect-ratio:{ratio}">'
-                        f'<img src="/assets/img/art/{name}.webp?v={ASSET_V}" alt="{alt}" loading="lazy" decoding="async">{noti}</div>')
+                        f'<img src="/assets/img/art/{name}.webp?v={ASSET_V}" alt="{alt}" '
+                        + ('width="1536" height="1024" fetchpriority="high" decoding="async">' if name == 'hero' else 'loading="lazy" decoding="async">')  # 첫 화면 그림은 미루지 않고 먼저 받는다(LCP)
+                        + f'{noti}</div>')
             names = name if kind in ('stack', 'row') else (name,)
             imgs = ''.join(f'<img src="{f"/assets/img/photo/{n}-900.webp" if kind == "photo" else f"/assets/img/app/{n}-{lang}.webp"}?v={ASSET_V}" '
                            f'alt="{alt if i == 0 else ""}" {"width=\"900\" height=\"1133\"" if n == "medal" else "loading=\"lazy\""} decoding="async">' for i, n in enumerate(names))
@@ -818,8 +849,8 @@ def home_sb7(lang):
     verify = ('<meta name="google-site-verification" content="vezMm0ELRBYYTtSoNa8gk8Smo0MrxGzfDn1pjxSJAa0">\n'
               '<meta name="naver-site-verification" content="a236950cd48d38555cc3d88c121cdfe2971aa08c">\n'
               '<meta name="msvalidate.01" content="71EA6D0F5FA0EFBBA4609AA122BA853D">\n')
-    write(url('home', lang), page(lang, 'home', c['title'], c['desc'], body, f'/assets/og/home-{lang}.jpg?v={ASSET_V}',  # 전략: 초록 바탕 + 핵심 한 줄 + 로고
-                                  ld=[app_ld, site_ld], extra_head=verify, og_title=c['og_title'], og_desc=c['og_desc'], keywords=c['keywords']))
+    write(url('home', lang), page(lang, 'home', c['title'], c['desc'], body, default_og(lang),  # 전략: 초록 바탕 + 핵심 한 줄 + 로고
+                                  ld=[app_ld, site_ld], extra_head=verify + f'<link rel="preload" as="image" href="/assets/img/art/hero.webp?v={ASSET_V}" fetchpriority="high">\n', og_title=c['og_title'], og_desc=c['og_desc'], keywords=c['keywords']))
 
 
 def home(lang):
@@ -1165,7 +1196,8 @@ def story_list(lang):
 {empty_state(lang, 'story')}
 </div></section>
 '''
-    write(url('story', lang), page(lang, 'story', c[2] + (' | 응가메이트' if lang == 'ko' else ''), c[3], body, f'/assets/og/story-{lang}.jpg', active='story'))
+    write(url('story', lang), page(lang, 'story', c[2] + (' | 응가메이트' if lang == 'ko' else ''), c[3], body, default_og(lang), active='story', og_fixed=True,
+                                  ld=[list_ld(lang, c[2], url('story', lang), [(_text((POSTS[k][0])[lang]['title']), url(k, lang)) for k in POSTS]), crumbs_ld(lang, (GUIDE_COPY_NAME['story'][lang], url('story', lang)))]))
 
 
 def photo_size(name):
@@ -1262,7 +1294,7 @@ def story_post(lang, key):
           'image': SITE + og.format(lang=lang), 'author': author_ld(lang),
           'publisher': org_ld(lang)}
     title = s['title'] + (' | 응가메이트 이야기' if lang == 'ko' else ' | POOPIEMATE')
-    write(url(key, lang), page(lang, key, title, s['excerpt'], body, og.format(lang=lang), active='story', og_type='article', ld=[ld]))
+    write(url(key, lang), page(lang, key, title, s['excerpt'], body, og.format(lang=lang), active='story', og_type='article', ld=[ld, crumbs_ld(lang, (GUIDE_COPY_NAME['story'][lang], url('story', lang)), (_text(s['title']), url(key, lang)))], og_fixed=True, og_title=_text(s['title']), og_desc=s['excerpt']))
 
 
 # ═════════════════════════════════════════════════════════ 공지사항 — 앱에 올린 공지·업데이트 소식과 같은 글 (12-15)
@@ -1364,7 +1396,7 @@ def notice_list(lang):
 </div></section>
 {faq_block(lang, HOME_FAQ[lang])}
 '''
-    write(url('notice', lang), page(lang, 'notice', c['title'], c['desc'], body, '/assets/og/notice.jpg', active='notice', ld=[faq_ld(HOME_FAQ[lang])]))
+    write(url('notice', lang), page(lang, 'notice', c['title'], c['desc'], body, default_og(lang), active='notice', ld=[faq_ld(HOME_FAQ[lang]), list_ld(lang, c['title'], url('notice', lang), [(n[lang]['title'], notice_path(n, lang)) for n in NOTICES if n[lang]]), crumbs_ld(lang, (GUIDE_COPY_NAME['notice'][lang], url('notice', lang)))], og_fixed=True))
 
 
 def notice_posts(lang):
@@ -1395,8 +1427,11 @@ def notice_posts(lang):
 {end}
 </div></article>
 '''
-        write(notice_path(n, lang), page(lang, 'notice_post', d['title'] + c['suffix'], summary, body, '/assets/og/notice.jpg', active='notice',
-                                         ko_path=notice_path(n, 'ko'), en_path=notice_path(n, 'en') if n['en'] else None, og_type='article'))
+        write(notice_path(n, lang), page(lang, 'notice_post', d['title'] + c['suffix'], summary, body, '/assets/og/notice.jpg' if art else default_og(lang), active='notice', og_fixed=True, og_title=d['title'], og_desc=summary,
+                                         ko_path=notice_path(n, 'ko'), en_path=notice_path(n, 'en') if n['en'] else None, og_type='article',
+                                         ld=[{'@context': 'https://schema.org', '@type': 'Article', 'headline': d['title'], 'description': summary, 'inLanguage': lang, 'datePublished': n['date'], 'dateModified': n['date'],
+                                              'mainEntityOfPage': f'{SITE}{notice_path(n, lang)}', 'image': SITE + ('/assets/og/notice.jpg' if art else default_og(lang)), 'author': org_ld(lang), 'publisher': org_ld(lang)},
+                                             crumbs_ld(lang, (GUIDE_COPY_NAME['notice'][lang], url('notice', lang)), (d['title'], notice_path(n, lang)))]))
 
 
 # ═════════════════════════════════════════════════════════ 정책 (옛 poopiemate-legal에서 옮겨 옴 — 본문은 그대로, 겉모양만)
@@ -1555,10 +1590,10 @@ def guides():
             # 글 정보 — 누가(Jin)·언제 썼고 언제 고쳤는지. 공유 이미지(OG)는 page()가 정하는 주소와 같다
             article = {'@context': 'https://schema.org', '@type': 'Article', 'headline': h1, 'description': g['description'], 'inLanguage': lang,
                        'datePublished': guide_date(slug), 'dateModified': guide_modified(slug, lang),
-                       'mainEntityOfPage': f'{SITE}{path}', 'image': f'{SITE}/assets/og/p/{path.strip("/").replace("/", "-")}.jpg',
+                       'mainEntityOfPage': f'{SITE}{path}', 'image': f'{SITE}/assets/og/h/{path.strip("/").replace("/", "-")}.jpg',
                        'author': author_ld(lang), 'publisher': org_ld(lang)}
             write(path, page(lang, None, g['title'], g['description'], guide_article(slug, lang, g), None, ko_path=f'/{slug}/', en_path=f'/en/{slug}/' if has_en else None,
-                             active='guide', og_type='article', ld=[*g['ld'], article], keywords=g['keywords'],
+                             active='guide', og_type='article', ld=[*g['ld'], article], keywords=g['keywords'], og_title=h1, og_desc=g['description'],
                              extra_head=f'<link rel="stylesheet" href="/assets/css/tools.css?v={ASSET_V}">\n'))
 
 
@@ -1727,7 +1762,8 @@ def guide_list(lang):
 {empty_state(lang, 'story')}
 </div></section>
 '''
-    write(url('guide', lang), page(lang, 'guide', c[3], c[4], body, f'/assets/og/poopiemate-{lang}.jpg', active='guide'))
+    write(url('guide', lang), page(lang, 'guide', c[3], c[4], body, default_og(lang), active='guide', og_fixed=True,
+                                  ld=[list_ld(lang, c[3], url('guide', lang), [(e['h1'], e['url'][len(SITE):]) for e in guide_entries(lang)]), crumbs_ld(lang, (GUIDE_COPY_NAME[lang], url('guide', lang)))]))
     guide_feed(lang, order)
 
 
@@ -2361,6 +2397,16 @@ def llms():
             text = '\n'.join(l.strip() for l in html_mod.unescape(re.sub(r'<[^>]+>', '', body)).splitlines())
             text = re.sub(r'\n{3,}', '\n\n', text).strip()
             full += [f'### {e["h1"]}', '', f'URL: {e["url"]}', f'{"올린 날" if lang == "ko" else "Published"}: {e["published"]} · {"고친 날" if lang == "ko" else "Updated"}: {e["modified"]} · {"글쓴이" if lang == "ko" else "Author"}: Jin', '', text, '']
+    # 평점(스토어에서 본 날 그대로)과 공지 목록 — 사실만, 기준일과 함께
+    (ar, an), (pr, pn), day = STORE_PROOF['app'], STORE_PROOF['play'], STORE_PROOF['checked']
+    blocks = {
+        'ratings:ko': f'- App Store(한국): 5점 만점에 {ar} (평가 {an}개)\n- Google Play: 5점 만점에 {pr} (평가 {pn}개)\n- 기준일: {day}',
+        'ratings:en': f'Ratings as of {day}: App Store (Korea) {ar} out of 5 ({an} ratings), Google Play {pr} out of 5 ({pn} ratings).',
+    }
+    for lang in ('ko', 'en'):
+        blocks[f'notices:{lang}'] = '\n'.join(f'- [{n[lang]["title"]}]({SITE}{notice_path(n, lang)}): {notice_meta(n, lang)[0]} ({n["date"]})' for n in NOTICES if n[lang])
+    for k, v in blocks.items():
+        s = re.sub(rf'<!-- {k} -->.*?<!-- /{k} -->', lambda _m: f'<!-- {k} -->\n{v}\n<!-- /{k} -->', s, flags=re.S)
     path.write_text(s, encoding='utf-8')
     (ROOT / 'llms-full.txt').write_text('\n'.join(full).rstrip() + '\n', encoding='utf-8')
 

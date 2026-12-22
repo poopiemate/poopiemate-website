@@ -1,11 +1,19 @@
 # 응가메이트 (POOPIEMATE)
 
-> 가족이 함께 보는 우리 강아지 응가 기록. “응댕이 똥 쌌어?” 이제 안 물어봐도 돼요.
+> 실외배변 강아지 보호자를 위한 기록 앱. “응댕이 똥 쌌어?” 이제 안 물어봐도 돼요. 마지막 배변이 한눈에 보이고, 가족이 기록하면 바로 알림이 와요. 혼자서도 가족과도 무료.
 
 ## 앱 소개
 
-응가메이트(POOPIEMATE)는 가족 여러 명이 반려견의 응가·쉬야·산책 기록을 실시간으로 공유하는 무료 반려견 케어 앱입니다. 한 명이 기록하면 모두에게 바로 알림이 갑니다.
-실외배변을 하는 반려견, 진도믹스, 믹스견 등 모든 견종에 사용할 수 있습니다.
+응가메이트(POOPIEMATE, PoopieMate)는 실외배변(밖에서만 배변하는) 강아지 보호자를 위한 무료 기록 앱입니다. 응가·쉬·산책·밥을 버튼 하나로 기록하고, 가족 여러 명이 한 강아지의 기록을 실시간으로 같이 봅니다. 한 명이 기록하면 가족 모두에게 바로 알림이 가서 “똥 쌌어?” 하고 전화하거나 단톡방에 물어볼 필요가 없습니다.
+혼자서도 쓸 수 있고, 진돗개·진도믹스·믹스견 등 견종에 상관없이 쓸 수 있습니다. iOS와 Android를 지원하며 만 14세 이상이 이용할 수 있습니다.
+
+## 평점
+
+<!-- ratings:ko -->
+- App Store(한국): 5점 만점에 4.8 (평가 19개)
+- Google Play: 5점 만점에 5.0 (평가 13개)
+- 기준일: 2026-12-15
+<!-- /ratings:ko -->
 
 ## 주요 기능
 
@@ -31,11 +39,22 @@
 
 ## 페이지
 
+- 홈: https://poopiemate.com/
 - 공지사항·자주 묻는 질문: https://poopiemate.com/notice/
 - 이야기: https://poopiemate.com/story/
 - 저희도 매일 “똥 쌌어?” 전화했어요 (응가메이트를 만든 이유): https://poopiemate.com/story/why-i-built-poopiemate/
 - 강아지 가이드 (배변 상태, 배변 텀, 실외배변, 산책 안전, 맞벌이 산책, 다견가정): https://poopiemate.com/guide/
-- 공지사항: https://poopiemate.com/notice/
+
+## 공지사항 · 업데이트
+
+<!-- notices:ko -->
+- [2.4.2 업데이트 — 게스트 초대·나들이·스레드 공유](https://poopiemate.com/notice/update-2-4-2/): 새로 생긴 것: 게스트 초대 · 나들이 · 스레드로 공유 · 친구에게 소개하기 · 크리스마스 (2026-12-12)
+- [2.4 업데이트 — 응가 지도·똥책영수증·홈 편집](https://poopiemate.com/notice/update-2-4/): 새로 생긴 것: 응가 지도 · 똥책영수증 · 가족 실시간 산책 위치 · 기록에 사진 · 홈 화면 편집 (2026-12-03)
+- [2.3 업데이트 — 메달·출석체크·직접 기록](https://poopiemate.com/notice/update-2-3/): 새로 생긴 것: 메달 · 출석체크 이벤트 · 직접 기록 (우리 집 돌봄) · 토핑 관리 · 혼자 키운다면 응댕이를 가족으로 (2026-11-24)
+- [2.2.0 업데이트 — 홈 화면 위젯](https://poopiemate.com/notice/update-2-2-0/): 새로 생긴 것: 게이지 위젯 · 산책 바로 시작 위젯 (2026-11-14)
+- [이제 먹는 것도 기록할 수 있어요](https://poopiemate.com/notice/update-2026-11-07/): 새로 생긴 것: 냠냠 기록 · 먹보 게이지 · 같은 밥 두 번 안 주기 · 먹은 만큼 차는 응가·쉬 게이지 · 끼니 건너뛰기 (2026-11-07)
+- [3분 설문에 답하고 커피 받아가세요](https://poopiemate.com/notice/interview/): 더 쓰기 편한 응가메이트를 만들고 싶어서, 어떻게 쓰고 계신지 여쭤보려고 해요. 객관식이라 3분이면 끝나요. 앱에 7일 이상 기록해 주신 분께 투썸플레이스 아메리카노 기프티콘을 1~2일 안에 보내드려요. (2026-10-05)
+<!-- /notices:ko -->
 
 ## 강아지 가이드
 
@@ -110,9 +129,24 @@
 
 ## English
 
-> Your dog’s potty log, shared with the whole family. POOPIEMATE is a free dog care app where family members share potty (poopie/pee) and walk records in real time. When one caregiver logs it, everyone in the family is notified instantly. Also built for outdoor-potty dogs, Jindo mixes, and mixed breeds, with potty interval alerts and a weather-based walk safety score.
+> The potty & walk log for dogs who only go outside. “Did Poochie poop?” You don’t have to ask anymore. POOPIEMATE (PoopieMate) is a free app for iOS and Android where you log poop, pee, walks and meals in one tap, on your own or with family. When one caregiver logs it, everyone in the family is notified instantly. Also built for outdoor-potty dogs, Jindo mixes, and mixed breeds, with potty interval alerts and a weather-based walk safety score.
 
 Full English site: https://poopiemate.com/en/
+
+<!-- ratings:en -->
+Ratings as of 2026-12-15: App Store (Korea) 4.8 out of 5 (19 ratings), Google Play 5.0 out of 5 (13 ratings).
+<!-- /ratings:en -->
+
+Notices and updates:
+<!-- notices:en -->
+- [2.4.2 update: guests, trips and Threads sharing](https://poopiemate.com/en/notice/update-2-4-2/): What’s new: Guests · Trips · Share to Threads · Christmas · Android walk routes (2026-12-12)
+- [2.4 update: poop map, walk receipts and Home editing](https://poopiemate.com/en/notice/update-2-4/): What’s new: Poop map · Walk receipts · Live family walks · Photos on logs · Edit Home (2026-12-03)
+- [2.3 update: medals, check-ins and custom care](https://poopiemate.com/en/notice/update-2-3/): What’s new: Medals · Daily check-in event · Custom care · Toppings · Caring alone? Invite Poochie (2026-11-24)
+- [2.2.0 update: home screen widgets](https://poopiemate.com/en/notice/update-2-2-0/): What’s new: Gauge widgets · Quick-start walk widget (2026-11-14)
+- [Now you can log what they eat, too](https://poopiemate.com/en/notice/update-2026-11-07/): What’s new: Yum logs · Tummy gauge · No double breakfasts · Poop and pee gauges fill with food · Skip a meal (2026-11-07)
+- [A Starbucks coffee for 3 minutes of your time](https://poopiemate.com/en/notice/interview/): We want to make POOPIEMATE easier to use, so we'd love to know how you use it. It's multiple choice and takes about 3 minutes. If you've logged on… (2026-10-05)
+<!-- /notices:en -->
+
 - iOS App Store: https://apps.apple.com/app/id6781981502
 - Android (Google Play): https://play.google.com/store/apps/details?id=com.pixelberry.poopiemate&hl=en
 - Privacy Policy: https://poopiemate.com/en/privacy/
