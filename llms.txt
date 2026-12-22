@@ -48,6 +48,7 @@
 ## 공지사항 · 업데이트
 
 <!-- notices:ko -->
+- [지도에 「자주 싸는 곳」이 보여요](https://poopiemate.com/notice/update-2026-12-22/): 새로 생긴 것: 자주 싸는 곳 · 켜고 끄기 (2026-12-22)
 - [2.4.2 업데이트 — 게스트 초대·나들이·스레드 공유](https://poopiemate.com/notice/update-2-4-2/): 새로 생긴 것: 게스트 초대 · 나들이 · 스레드로 공유 · 친구에게 소개하기 · 크리스마스 (2026-12-12)
 - [2.4 업데이트 — 응가 지도·똥책영수증·홈 편집](https://poopiemate.com/notice/update-2-4/): 새로 생긴 것: 응가 지도 · 똥책영수증 · 가족 실시간 산책 위치 · 기록에 사진 · 홈 화면 편집 (2026-12-03)
 - [2.3 업데이트 — 메달·출석체크·직접 기록](https://poopiemate.com/notice/update-2-3/): 새로 생긴 것: 메달 · 출석체크 이벤트 · 직접 기록 (우리 집 돌봄) · 토핑 관리 · 혼자 키운다면 응댕이를 가족으로 (2026-11-24)
@@ -139,6 +140,7 @@ Ratings as of 2026-12-22: App Store (Korea) 4.8 out of 5 (19 ratings), Google Pl
 
 Notices and updates:
 <!-- notices:en -->
+- [The map now shows favorite spots](https://poopiemate.com/en/notice/update-2026-12-22/): What’s new: Favorite spots · Turning it on and off (2026-12-22)
 - [2.4.2 update: guests, trips and Threads sharing](https://poopiemate.com/en/notice/update-2-4-2/): What’s new: Guests · Trips · Share to Threads · Christmas · Android walk routes (2026-12-12)
 - [2.4 update: poop map, walk receipts and Home editing](https://poopiemate.com/en/notice/update-2-4/): What’s new: Poop map · Walk receipts · Live family walks · Photos on logs · Edit Home (2026-12-03)
 - [2.3 update: medals, check-ins and custom care](https://poopiemate.com/en/notice/update-2-3/): What’s new: Medals · Daily check-in event · Custom care · Toppings · Caring alone? Invite Poochie (2026-11-24)

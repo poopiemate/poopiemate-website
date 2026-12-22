@@ -1,5 +1,28 @@
 [
  {
+  "id": "a2393958-4161-4239-9d84-0943711e142f",
+  "slug": "update-2026-12-22",
+  "kind": "newsletter",
+  "date": "2026-12-22",
+  "expires": null,
+  "pinned": false,
+  "cta_url": null,
+  "image": {
+   "ko": "/assets/img/notice/update-2026-12-22.webp",
+   "en": "/assets/img/notice/update-2026-12-22.webp"
+  },
+  "ko": {
+   "title": "지도에 「자주 싸는 곳」이 보여요",
+   "body": "📲 새 기능이 안 보이면 앱을 완전히 껐다 켜기를 두 번 해 주세요. 첫 번째에 업데이트를 받고, 두 번째에 바뀌어요.\n\n우리 강아지가 어디서 자주 싸는지, 이제 지도에서 한눈에 보여요.\n\n- 자주 싸는 곳\n지도 탭에서 응가·쉬를 자주 한 자리가 색으로 번져 보여요. 응가는 핑크, 쉬는 초록이고, 많이 싼 자리일수록 진해요. 위에서 고른 기간과 상관없이 지금까지의 기록 전체로 그려요.\n\n- 켜고 끄기\n처음부터 켜져 있어요. 보고 싶지 않으면 내 위치 버튼 위의 버튼을 누르고 「자주 싸는 곳」을 눌러 꺼요. 끈 것은 이 기기에 그대로 남아요.",
+   "cta": null
+  },
+  "en": {
+   "title": "The map now shows favorite spots",
+   "body": "📲 Don't see the new feature? Fully close and reopen the app twice: the first time downloads the update, the second applies it.\n\nSee at a glance where your dog goes most often, right on the map.\n\n- Favorite spots\nOn the Map tab, places where your dog often poops or pees now glow in color. Poop is pink, pee is green, and the busier the spot, the deeper the color. It draws from all your records, whatever period you picked at the top.\n\n- Turning it on and off\nIt's on from the start. To hide it, tap the button above the My location button, then tap \"Favorite spots\". Your choice stays on this device.",
+   "cta": null
+  }
+ },
+ {
   "id": "ebbe5943-911b-4ca3-b25e-edff326dd539",
   "slug": "update-2-4-2",
   "kind": "newsletter",
