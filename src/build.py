@@ -15,7 +15,7 @@ import guide_doc
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'src'
 SITE = 'https://poopiemate.com'
-ASSET_V = '183'  # css·js 캐시 갱신용 — 바꿀 때마다 올린다
+ASSET_V = '185'  # css·js 캐시 갱신용 — 바꿀 때마다 올린다
 
 # 한국어 페이지는 한국 스토어, 영어 페이지는 나라를 고정하지 않은 링크 (PC 브라우저는 나라 없는 App Store 링크를 미국 스토어로 연다)
 APPSTORE = {'ko': 'https://apps.apple.com/kr/app/%EC%9D%91%EA%B0%80%EB%A9%94%EC%9D%B4%ED%8A%B8/id6781981502', 'en': 'https://apps.apple.com/app/id6781981502'}
@@ -1349,6 +1349,28 @@ def notice_live(n):
     return not n['expires'] or n['expires'] >= TODAY_KST
 
 
+def notice_pic(n, lang):
+    """앱 공지의 그림(src/notices_sync.py가 assets/img/notice/에 내려받는다). 없으면 None — 앱처럼 초록 무대를 쓴다"""
+    p_ = (n.get('image') or {}).get(lang)
+    return p_ if p_ and (ROOT / p_.lstrip('/')).exists() else None
+
+
+def notice_og(n, lang):
+    """공지 글의 공유 이미지 — 그 글의 그림을 1200×630으로(가운데 기준). 그림이 없으면 초록 무대"""
+    pic = notice_pic(n, lang)
+    if not pic:
+        return '/assets/og/notice.jpg'
+    src = ROOT / pic.lstrip('/')
+    out = ROOT / 'assets/og/n' / (src.stem + '.jpg')
+    if not out.exists() or out.stat().st_mtime < src.stat().st_mtime:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        im = Image.open(src).convert('RGB')
+        w = round(im.width * 630 / im.height)
+        im = im.resize((w, 630), Image.LANCZOS).crop(((w - 1200) // 2, 0, (w - 1200) // 2 + 1200, 630))
+        im.save(out, quality=88, optimize=True, progressive=True)
+    return f'/assets/og/n/{out.name}'
+
+
 def notice_meta(n, lang):
     """카드·검색 설명 한 줄, 종류 이름, 카드 그림 글자(버전)"""
     c, d = NOTICE_COPY[lang], n[lang]
@@ -1381,11 +1403,11 @@ def notice_list(lang):
     for i, n in enumerate(items):
         d = n[lang]
         summary, kind, tile = notice_meta(n, lang)
-        if n['slug'] == 'interview':  # 설문 공지 — 예전 그림 그대로
+        pic = notice_pic(n, lang)
+        if pic:  # 앱 공지에 올린 그림 그대로(12-22) — 홈페이지 글이 앱과 다른 그림을 쓰지 않는다
+            thumb = f'<span class="thumb"><img src="{pic}?v={ASSET_V}" alt="" loading="lazy" width="1440" height="720" style="object-position:50% 50%">{new_badge(n["date"])}</span>'
+        else:  # 그림 없는 글은 앱처럼 초록 무대
             thumb = f'<span class="thumb green"><img src="/assets/img/notice-hero.webp" alt="" loading="lazy" width="1038" height="510">{new_badge(n["date"])}</span>'
-        else:
-            thumb = (f'<span class="thumb nt" style="background:{NOTICE_TILES[i % len(NOTICE_TILES)]}"><span class="nt-ver">{escape(tile)}</span>'
-                     f'<span class="nt-kind">{kind}</span>{new_badge(n["date"])}</span>')
         cards += (f'<a class="post-card" href="{notice_path(n, lang)}">{thumb}<span class="cat">{kind}{"" if notice_live(n) else " · " + c["closed"]}</span>'
                   f'<b>{escape(d["title"])}</b><span class="ex">{escape(summary)}</span><time datetime="{n["date"]}">{notice_date(n["date"], lang)}</time></a>')
     body = f'''
@@ -1407,7 +1429,10 @@ def notice_posts(lang):
             continue
         html_body, _, _ = notice_body(d['body'])
         summary, kind, _ = notice_meta(n, lang)
-        art = '<img class="notice-hero" src="/assets/img/notice-hero.webp" alt="" width="1038" height="510">' if n['slug'] == 'interview' else ''
+        pic = notice_pic(n, lang)
+        art = (f'<img class="notice-hero pic" src="{pic}?v={ASSET_V}" alt="{escape(d["title"])}" width="1440" height="720">' if pic
+               else '<img class="notice-hero" src="/assets/img/notice-hero.webp" alt="" width="1038" height="510">')
+        og_img = notice_og(n, lang)
         back = f'<a class="btn-block btn-grey" href="{url("notice", lang)}">{T[lang]["back"]}</a>'
         if not notice_live(n):
             end = f'<p class="nt-note">{c["closed"]}</p><div class="post-end">{back}</div>'
@@ -1427,10 +1452,10 @@ def notice_posts(lang):
 {end}
 </div></article>
 '''
-        write(notice_path(n, lang), page(lang, 'notice_post', d['title'] + c['suffix'], summary, body, '/assets/og/notice.jpg' if art else default_og(lang), active='notice', og_fixed=True, og_title=d['title'], og_desc=summary,
+        write(notice_path(n, lang), page(lang, 'notice_post', d['title'] + c['suffix'], summary, body, og_img, active='notice', og_fixed=True, og_title=d['title'], og_desc=summary,
                                          ko_path=notice_path(n, 'ko'), en_path=notice_path(n, 'en') if n['en'] else None, og_type='article',
                                          ld=[{'@context': 'https://schema.org', '@type': 'Article', 'headline': d['title'], 'description': summary, 'inLanguage': lang, 'datePublished': n['date'], 'dateModified': n['date'],
-                                              'mainEntityOfPage': f'{SITE}{notice_path(n, lang)}', 'image': SITE + ('/assets/og/notice.jpg' if art else default_og(lang)), 'author': org_ld(lang), 'publisher': org_ld(lang)},
+                                              'mainEntityOfPage': f'{SITE}{notice_path(n, lang)}', 'image': SITE + og_img, 'author': org_ld(lang), 'publisher': org_ld(lang)},
                                              crumbs_ld(lang, (GUIDE_COPY_NAME['notice'][lang], url('notice', lang)), (d['title'], notice_path(n, lang)))]))
 
 

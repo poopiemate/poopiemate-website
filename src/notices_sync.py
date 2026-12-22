@@ -21,7 +21,7 @@ APP = ROOT.parent / 'poopiemate'
 OUT = ROOT / 'src/notices.json'
 
 SQL = """
-select id, kind, title_ko, body_ko, title_en, body_en, cta_label_ko, cta_label_en, cta_url, pinned,
+select id, kind, title_ko, body_ko, title_en, body_en, cta_label_ko, cta_label_en, cta_url, pinned, image_url, image_url_en,
        to_char(published_at at time zone 'Asia/Seoul', 'YYYY-MM-DD') as date,
        to_char(expires_at at time zone 'Asia/Seoul', 'YYYY-MM-DD') as expires
 from public.notices
@@ -43,6 +43,29 @@ def slug_for(row, taken):
     return s
 
 
+def images(slug, row):
+    """앱 공지에 올린 그림(image_url·image_url_en)을 그대로 내려받아 assets/img/notice/에 둔다 — 홈페이지 글도 앱과 같은 그림을 쓴다(12-22).
+    그림이 없는 글은 앱처럼 초록 무대(notice-hero.webp)를 쓴다. 돌려주는 값: {'ko': 경로|None, 'en': 경로|None}"""
+    import io
+    import urllib.request
+    from PIL import Image
+    out = {}
+    d = ROOT / 'assets/img/notice'
+    for lang, u in (('ko', row.get('image_url')), ('en', row.get('image_url_en') or row.get('image_url'))):
+        if not u:
+            out[lang] = None
+            continue
+        same = lang == 'en' and u == row.get('image_url')
+        name = f'{slug}{"" if lang == "ko" or same else "-en"}.webp'
+        if not same or not (d / name).exists() or lang == 'ko':
+            d.mkdir(parents=True, exist_ok=True)
+            data = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=60).read()
+            im = Image.open(io.BytesIO(data)).convert('RGB')
+            im.save(d / name, quality=90, method=6)
+        out[lang] = f'/assets/img/notice/{name}'
+    return out
+
+
 def main():
     if not APP.exists():
         sys.exit(f'앱 저장소가 없어요: {APP}')
@@ -58,6 +81,7 @@ def main():
         taken.add(slug)
         out.append({'id': row['id'], 'slug': slug, 'kind': row['kind'], 'date': row['date'], 'expires': row['expires'], 'pinned': row['pinned'],
                     'cta_url': row['cta_url'],
+                    'image': images(slug, row),
                     'ko': {'title': row['title_ko'], 'body': row['body_ko'], 'cta': row['cta_label_ko']},
                     'en': {'title': row['title_en'], 'body': row['body_en'], 'cta': row['cta_label_en']} if row['title_en'] else None})
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
