@@ -15,7 +15,7 @@ import guide_doc
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'src'
 SITE = 'https://poopiemate.com'
-ASSET_V = '185'  # css·js 캐시 갱신용 — 바꿀 때마다 올린다
+ASSET_V = '186'  # css·js 캐시 갱신용 — 바꿀 때마다 올린다
 
 # 한국어 페이지는 한국 스토어, 영어 페이지는 나라를 고정하지 않은 링크 (PC 브라우저는 나라 없는 App Store 링크를 미국 스토어로 연다)
 APPSTORE = {'ko': 'https://apps.apple.com/kr/app/%EC%9D%91%EA%B0%80%EB%A9%94%EC%9D%B4%ED%8A%B8/id6781981502', 'en': 'https://apps.apple.com/app/id6781981502'}
@@ -1405,7 +1405,9 @@ def notice_list(lang):
         summary, kind, tile = notice_meta(n, lang)
         pic = notice_pic(n, lang)
         if pic:  # 앱 공지에 올린 그림 그대로(12-22) — 홈페이지 글이 앱과 다른 그림을 쓰지 않는다
-            thumb = f'<span class="thumb"><img src="{pic}?v={ASSET_V}" alt="" loading="lazy" width="1440" height="720" style="object-position:50% 50%">{new_badge(n["date"])}</span>'
+            # 그림(2:1)을 자르지 않고 통째로 — 카드 바탕은 그림의 바탕색으로 이어서 상하좌우에 여백이 남는다
+            bg = '#%02x%02x%02x' % Image.open(ROOT / pic.lstrip('/')).convert('RGB').getpixel((6, 6))
+            thumb = f'<span class="thumb nt-pic" style="background:{bg}"><img src="{pic}?v={ASSET_V}" alt="" loading="lazy" width="1440" height="720">{new_badge(n["date"])}</span>'
         else:  # 그림 없는 글은 앱처럼 초록 무대
             thumb = f'<span class="thumb green"><img src="/assets/img/notice-hero.webp" alt="" loading="lazy" width="1038" height="510">{new_badge(n["date"])}</span>'
         cards += (f'<a class="post-card" href="{notice_path(n, lang)}">{thumb}<span class="cat">{kind}{"" if notice_live(n) else " · " + c["closed"]}</span>'
