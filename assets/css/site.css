@@ -1273,7 +1273,7 @@ b.mk { font-weight: 800; }
 .sb-rating { gap: 18px; margin-top: 34px; }
 .sb-rating a { min-width: 250px; padding: 26px 34px 24px; border-radius: 30px; background: #fff; box-shadow: 0 14px 34px rgba(25, 31, 40, .10), 0 0 0 1px rgba(25, 31, 40, .04); color: var(--fg); gap: 2px; transition: transform .3s cubic-bezier(.2, .7, .2, 1), box-shadow .3s ease; }
 .sb-rating a:hover { transform: translateY(-5px); box-shadow: 0 22px 44px rgba(25, 31, 40, .14), 0 0 0 1px rgba(25, 31, 40, .04); }
-.sb-rating i { position: static; transform: none; display: block; width: 190px; aspect-ratio: 900 / 190; padding: 0; border-radius: 0; background: url(/assets/img/art/stars.webp?v=180) center / contain no-repeat; box-shadow: none; font-size: 0; letter-spacing: 0; }
+.sb-rating i { position: static; transform: none; display: block; width: 190px; aspect-ratio: 900 / 190; padding: 0; border-radius: 0; background: url(/assets/img/art/stars.webp?v=182) center / contain no-repeat; box-shadow: none; font-size: 0; letter-spacing: 0; }
 .sb-rating b { margin-top: 8px; color: var(--fg); }
 .sb-rating b::after { color: var(--fg-3); opacity: 1; }
 .sb-rating span { color: var(--fg-2); opacity: 1; }
@@ -1353,5 +1353,12 @@ b.mk { font-weight: 800; }
   .sb-bub.b3::after, .sb-bub.b4::after { bottom: auto; top: -8px; border: 9px solid transparent; border-top: 0; border-bottom-color: inherit; }
 }
 /* 모바일 마지막 CTA — 제목, 그림, 그 아래 다운로드 버튼만. 체크 문구와 설명 줄은 PC에서만 */
-@media (max-width: 899px) { .sb-cta .cta-card { display: flex; flex-direction: column; align-items: center; height: auto; gap: 22px; } .sb-cta .cta-card .cta-text { order: 1; } .sb-cta .cta-card .ph-img { order: 2; width: 100%; margin: 0; } .sb-cta .cta-card .stores { order: 3; margin: 0; justify-content: center; } .sb-cta .cta-text > p, .sb-cta .sb-cta-pts { display: none; } }
+@media (max-width: 899px) { .sb-cta .cta-card { display: flex; flex-direction: column; align-items: center; height: auto; gap: 22px; } .sb-cta .cta-card .cta-text { order: 1; } .sb-cta .cta-card .ph-img { order: 2; width: 100%; margin: 0; } .sb-cta .cta-card .stores { order: 3; margin: 0; justify-content: center; } .sb-cta .sb-cta-pts { display: none; } }
 @media (max-width: 899px) { .sb-cta .cta-card .stores { gap: 10px; } }
+/* 모바일 첫 화면 알림 — 그림 폭 가득 크게. 그림 위쪽 밖에서 걸쳐 내려와 주인공 머리를 가리지 않는다 */
+@media (max-width: 599px) {
+  .sb-hero-visual .sb-hero-notis .ph-img.pic.art { overflow: visible; margin-top: calc(10cqw + 30px); }
+  .sb-hero-visual .sb-hero-notis .ph-img.pic.art > img:first-child { border-radius: inherit; }
+  .sb-hero-visual .sb-hero-notis .ph-img.pic.art .pic-noti { width: 94%; left: 3%; right: auto; top: calc(-10cqw - 8px); }
+  .sb-hero-visual .sb-hero-notis .ph-img.pic.art .pic-noti.n2 { top: calc(4.85cqw); }
+}
