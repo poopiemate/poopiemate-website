@@ -24,6 +24,7 @@ The website for **POOPIEMATE (응가메이트)** — your dog’s potty log, sha
 | Privacy · Terms · Support · Open-source licenses | `/privacy/` `/terms/` `/support/` `/licenses/` | `/en/…` |
 | Dog guides — list and 8 guides | `/guide/`, `/potty-interval/` and 7 more | `/en/guide/`, `/en/potty-interval/` … |
 | Store redirect | `/download/` (`?lang=en`) | |
+| Walk map picture — where a KakaoTalk walk card lands for people outside the family (`?t=` picture key; the picture is deleted after 7 days) | `/w/` | `/en/w/` |
 
 The site is static HTML on GitHub Pages with the custom domain `poopiemate.com`.
 
