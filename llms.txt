@@ -12,7 +12,7 @@
 <!-- ratings:ko -->
 - App Store(한국): 5점 만점에 4.8 (평가 19개)
 - Google Play: 5점 만점에 5.0 (평가 13개)
-- 기준일: 2026-12-15
+- 기준일: 2026-12-22
 <!-- /ratings:ko -->
 
 ## 주요 기능
@@ -134,7 +134,7 @@
 Full English site: https://poopiemate.com/en/
 
 <!-- ratings:en -->
-Ratings as of 2026-12-15: App Store (Korea) 4.8 out of 5 (19 ratings), Google Play 5.0 out of 5 (13 ratings).
+Ratings as of 2026-12-22: App Store (Korea) 4.8 out of 5 (19 ratings), Google Play 5.0 out of 5 (13 ratings).
 <!-- /ratings:en -->
 
 Notices and updates:
