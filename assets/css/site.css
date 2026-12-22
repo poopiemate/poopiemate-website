@@ -1273,7 +1273,7 @@ b.mk { font-weight: 800; }
 .sb-rating { gap: 18px; margin-top: 34px; }
 .sb-rating a { min-width: 250px; padding: 26px 34px 24px; border-radius: 30px; background: #fff; box-shadow: 0 14px 34px rgba(25, 31, 40, .10), 0 0 0 1px rgba(25, 31, 40, .04); color: var(--fg); gap: 2px; transition: transform .3s cubic-bezier(.2, .7, .2, 1), box-shadow .3s ease; }
 .sb-rating a:hover { transform: translateY(-5px); box-shadow: 0 22px 44px rgba(25, 31, 40, .14), 0 0 0 1px rgba(25, 31, 40, .04); }
-.sb-rating i { position: static; transform: none; display: block; width: 190px; aspect-ratio: 900 / 190; padding: 0; border-radius: 0; background: url(/assets/img/art/stars.webp?v=186) center / contain no-repeat; box-shadow: none; font-size: 0; letter-spacing: 0; }
+.sb-rating i { position: static; transform: none; display: block; width: 190px; aspect-ratio: 900 / 190; padding: 0; border-radius: 0; background: url(/assets/img/art/stars.webp?v=187) center / contain no-repeat; box-shadow: none; font-size: 0; letter-spacing: 0; }
 .sb-rating b { margin-top: 8px; color: var(--fg); }
 .sb-rating b::after { color: var(--fg-3); opacity: 1; }
 .sb-rating span { color: var(--fg-2); opacity: 1; }
@@ -1370,3 +1370,14 @@ html[lang="en"] .sb-fail.over h3 { white-space: nowrap; }
 @media (max-width: 379px) { html[lang="en"] .sb-fail.over h3::before { display: none; } }
 .notice-hero.pic { border-radius: 22px; }
 .post-card .thumb.nt-pic img { object-fit: contain; object-position: 50% 50%; }
+/* 모바일: 히어로 스토어 버튼은 가로로 나란히, 실패 카드 이름표는 한 줄 */
+@media (max-width: 599px) {
+  .sb-hero .stores { flex-wrap: nowrap; gap: 8px; }
+  .sb-hero .stores .store { flex: 1 1 0; min-width: 0; justify-content: center; height: 50px; padding: 0 8px; gap: 7px; border-radius: 15px; }
+  .sb-hero .stores .store svg { width: 20px; height: 22px; }
+  .sb-hero .stores .store small { font-size: 10px; white-space: nowrap; }
+  .sb-hero .stores .store b { font-size: clamp(14px, 4.2vw, 17px); white-space: nowrap; }
+  .sb-fail.over h3 { white-space: nowrap; gap: 4px; padding-left: 2px; padding-right: 2px; font-size: clamp(10.5px, 3.2vw, 12.5px); }
+  .sb-fail.over h3::before { width: 15px; height: 15px; }
+}
+@media (max-width: 345px) { .sb-fail.over h3::before { display: none; } .sb-fail.over h3 { font-size: 10.5px; } }
