@@ -1273,7 +1273,7 @@ b.mk { font-weight: 800; }
 .sb-rating { gap: 18px; margin-top: 34px; }
 .sb-rating a { min-width: 250px; padding: 26px 34px 24px; border-radius: 30px; background: #fff; box-shadow: 0 14px 34px rgba(25, 31, 40, .10), 0 0 0 1px rgba(25, 31, 40, .04); color: var(--fg); gap: 2px; transition: transform .3s cubic-bezier(.2, .7, .2, 1), box-shadow .3s ease; }
 .sb-rating a:hover { transform: translateY(-5px); box-shadow: 0 22px 44px rgba(25, 31, 40, .14), 0 0 0 1px rgba(25, 31, 40, .04); }
-.sb-rating i { position: static; transform: none; display: block; width: 190px; aspect-ratio: 900 / 190; padding: 0; border-radius: 0; background: url(/assets/img/art/stars.webp?v=182) center / contain no-repeat; box-shadow: none; font-size: 0; letter-spacing: 0; }
+.sb-rating i { position: static; transform: none; display: block; width: 190px; aspect-ratio: 900 / 190; padding: 0; border-radius: 0; background: url(/assets/img/art/stars.webp?v=183) center / contain no-repeat; box-shadow: none; font-size: 0; letter-spacing: 0; }
 .sb-rating b { margin-top: 8px; color: var(--fg); }
 .sb-rating b::after { color: var(--fg-3); opacity: 1; }
 .sb-rating span { color: var(--fg-2); opacity: 1; }
@@ -1362,3 +1362,8 @@ b.mk { font-weight: 800; }
   .sb-hero-visual .sb-hero-notis .ph-img.pic.art .pic-noti { width: 94%; left: 3%; right: auto; top: calc(-10cqw - 8px); }
   .sb-hero-visual .sb-hero-notis .ph-img.pic.art .pic-noti.n2 { top: calc(4.85cqw); }
 }
+/* 영어 「So this doesn't happen」 라벨 — 문구가 길어 어떤 카드만 두 줄이 되던 것: 넓은 화면은 한 줄, 좁은 화면은 모두 두 줄 높이로 맞춘다 */
+html[lang="en"] .sb-fail.over h3 { margin-left: 10px; margin-right: 10px; padding-left: 8px; padding-right: 8px; gap: 6px; font-size: clamp(12.5px, 1.1vw, 15px); letter-spacing: -0.02em; text-wrap: balance; text-align: center; }
+@media (min-width: 1100px) { html[lang="en"] .sb-fail.over h3 { white-space: nowrap; } }
+@media (max-width: 1099px) { html[lang="en"] .sb-fail.over h3 { min-height: calc(2.6em + 22px); } }
+@media (max-width: 599px) { html[lang="en"] .sb-fail.over h3 { margin-left: 8px; margin-right: 8px; padding: 8px 4px; font-size: 12px; min-height: calc(2.6em + 16px); } }
