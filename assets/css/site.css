@@ -1273,7 +1273,7 @@ b.mk { font-weight: 800; }
 .sb-rating { gap: 18px; margin-top: 34px; }
 .sb-rating a { min-width: 250px; padding: 26px 34px 24px; border-radius: 30px; background: #fff; box-shadow: 0 14px 34px rgba(25, 31, 40, .10), 0 0 0 1px rgba(25, 31, 40, .04); color: var(--fg); gap: 2px; transition: transform .3s cubic-bezier(.2, .7, .2, 1), box-shadow .3s ease; }
 .sb-rating a:hover { transform: translateY(-5px); box-shadow: 0 22px 44px rgba(25, 31, 40, .14), 0 0 0 1px rgba(25, 31, 40, .04); }
-.sb-rating i { position: static; transform: none; display: block; width: 190px; aspect-ratio: 900 / 190; padding: 0; border-radius: 0; background: url(/assets/img/art/stars.webp?v=175) center / contain no-repeat; box-shadow: none; font-size: 0; letter-spacing: 0; }
+.sb-rating i { position: static; transform: none; display: block; width: 190px; aspect-ratio: 900 / 190; padding: 0; border-radius: 0; background: url(/assets/img/art/stars.webp?v=180) center / contain no-repeat; box-shadow: none; font-size: 0; letter-spacing: 0; }
 .sb-rating b { margin-top: 8px; color: var(--fg); }
 .sb-rating b::after { color: var(--fg-3); opacity: 1; }
 .sb-rating span { color: var(--fg-2); opacity: 1; }
@@ -1341,3 +1341,17 @@ b.mk { font-weight: 800; }
 .sb-rating span svg:not([viewBox="0 0 27 30"]) { width: 19px; height: 19px; margin-top: -2px; color: var(--fg); fill: currentColor; }
 .sb-rating span svg.ic-android { width: 22px; height: 22px; margin-top: -3px; }
 @media (max-width: 599px) { .sb-rating span { display: block; text-align: center; font-size: 14px; line-height: 1.35; } .sb-rating span svg { display: inline-block; vertical-align: -3px; margin: 0 5px 0 0 !important; } }
+/* 모바일 첫 화면 그림 — 왼쪽 보호자와 흑구, 주인공 신발까지 잘리지 않게 거의 정사각으로 */
+@media (max-width: 599px) { .sb-hero-visual .ph-img { aspect-ratio: 24 / 25 !important; } .sb-hero-visual .ph-img.pic.art > img:first-child { object-position: 9% center; } .sb-hero-visual .ph-img.pic.art .pic-noti { width: 56%; left: 3.5%; top: 3.5%; } }
+/* 모바일 단톡방 — 말풍선이 카드 모서리에 걸치지 않게 위 둘·아래 둘로 카드 밖에. 아래 말풍선은 꼬리가 카드를 향해 위로 */
+@media (max-width: 699px) {
+  .sb-bub-stage { padding: 66px 0 68px; }
+  .sb-bub-stage .sb-chat { width: min(86%, 340px); }
+  .sb-bub.b1 { left: 5%; top: 6px; } .sb-bub.b2 { right: 6%; top: 12px; }
+  .sb-bub.b3 { right: 5%; top: auto; bottom: 8px; } .sb-bub.b4 { left: 6%; top: auto; bottom: 12px; }
+  .sb-bub.b2::after, .sb-bub.b3::after { left: auto; right: 22px; }
+  .sb-bub.b3::after, .sb-bub.b4::after { bottom: auto; top: -8px; border: 9px solid transparent; border-top: 0; border-bottom-color: inherit; }
+}
+/* 모바일 마지막 CTA — 제목, 그림, 그 아래 다운로드 버튼만. 체크 문구와 설명 줄은 PC에서만 */
+@media (max-width: 899px) { .sb-cta .cta-card { display: flex; flex-direction: column; align-items: center; height: auto; gap: 22px; } .sb-cta .cta-card .cta-text { order: 1; } .sb-cta .cta-card .ph-img { order: 2; width: 100%; margin: 0; } .sb-cta .cta-card .stores { order: 3; margin: 0; justify-content: center; } .sb-cta .cta-text > p, .sb-cta .sb-cta-pts { display: none; } }
+@media (max-width: 899px) { .sb-cta .cta-card .stores { gap: 10px; } }
