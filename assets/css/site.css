@@ -1273,7 +1273,7 @@ b.mk { font-weight: 800; }
 .sb-rating { gap: 18px; margin-top: 34px; }
 .sb-rating a { min-width: 250px; padding: 26px 34px 24px; border-radius: 30px; background: #fff; box-shadow: 0 14px 34px rgba(25, 31, 40, .10), 0 0 0 1px rgba(25, 31, 40, .04); color: var(--fg); gap: 2px; transition: transform .3s cubic-bezier(.2, .7, .2, 1), box-shadow .3s ease; }
 .sb-rating a:hover { transform: translateY(-5px); box-shadow: 0 22px 44px rgba(25, 31, 40, .14), 0 0 0 1px rgba(25, 31, 40, .04); }
-.sb-rating i { position: static; transform: none; display: block; width: 190px; aspect-ratio: 900 / 190; padding: 0; border-radius: 0; background: url(/assets/img/art/stars.webp?v=189) center / contain no-repeat; box-shadow: none; font-size: 0; letter-spacing: 0; }
+.sb-rating i { position: static; transform: none; display: block; width: 190px; aspect-ratio: 900 / 190; padding: 0; border-radius: 0; background: url(/assets/img/art/stars.webp?v=190) center / contain no-repeat; box-shadow: none; font-size: 0; letter-spacing: 0; }
 .sb-rating b { margin-top: 8px; color: var(--fg); }
 .sb-rating b::after { color: var(--fg-3); opacity: 1; }
 .sb-rating span { color: var(--fg-2); opacity: 1; }
@@ -1388,3 +1388,4 @@ html[lang="en"] .sb-fail.over h3 { white-space: nowrap; }
   .sb-feats2 > * { flex: 0 0 80%; min-width: 0; scroll-snap-align: start; }
 }
 @media (max-width: 699px) { .sb-feats2 .ph-img.pic.row { width: 100%; height: auto; aspect-ratio: auto !important; align-self: center; gap: 8px; } .sb-feats2 .fcard .ph-img { max-width: 100%; min-width: 0; } }
+@media (max-width: 699px) { .sb-feats2 { align-items: flex-start; } .sb-feats2 > * { flex-basis: 88%; } }
