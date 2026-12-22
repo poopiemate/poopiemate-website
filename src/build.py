@@ -1,3 +1,4 @@
+import json
 """응가메이트 웹사이트 빌드 — 한국어(/)·영어(/en/) 페이지를 같은 틀로 만든다.
 
 python3 src/build.py          # 페이지 HTML + sitemap.xml
@@ -1797,10 +1798,14 @@ WALK_SHARE_BUCKET_URL = 'https://mjdgzdurhzickxombuuh.supabase.co/storage/v1/obj
 WALK_SHARE = {
     'ko': {'path': '/w/', 'title': '똥책지도 — 응가메이트', 'desc': '카카오톡으로 받은 강아지 산책 그림이에요. 응가메이트로 걸은 길과 응가·쉬 자리를 한 장에 남겨 보세요.',
            'h': '강아지와 걸은 길,<br>똥책지도', 'lead': '카카오톡으로 받은 산책 그림이에요.', 'alt': '걸은 길을 그린 산책 그림',
-           'none_h': '지금은 볼 수 없는 그림이에요', 'none': '똥책지도 그림은 보낸 뒤 7일 동안만 볼 수 있어요.', 'get': '응가메이트 받기'},
+           'none_h': '지금은 볼 수 없는 그림이에요', 'none': '똥책지도 그림은 보낸 뒤 7일 동안만 볼 수 있어요.', 'get': '응가메이트 받기',
+           'contract': {'title': '똥책 재계약서 — 응가메이트', 'h': '강아지가 써 준<br>똥책 재계약서', 'lead': '카카오톡으로 받은 똥책 재계약서예요.', 'alt': '강아지와 보호자의 똥책 재계약서',
+                        'none': '똥책 재계약서 그림은 보낸 뒤 7일 동안만 볼 수 있어요.'}},
     'en': {'path': '/en/w/', 'title': 'Walk map — POOPIEMATE', 'desc': 'A dog walk picture shared from POOPIEMATE. Get the app to keep your own walks, with every poop and pee stop, on one map.',
            'h': 'A walk with the dog,<br>drawn on a map', 'lead': 'A walk picture shared on KakaoTalk.', 'alt': 'A picture of the route walked',
-           'none_h': 'This picture can’t be viewed any more', 'none': 'Walk map pictures stay up for 7 days after they are sent.', 'get': 'Get POOPIEMATE'},
+           'none_h': 'This picture can’t be viewed any more', 'none': 'Walk map pictures stay up for 7 days after they are sent.', 'get': 'Get POOPIEMATE',
+           'contract': {'title': 'Walk contract renewal — POOPIEMATE', 'h': 'A walk contract,<br>signed by the dog', 'lead': 'A walk contract renewal shared on KakaoTalk.', 'alt': 'A walk contract between a dog and their human',
+                        'none': 'Contract pictures stay up for 7 days after they are sent.'}},
 }
 
 
@@ -1808,11 +1813,11 @@ def walk_share(lang):
     t = WALK_SHARE[lang]
     body = f"""
 <section class="ws"><div class="wrap ws-in">
-<h1 class="h1">{t['h']}</h1>
+<h1 class="h1" data-ws-h>{t['h']}</h1>
 <p class="lead" data-ws-lead>{t['lead']}</p>
 <figure class="ws-frame" data-ws-frame><img data-ws-img alt="{escape(t['alt'])}" width="1080" height="1920" decoding="async" hidden></figure>
 <div class="ws-none" data-ws-none hidden><img src="/assets/img/mascot/scratch.webp?v={ASSET_V}" alt="" width="132" height="132">
-<p class="ws-none-h">{t['none_h']}</p><p>{t['none']}</p></div>
+<p class="ws-none-h">{t['none_h']}</p><p data-ws-none-p>{t['none']}</p></div>
 <a class="btn-block ws-get" href="/download/?lang={lang}" data-ws-get>{t['get']}</a>
 </div></section>
 <script>
@@ -1821,6 +1826,12 @@ def walk_share(lang):
   var m = /[?&]t=([0-9a-f]{{64}})(?:&|$)/.exec(location.search);
   var frame = document.querySelector('[data-ws-frame]'), img = document.querySelector('[data-ws-img]');
   var none = document.querySelector('[data-ws-none]'), lead = document.querySelector('[data-ws-lead]');
+  // k=c — 똥책 재계약서(12-22). 같은 페이지가 제목 · 문구만 바꿔 보여 준다(글은 여기 적어 둔 것만, 주소의 글자는 쓰지 않는다)
+  var contract = /[?&]k=c(?:&|$)/.test(location.search), kind = contract ? 'contract' : 'walk', C = {json.dumps(t['contract'], ensure_ascii=False)};
+  if (contract) {{
+    document.title = C.title; img.alt = C.alt; lead.textContent = C.lead;
+    document.querySelector('[data-ws-h]').innerHTML = C.h; document.querySelector('[data-ws-none-p]').textContent = C.none;
+  }}
   var ua = navigator.userAgent || '', state = 'gone', sent = false;
   var platform = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'ios' : (/Android/i.test(ua) ? 'android' : 'other');
   function beacon(event, props) {{
@@ -1835,7 +1846,7 @@ def walk_share(lang):
     state = next;
     if (sent) return;
     sent = true;
-    beacon('walk_share_page_viewed', {{ state: next }});
+    beacon('walk_share_page_viewed', {{ state: next, kind: kind }});
   }}
   function gone() {{
     frame.hidden = true; lead.hidden = true; none.hidden = false;
@@ -1844,9 +1855,9 @@ def walk_share(lang):
   // 언어를 바꿔도 같은 그림이 보이게 — 언어 링크(머리 · 메뉴 · 바닥)에 그림의 값을 잇는다. 바닥은 이 스크립트 뒤에 있어 문서를 다 읽은 뒤에
   document.addEventListener('DOMContentLoaded', function () {{
     var langs = document.querySelectorAll('a[hreflang]');
-    for (var i = 0; m && i < langs.length; i++) if (langs[i].getAttribute('href').slice(-3) === '/w/') langs[i].href = langs[i].getAttribute('href') + '?t=' + m[1];
+    for (var i = 0; m && i < langs.length; i++) if (langs[i].getAttribute('href').slice(-3) === '/w/') langs[i].href = langs[i].getAttribute('href') + '?t=' + m[1] + (contract ? '&k=c' : '');
   }});
-  document.querySelector('[data-ws-get]').addEventListener('click', function () {{ beacon('walk_share_page_get_clicked', {{ state: state }}); }});
+  document.querySelector('[data-ws-get]').addEventListener('click', function () {{ beacon('walk_share_page_get_clicked', {{ state: state, kind: kind }}); }});
   if (!m) return gone();
   var u = m[1].slice(0, 32), token = m[1].slice(32);
   var folder = u.slice(0, 8) + '-' + u.slice(8, 12) + '-' + u.slice(12, 16) + '-' + u.slice(16, 20) + '-' + u.slice(20);
