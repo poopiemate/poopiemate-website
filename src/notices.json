@@ -136,28 +136,5 @@
    "body": "📲 Don't see the new features? Fully close and reopen the app twice: the first time downloads the update, the second applies it.\n\n\"Did you feed her breakfast?\" \"What about dinner?\" No more asking. Here's everything new.\n\n- Yum logs\nThe log sheet has a fourth tile, Yum. Log meals as Little, Usual or More, plus treats, drinks and medicine. Fix a wrong log from its detail.\n\n- Tummy gauge\nSee on Home how full your dog is. It fills after a meal and goes down slowly until the next mealtime, a little faster on days with lots of poops, pees and walks. Eat too much and it says \"So full I might pop\".\n\n- No double breakfasts\nTry to log a meal that's already logged and we first show who fed the dog and when. Meals and treats from family show up right away.\n\n- Poop and pee gauges fill with food\nEating a lot since the last poop makes the poop gauge fill faster, and lots of water does the same for the pee gauge (up to +30%). When it climbs, it's walk time.\n\n- Skip a meal\nToo many treats today? Turn on \"Skip this meal\" and pick a reason (Had treats, Fasting for the vet, or your own). That meal won't fill the gauge and no meal reminder goes out.\n\n- Meal and medicine reminders\nIf nothing is logged 30 minutes after a mealtime, we remind you. Daily, weekly or monthly meds are reminded on the day at dose time. For once-a-month meds like NexGard, pick a day from 1 to 31 (31 = last day). There's also a \"Tummy gauge 0%\" alert when the tummy empties before the next mealtime. Mealtime and Tummy 0% alerts start off, so turn them on in My › Notification Settings › Yum.\n\n- Look back the next day\nYum logs show as yellow dots in Records. Diarrhea in the morning? Open yesterday and see who gave what, and how much.\n\n- Ask family to feed\nAsk now has a Feeding option. The request is done once someone logs a meal.\n\n- Dog guides\nPOOPIEMATE's dog articles are now in the app. Find them in My › Guides and share them with friends.\n\n- Notification settings\nNotifications are split into tabs: Routine, Yum, Care and Other.\n\nGet started: set meals a day, mealtimes and medicines in My › Dog info › Yum.",
    "cta": null
   }
- },
- {
-  "id": "89f97963-314f-410a-9a9d-565fe862e7f4",
-  "slug": "interview",
-  "kind": "notice",
-  "date": "2026-10-05",
-  "expires": null,
-  "pinned": true,
-  "cta_url": "https://poopiemate.com/interview/?src=notice",
-  "image": {
-   "ko": null,
-   "en": null
-  },
-  "ko": {
-   "title": "3분 설문에 답하고 커피 받아가세요",
-   "body": "안녕하세요, 응가메이트 팀이에요 ☺️\n매일 강아지의 응가·쉬·산책을 기록해 주셔서 정말 고마워요.\n\n더 쓰기 편한 응가메이트를 만들고 싶어서, 어떻게 쓰고 계신지 여쭤보려고 해요 💚\n\n• 자주 쓰는 기능은 무엇인지\n• 왜 쓰시는지\n• 있으면 좋겠는 기능은 무엇인지\n\n객관식이라 3분이면 끝나요. 앱에 7일 이상 기록해 주신 분께 투썸플레이스 아메리카노 기프티콘을 1~2일 안에 보내드려요.",
-   "cta": "3분 설문 답하기"
-  },
-  "en": {
-   "title": "A Starbucks coffee for 3 minutes of your time",
-   "body": "Hi from the POOPIEMATE team.\nThank you for logging your dog's poops, pees and walks every day.\n\nWe want to make POOPIEMATE easier to use, so we'd love to know how you use it 💚\n\n• Which features you use\n• Why you use it\n• What you'd like us to add\n\nIt's multiple choice and takes about 3 minutes. If you've logged on 7 or more days in the app, a Starbucks e-gift card arrives within a day or two.",
-   "cta": "Take the 3-minute survey"
-  }
  }
 ]

@@ -94,8 +94,6 @@ SCENES = {
     'story-developer-to-solo-builder': ('sky', [photo('solo-app-ko', 820, 130, 240, -5), photo('solo-trip-dog-sofa', 1030, 140, 240, 6)]),
     # ── 공지 · 인터뷰
     'notice': ('lilac', [lay('광장/게시판.png', 1080, 290, b=56, z=1), dog('귀쫑긋', 820, 320, b=34), emo('megaphone', 1150, 84, 440, r=12)]),
-    'notice-interview': ('lilac', [dog('mic', 980, 340, b=40)]),
-    'interview': ('mint', [lay('건물/카페.png', 1100, 300, b=56, z=1), dog('mic', 840, 320, b=34)]),
     # ── 이용 안내
     'privacy': ('stone', [lay('건물/우리집.png', 1080, 290, b=56, z=1), dog('앉아있기', 830, 290, b=34)]),
     'terms': ('stone', [lay('광장/게시판.png', 1090, 260, b=56, z=1), dog('애교', 850, 310, b=34)]),

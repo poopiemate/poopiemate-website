@@ -6,9 +6,8 @@
 그다음 커밋·푸시하면 GitHub Pages에 올라간다.
 
 - 앱 저장소(../poopiemate)의 Supabase CLI 연결(--linked)로 읽는다. 쓰기는 하지 않는다.
-- 게시된 글만 가져온다(published_at이 지난 것). 출시일까지 묶어 둔 글(2999년)은 나오지 않는다.
+- 앱에 지금 보이는 글만 가져온다(published_at이 지났고 expires_at 전). 출시일까지 묶어 둔 글(2999년)은 나오지 않는다.
 - 글 주소(slug)는 한 번 정하면 바뀌지 않는다(앱 글 id로 기억). 업데이트 소식은 제목의 버전으로 update-2-4-2, 버전이 없으면 update-올린 날, 다른 공지는 notice-올린 날.
-- 설문 공지는 예전 주소 /notice/interview/를 그대로 쓴다.
 """
 import json
 import re
@@ -25,18 +24,15 @@ select id, kind, title_ko, body_ko, title_en, body_en, cta_label_ko, cta_label_e
        to_char(published_at at time zone 'Asia/Seoul', 'YYYY-MM-DD') as date,
        to_char(expires_at at time zone 'Asia/Seoul', 'YYYY-MM-DD') as expires
 from public.notices
-where published_at <= now()
+where published_at <= now() and (expires_at is null or expires_at > now())
 order by published_at desc
 """
 
 
 def slug_for(row, taken):
-    if row['cta_url'] and '/interview' in row['cta_url']:
-        base = 'interview'
-    else:
-        m = re.search(r'(\d+\.\d+(?:\.\d+)?)', row['title_ko'] or '')
-        kind = 'update' if row['kind'] == 'newsletter' else 'notice'
-        base = f'{kind}-{m.group(1).replace(".", "-")}' if m and kind == 'update' else f'{kind}-{row["date"]}'
+    m = re.search(r'(\d+\.\d+(?:\.\d+)?)', row['title_ko'] or '')
+    kind = 'update' if row['kind'] == 'newsletter' else 'notice'
+    base = f'{kind}-{m.group(1).replace(".", "-")}' if m and kind == 'update' else f'{kind}-{row["date"]}'
     s, i = base, 2
     while s in taken:
         s, i = f'{base}-{i}', i + 1

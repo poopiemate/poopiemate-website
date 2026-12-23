@@ -89,7 +89,6 @@ PATHS = {
     'home': ('/', '/en/'), 'how': ('/how-it-works/', '/en/how-it-works/'), 'story': ('/story/', '/en/story/'),
     'why': ('/story/why-i-built-poopiemate/', '/en/story/why-i-built-poopiemate/'),
     'solo': ('/story/developer-to-solo-builder/', '/en/story/developer-to-solo-builder/'), 'guide': ('/guide/', '/en/guide/'), 'notice': ('/notice/', '/en/notice/'),
-    'interview_notice': ('/notice/interview/', '/en/notice/interview/'),
     'privacy': ('/privacy/', '/en/privacy/'), 'terms': ('/terms/', '/en/terms/'), 'location': ('/location-terms/', '/en/location-terms/'), 'support': ('/support/', '/en/support/'), 'licenses': ('/licenses/', '/en/licenses/'),
 }
 
@@ -208,7 +207,7 @@ OG_CHIP = {'ko': {'poop': '강아지 가이드', 'walk': '강아지 가이드', 
 # 「응가메이트」 칩은 바로 위 로고와 겹쳐서 — 페이지 성격으로
 OG_CHIP_SLUG = {s: {'ko': '이용 안내', 'en': 'Policies'} for s in ('privacy', 'terms', 'location-terms', 'licenses')}
 OG_CHIP_SLUG.update({'support': {'ko': '고객 지원', 'en': 'Support'}, 'how-it-works': {'ko': '이렇게 써요', 'en': 'How it works'},
-                     'interview': {'ko': '5분 설문', 'en': '5-minute survey'}, 'invite': {'ko': '가족 초대', 'en': 'Family invite'}, 'invite-friend': {'ko': '친구 초대', 'en': 'Friend invite'}, 'w': {'ko': '똥책지도', 'en': 'Walk map'}, '404': {'ko': '길을 잃었어요', 'en': 'Lost'}})
+                     'invite': {'ko': '가족 초대', 'en': 'Family invite'}, 'invite-friend': {'ko': '친구 초대', 'en': 'Friend invite'}, 'w': {'ko': '똥책지도', 'en': 'Walk map'}, '404': {'ko': '길을 잃었어요', 'en': 'Lost'}})
 # 응댕이 포즈 — 승인된 9개 중에서 (~/Desktop/응가메이트/홈페이지_v3_레이어/응댕이/포즈/)
 OG_POSE = {'poop': '응가중', 'walk': '안녕', 'tool': '응가중', 'story': '배보여주기', 'notice': '귀쫑긋', 'brand': '안녕', 'plain': '앉아있기'}
 OG_POSE_SLUG = {  # 가이드 글 머리 포즈 — OG 장면(src/og_scenes.py)과 같은 포즈. 2026-10-30에 만든 주제별 포즈(src/art/poses-new) 포함
@@ -221,7 +220,7 @@ OG_POSE_SLUG = {  # 가이드 글 머리 포즈 — OG 장면(src/og_scenes.py)�
     'jindo-outdoor-potty-why': 'stubborn', 'large-dog-outdoor-potty-why': 'bigwalk',
     'cruelty-free-korean-brands': 'picket', 'heartworm-treatment-shortage': 'meds',
     'winter-paw-pad-deicer': 'coat', 'winter-dog-water-urine': 'bowl', 'winter-dog-ticks': 'magnify', 'dog-tooth-brushing': '애교', 'dogs-and-snow': 'blanket', 'double-coat-winter-shedding': '배보여주기', 'winter-dog-constipation': '응가전', 'heartworm-prevention-winter': 'meds', 'dog-christmas-gift': 'trophy', 'dog-scarf-warmth': 'coat', 'dog-favorite-potty-spots': 'leaves', 'korean-winter-foods-for-dogs': 'bowl', 'holiday-toxic-foods': 'tummy', 'winter-nose-color': 'magnify', 'mixed-dog-day': 'family', 'shelter-dog-day': 'door',
-    'guide': '안녕', 'notice': '귀쫑긋', 'interview': 'mic', 'support': 'letter', 'how-it-works': 'phone', 'invite': 'letter', 'invite-friend': '안녕', 'w': 'leash', '404': '긁기',
+    'guide': '안녕', 'notice': '귀쫑긋', 'support': 'letter', 'how-it-works': 'phone', 'invite': 'letter', 'invite-friend': '안녕', 'w': 'leash', '404': '긁기',
 }
 
 
@@ -1843,13 +1842,12 @@ def guide_feed(lang, order):
     (out / 'guides_upsert.sql').write_text(guide_doc.guides_upsert_sql(list(APP_GUIDE_ROWS.values())), encoding='utf-8')
 
 
-# ═════════════════════════════════════════════════════════ 인터뷰 신청 (폼·스크립트는 그대로, 겉모양만)
-def interview(lang, kind='interview'):
-    """인터뷰 신청 — 한국어는 /interview/, 영어는 /en/interview/ (폼·전송 스크립트는 옛 페이지 그대로, 겉모양만 사이트 디자인).
-    kind='churn': 쉬고 있는 사용자 1분 설문(/churn/, 한국어만) — 푸시로만 들어온다"""
-    ko = lang == 'ko'
-    churn = kind == 'churn'
-    s = (SRC / ('legacy/churn.html' if churn else f'legacy/interview{"" if ko else "-en"}.html')).read_text(encoding='utf-8')
+# ═════════════════════════════════════════════════════════ 쉬고 있는 사용자 1분 설문 (폼·스크립트는 그대로, 겉모양만)
+def churn_survey():
+    """쉬고 있는 사용자 1분 설문(/churn/, 한국어만) — 푸시로만 들어온다.
+    유저 인터뷰 설문(/interview/)은 12-23에 끝냈다 — 옛 주소는 MOVED가 공지사항으로 넘긴다"""
+    lang = 'ko'
+    s = (SRC / 'legacy/churn.html').read_text(encoding='utf-8')
     s = re.sub(r'\n\s*@font-face \{ font-family:"NanumSquareNeo";[^}]*\}', '', s)
     # 옛 헤더·푸터 규칙은 새 헤더·푸터와 겹치지 않게 본문(main)에만
     s = re.sub(r'header, main, footer \{', 'main.iv {', s, count=1)
@@ -1862,17 +1860,14 @@ def interview(lang, kind='interview'):
     s = s.replace('font-family: "NanumSquareNeo", -apple-system', 'font-family: "Pretendard Variable", Pretendard, -apple-system', 1)
     s = s.replace('  <link rel="icon" type="image/png" href="https://poopiemate.com/assets/favicon.png">\n', '')
     s = s.replace('  <link rel="apple-touch-icon" href="https://poopiemate.com/assets/favicon.png">\n', '')
-    path = '/churn/' if churn else '/interview/' if ko else '/en/interview/'
-    alt = ('/churn/', '/churn/') if churn else ('/interview/', '/en/interview/')
-    og = ('응가메이트', '응가메이트 1분 설문', '응가메이트를 쉬고 계신 이유를 1분만 들려주세요. 답하면 투썸플레이스 아메리카노를 드려요.') if churn else \
-         ('응가메이트', '응가메이트 5분 설문', '어떻게 쓰고 계신지 15문항, 5분이면 돼요. 7일 이상 기록하셨다면 투썸플레이스 아메리카노를 드려요.') if ko else \
-         ('POOPIEMATE', 'POOPIEMATE 5-minute survey', 'Tell us how you use POOPIEMATE in 15 questions, about 5 minutes. If you’ve logged on 7 or more days, a Starbucks coffee is on us.')
+    path = '/churn/'
+    alt = ('/churn/', '/churn/')
+    og = ('응가메이트', '응가메이트 1분 설문', '응가메이트를 쉬고 계신 이유를 1분만 들려주세요. 답하면 투썸플레이스 아메리카노를 드려요.')
     head_add = (PRETENDARD + '\n<link rel="stylesheet" href="/assets/css/site.css?v=' + ASSET_V + '">\n'
                 '<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">\n'
                 f'<meta property="og:type" content="website">\n<meta property="og:site_name" content="{og[0]}">\n<meta property="og:title" content="{og[1]}">\n'
                 f'<meta property="og:description" content="{og[2]}">\n<meta property="og:url" content="{SITE}{path}">\n'
                 f'<meta property="og:image" content="{SITE}{og_image_for(path, lang, og[1], f"<h1>{og[1]}</h1>", "plain")}">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="robots" content="noindex, follow">\n'
-                + ('' if churn else f'<link rel="alternate" hreflang="ko" href="{SITE}/interview/">\n<link rel="alternate" hreflang="en" href="{SITE}/en/interview/">\n')
                 + '<style>:root{--pink-dark:#A2479A}</style>\n' + POSTHOG)
     s = s.replace('</head>', head_add + '</head>', 1)
     s = re.sub(r'<header>.*?</header>', header(lang, 'notice', *alt), s, count=1, flags=re.S)
@@ -2312,6 +2307,8 @@ def app_links():
 MOVED = {'/story/why-we-built/': url('why', 'ko'), '/en/story/why-we-built/': url('why', 'en'),
          '/dog-walk-schedule-sharing/': '/dual-income-dog-walk-schedule/',  # 산책 당번 가이드는 맞벌이 산책 가이드에 합쳤다
          '/how-it-works/': '/', '/en/how-it-works/': '/en/',
+         # 유저 인터뷰 설문은 12-23에 끝냈다 — 앱 · 공유 글에 남은 옛 주소는 공지사항으로
+         '/interview/': '/notice/', '/en/interview/': '/en/notice/', '/notice/interview/': '/notice/', '/en/notice/interview/': '/en/notice/',
          '/story/developer-to-solo-builder/': '/story/why-i-built-poopiemate/', '/en/story/developer-to-solo-builder/': '/en/story/why-i-built-poopiemate/'}  # 이렇게 써요 페이지는 없앴다(12-15) — 홈의 3단계·기능이 대신한다
 
 
@@ -2455,9 +2452,7 @@ def sitemap():
         for loc in (ko, en):
             rows.append(f'''  <url><loc>{SITE}{loc}</loc><lastmod>{page_modified(loc)}</lastmod><priority>{pr}</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="{SITE}{ko}"/><xhtml:link rel="alternate" hreflang="en" href="{SITE}{en}"/><xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{ko}"/></url>''')
-    for n in NOTICES:  # 공지 글 — 설문 공지는 PATHS(interview_notice)로 이미 들어 있다
-        if n['slug'] == 'interview':
-            continue
+    for n in NOTICES:  # 공지 글
         ko, en = notice_path(n, 'ko'), notice_path(n, 'en')
         if not n['en']:
             rows.append(f'  <url><loc>{SITE}{ko}</loc><lastmod>{page_modified(ko)}</lastmod><priority>0.5</priority></url>')
@@ -2487,7 +2482,7 @@ if __name__ == '__main__':
     guides()
     write('/poop-condition-guide/', tools.poop_tool(page, faq_block, faq_ld, cta_band, ASSET_V))
     write('/walk-safety-index/', tools.walk_tool(page, faq_block, faq_ld, cta_band, ASSET_V))
-    guide_list('ko'); guide_list('en'); interview('ko'); interview('en'); interview('ko', 'churn'); download(); invite('ko'); invite('en'); invite_friend('ko'); invite_friend('en'); walk_share('ko'); walk_share('en'); app_links(); moved(); not_found(); sitemap(); rss('ko'); rss('en'); llms()
+    guide_list('ko'); guide_list('en'); churn_survey(); download(); invite('ko'); invite('en'); invite_friend('ko'); invite_friend('en'); walk_share('ko'); walk_share('en'); app_links(); moved(); not_found(); sitemap(); rss('ko'); rss('en'); llms()
     (ROOT / '.cache/og').mkdir(parents=True, exist_ok=True)
     (ROOT / '.cache/og/pages.json').write_text(json.dumps(OG_PAGES, ensure_ascii=False, indent=1), encoding='utf-8')
     print('built', len(OG_PAGES), 'og pages')

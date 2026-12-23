@@ -54,7 +54,6 @@
 - [2.3 업데이트 — 메달·출석체크·직접 기록](https://poopiemate.com/notice/update-2-3/): 새로 생긴 것: 메달 · 출석체크 이벤트 · 직접 기록 (우리 집 돌봄) · 토핑 관리 · 혼자 키운다면 응댕이를 가족으로 (2026-11-24)
 - [2.2.0 업데이트 — 홈 화면 위젯](https://poopiemate.com/notice/update-2-2-0/): 새로 생긴 것: 게이지 위젯 · 산책 바로 시작 위젯 (2026-11-14)
 - [이제 먹는 것도 기록할 수 있어요](https://poopiemate.com/notice/update-2026-11-07/): 새로 생긴 것: 냠냠 기록 · 먹보 게이지 · 같은 밥 두 번 안 주기 · 먹은 만큼 차는 응가·쉬 게이지 · 끼니 건너뛰기 (2026-11-07)
-- [3분 설문에 답하고 커피 받아가세요](https://poopiemate.com/notice/interview/): 더 쓰기 편한 응가메이트를 만들고 싶어서, 어떻게 쓰고 계신지 여쭤보려고 해요. 객관식이라 3분이면 끝나요. 앱에 7일 이상 기록해 주신 분께 투썸플레이스 아메리카노 기프티콘을 1~2일 안에 보내드려요. (2026-10-05)
 <!-- /notices:ko -->
 
 ## 강아지 가이드
@@ -147,7 +146,6 @@ Notices and updates:
 - [2.3 update: medals, check-ins and custom care](https://poopiemate.com/en/notice/update-2-3/): What’s new: Medals · Daily check-in event · Custom care · Toppings · Caring alone? Invite Poochie (2026-11-24)
 - [2.2.0 update: home screen widgets](https://poopiemate.com/en/notice/update-2-2-0/): What’s new: Gauge widgets · Quick-start walk widget (2026-11-14)
 - [Now you can log what they eat, too](https://poopiemate.com/en/notice/update-2026-11-07/): What’s new: Yum logs · Tummy gauge · No double breakfasts · Poop and pee gauges fill with food · Skip a meal (2026-11-07)
-- [A Starbucks coffee for 3 minutes of your time](https://poopiemate.com/en/notice/interview/): We want to make POOPIEMATE easier to use, so we'd love to know how you use it. It's multiple choice and takes about 3 minutes. If you've logged on… (2026-10-05)
 <!-- /notices:en -->
 
 - iOS App Store: https://apps.apple.com/app/id6781981502
