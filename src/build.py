@@ -415,12 +415,17 @@ def label(text, cls=''):
 
 
 def cta_band(lang, cls='', lead=None, button=None, visual=None, title=None):
-    """다운로드 — 초록 카드, 왼쪽 글·스토어 버튼, 오른쪽 손 흔드는 응댕이 (v3 지도 아래)."""
-    c = {'ko': ('둘이 같이 키운다면,<br><em>둘이 같이 써보세요</em>', '가족 초대도 기록도 알림도 무료예요'),
-         'en': ('Raising your dog together?<br><em>Track together.</em>', 'Family invites, logs and alerts are all free.')}[lang]
-    # ChatGPT로 그린 산책하는 응댕이 그림을 바탕에 깔고 글·버튼만 HTML로 (src/art/banner/cta-walk.png)
+    """다운로드 — 홈 맨 아래 CTA와 같은 카드(하늘색 바탕, 왼쪽 글·핵심 세 가지·스토어 버튼, 오른쪽 공원 산책 그림).
+    인자 없이 부르면(이야기 글·도구 가이드 하단) 홈과 똑같은 문구·그림으로 나온다(12-23)."""
+    if title is None and visual is None:
+        c = HOME_SB7[lang]
+        pts = (c['feats2'][0][2], c['feats2'][1][2], re.sub(r'<[^>]+>', '', c['w_line']).rstrip('.'))
+        lead = c['cta_lead'] + '</p><ul class="sb-cta-pts">' + ''.join(f'<li>{x.replace("<br>", " ")}</li>' for x in pts) + '</ul><p hidden>'
+        alt = '손잡고 응댕이와 공원을 산책하는 부부' if lang == 'ko' else ''
+        title, cls = c['cta_title'], (cls + ' sb-cta').strip()
+        visual = f'<div class="ph-img pic art " style="aspect-ratio:4 / 3"><img src="/assets/img/art/cta.webp?v={ASSET_V}" alt="{alt}" loading="lazy" decoding="async"></div>'
     return (f'<section class="sec-cta {cls}"><div class="wrap"><div class="cta-card rise">'
-            f'<div class="cta-text"><h2 class="h2" data-mo>{title or c[0]}</h2>{"" if lead == "" else f"<p>{lead or sb(c[1])}</p>"}</div>{button or stores(lang)}{visual or ""}</div></div></section>')
+            f'<div class="cta-text"><h2 class="h2" data-mo>{title}</h2>{"" if lead == "" else f"<p>{lead}</p>"}</div>{button or stores(lang)}{visual or ""}</div></div></section>')
 
 
 def cta_soft(lang):
