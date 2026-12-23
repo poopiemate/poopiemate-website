@@ -15,7 +15,7 @@ import guide_doc
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'src'
 SITE = 'https://poopiemate.com'
-ASSET_V = '191'  # css·js 캐시 갱신용 — 바꿀 때마다 올린다
+ASSET_V = '192'  # css·js 캐시 갱신용 — 바꿀 때마다 올린다
 
 # 한국어 페이지는 한국 스토어, 영어 페이지는 나라를 고정하지 않은 링크 (PC 브라우저는 나라 없는 App Store 링크를 미국 스토어로 연다)
 APPSTORE = {'ko': 'https://apps.apple.com/kr/app/%EC%9D%91%EA%B0%80%EB%A9%94%EC%9D%B4%ED%8A%B8/id6781981502', 'en': 'https://apps.apple.com/app/id6781981502'}
@@ -188,7 +188,7 @@ def footer(lang, ko_path, en_path):
             'en': 'The shared potty & walk log for dogs who only go outside. “Did Poochie poop?” You don’t have to ask anymore.'})[lang]
     chan = [('App Store', APPSTORE[lang]), ('Google Play', PLAY[lang]),
             ('메로나 @melona.is.puppy' if lang == 'ko' else 'Melona @melona.is.puppy', 'https://www.instagram.com/melona.is.puppy'),
-            ('만든 사람 @jinyi.js' if lang == 'ko' else 'Made by @jinyi.js', 'https://www.threads.com/@jinyi.js')]
+            ('만든 사람 @jinyi.zip' if lang == 'ko' else 'Made by @jinyi.zip', 'https://www.threads.com/@jinyi.zip')]
     chan_html = ''.join(f'<a href="{h}" target="_blank" rel="noopener">{label}</a>' for label, h in chan)
     return (f'<footer class="footer"><div class="wrap">'
             f'<div class="f-row"><img src="/assets/brand/wordmark-{lang}-green.svg" alt="{t["name"]}" width="{"105" if lang == "ko" else "140"}" height="28">{sns_links(lang)}</div>'
@@ -264,8 +264,9 @@ GUIDE_COPY_NAME = {'ko': '강아지 가이드', 'en': 'Dog guides', 'story': {'k
 
 
 def default_og(lang):
-    """기본 공유 이미지 — 다운로드 페이지와 같은 그림(초록 바탕 + 핵심 한 줄 + 로고). 홈과 이야기·가이드·공지사항 목록, 머리 그림이 없는 공지 글이 쓴다."""
-    return f'/assets/og/home-{lang}.jpg?v={ASSET_V}'
+    """기본 공유 이미지 — 다운로드 페이지와 같은 그림(산책하는 응댕이 + 워드마크, download-{ko,en}-v2.jpg). 영어판은 한국어 그림 왼쪽 글자만 바꿔 만들었다(12-23).
+    홈과 이야기·가이드·공지사항 목록, 머리 그림이 없는 공지 글이 쓴다. 초록 바탕 문구 그림(home-{lang}.jpg)은 12-23에 되돌렸다."""
+    return f'/assets/og/download-{lang}-v2.jpg?v={ASSET_V}'
 
 
 def crumbs_ld(lang, *trail):
@@ -1893,7 +1894,7 @@ def interview(lang, kind='interview'):
 # ═════════════════════════════════════════════════════════ 다운로드 (스토어로 바로 보내기)
 def download():
     # 공유 이미지는 리틀리 히어로를 가로로 다시 놓은 그림(12-11) — 앱 포스터·초대 공유 링크가 이 페이지라 늘 보인다. v2(12-12) = 잘린 종이비행기 고침
-    og = f'/assets/og/home-ko.jpg?v={ASSET_V}'  # 통합 브랜드전략(12-15): 초록 바탕 + 핵심 한 줄 + 로고. 예전 그림은 download-ko-v2.jpg
+    og = default_og('ko')
     html = f'''<!doctype html>
 <html lang="ko">
 <head>
