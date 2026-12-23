@@ -1029,16 +1029,10 @@ b.mk { font-weight: 800; }
 .sb-reviews .sb-sub, .sb-reviews .sb-proof-note { text-align: center; }
 @media (max-width: 699px) { .sb-fail .ph-img > span:not(.ph-tag) { display: none; } }
 
-/* v3 (12-22) — 기능 두 장 · 자부심 줄 */
+/* v3 (12-22) — 기능 두 장 */
 .sb-feats2 { display: grid; gap: 16px; }
 @media (min-width: 900px) { .sb-feats2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sb-feats2 .sb-lead { grid-template-columns: minmax(0, 1fr); } }
 .sb-feats2 .sb-lead { margin-top: 0; }
-.sb-pride { margin-top: clamp(56px, 7vw, 96px); }
-.sb-pride .h3 { font-size: clamp(22px, 2.2vw, 30px); }
-.sb-pride-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 880px; margin: 28px auto 0; }
-.sb-pride-item { margin: 0; }
-.sb-pride-item .ph-img { border-radius: 24px; }
-.sb-pride-item figcaption { margin-top: 12px; text-align: center; font-family: var(--font-title); font-size: 17px; font-weight: 800; color: var(--fg); }
 .sb-proof-sec .sb-proof { margin: 28px auto 0; }
 .sb-proof-sec .sb-reviews { margin-top: 36px; }
 .sb-proof-sec .sb-review-row { grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); max-width: calc(var(--n, 2) * 300px); margin: 0 auto; }
@@ -1109,7 +1103,6 @@ b.mk { font-weight: 800; }
 .ph-img.pic.stack img:nth-child(3) { transform: translateX(-2%); }
 .ph-img.pic.app { border-radius: 28px; box-shadow: 0 12px 28px rgba(25, 31, 40, .10); }
 .sb-steps li .ph-img.pic.frag { margin-top: 10px; }
-.sb-pride-item .ph-img.pic.app { max-width: 300px; margin: 0 auto; }
 .fcard .ph-img.pic img { position: static; right: auto; bottom: auto; }
 .ph-img.pic.row { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 14px; overflow: visible; border-radius: 0; background: none !important; box-shadow: none; }
 .ph-img.pic.row img { flex: 1 1 0; min-width: 0; width: auto; height: auto; max-height: 100%; object-fit: contain; filter: drop-shadow(0 10px 18px rgba(25, 31, 40, .12)); }

@@ -15,7 +15,7 @@ import guide_doc
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'src'
 SITE = 'https://poopiemate.com'
-ASSET_V = '194'  # css·js 캐시 갱신용 — 바꿀 때마다 올린다
+ASSET_V = '195'  # css·js 캐시 갱신용 — 바꿀 때마다 올린다
 
 # 한국어 페이지는 한국 스토어, 영어 페이지는 나라를 고정하지 않은 링크 (PC 브라우저는 나라 없는 App Store 링크를 미국 스토어로 연다)
 APPSTORE = {'ko': 'https://apps.apple.com/kr/app/%EC%9D%91%EA%B0%80%EB%A9%94%EC%9D%B4%ED%8A%B8/id6781981502', 'en': 'https://apps.apple.com/app/id6781981502'}
@@ -597,11 +597,8 @@ HOME_SB7 = {
         'w_ph': ('성공 장면 — 밖에서도 안심', '실사. 회사나 외출 중에 폰의 "아침 응가 완료" 알림을 보고 웃는 보호자. 메로나는 이 장면의 얼굴로 함께'),
         'notis': [('아침 응가 완료', '응댕이 · 출근길 8:12', '8:12')],
         'w_label': '응가메이트를 쓰면', 'w_h': '<span class="mk">밖에서도 안심</span>이 돼요',
-        # 성공 장면은 제목 + 한 줄 + 장면 하나. 자부심(v3 확장 가치)은 영수증·지도 그림 두 장에 짧은 이름만
+        # 성공 장면은 제목 + 한 줄 + 장면 하나. 
         'w_line': '전화 대신 <b class="mk">알림 하나</b>.',
-        'pride_h': '쌓인 기록은 <span class="mk">자부심</span>',
-        'pride': [('똥책 영수증', '앱 화면 — 똥책 영수증', '산책 시간·응가·쉬·걸은 거리가 찍힌 영수증 (앱에서 공유한 실제 이미지)'),
-                  ('배변 지도', '앱 화면 — 배변 지도', '산책 경로 위에 응가·쉬 위치가 찍힌 지도. 집 주변은 가리기 (실제 스크린샷)')],
         'cta_title': '오늘부터 <em>같이 돌봐요</em>', 'cta_lead': '무료예요. 혼자서도, 가족과도.',
         'cta_ph': ('마지막 행동 촉구 — 둘이 같이', '실사. 리드줄 하나를 두 사람이 함께 잡고 걷는 뒷모습. 또는 지금의 응댕이 3D 산책 그림 유지'),
     },
@@ -636,8 +633,6 @@ HOME_SB7 = {
         'notis': [('Morning poop: done', 'Poochie · 8:12 on the commute', '8:12')],
         'w_label': 'With PoopieMate', 'w_h': 'Peace of mind, <span class="mk">even when you’re out</span>',
         'w_line': '<b class="mk">One alert</b> instead of a call.',
-        'pride_h': 'Your logs become <span class="mk">something to be proud of</span>',
-        'pride': [('Walk receipt', '앱 화면 — 똥책 영수증 (영문)', '영문 영수증 이미지'), ('Poop map', '앱 화면 — 배변 지도 (영문)', '응가·쉬 위치가 찍힌 지도. 집 주변은 가리기')],
         'cta_title': 'Start caring <em>together today</em>', 'cta_lead': 'Free. On your own, or with family.',
         'cta_ph': ('마지막 행동 촉구 — 둘이 같이', '실사. 리드줄 하나를 두 사람이 함께 잡고 걷는 뒷모습. 또는 지금의 응댕이 3D 산책 그림 유지'),
     },
@@ -719,7 +714,7 @@ HOME_PICS = {
     '앱 화면 — 가족 알림': ('stack', ('n-poop', 'n-walk', 'n-heart'), '가족이 기록하면 오는 알림들'),
     '성공 장면 — 밖에서도 안심': ('art-noti', 'win', '일하다가 알림을 보고 안심하는 보호자'),
     '앱 화면 — 똥책 영수증': ('app', 'receipt', '똥책 영수증'),
-    '앱 화면 — 영수증과 지도': ('app', 'medal', '메달 자랑하기 그림 — 11월 금메달 26개'),
+    '앱 화면 — 산책 영수증': ('app', 'month-receipt', '12월 산책 영수증 — 달력에 날마다 걸은 거리'),
     '앱 화면 — 배변 지도': ('app', 'map', '응가·쉬 위치가 찍힌 지도'),
     '분홍이 시절': ('photo', 'rescue-solo', '임시보호 전, 보호소 시절의 메로나'),
     '지금 우리 집': ('photo', 'home-first', '집에 온 메로나'),
@@ -750,7 +745,7 @@ def home_sb7(lang):
                         + f'{noti}</div>')
             names = name if kind in ('stack', 'row') else (name,)
             imgs = ''.join(f'<img src="{f"/assets/img/photo/{n}-900.webp" if kind == "photo" else f"/assets/img/app/{n}-{lang}.webp"}?v={ASSET_V}" '
-                           f'alt="{alt if i == 0 else ""}" {"width=\"900\" height=\"1133\"" if n == "medal" else "loading=\"lazy\""} decoding="async">' for i, n in enumerate(names))
+                           f'alt="{alt if i == 0 else ""}" {"width=\"900\" height=\"1350\"" if n == "month-receipt" else "loading=\"lazy\""} decoding="async">' for i, n in enumerate(names))
             return f'<div class="ph-img pic {kind} {cls}" style="aspect-ratio:{ratio}">{imgs}</div>'
         return (f'<div class="ph-img {cls}" style="aspect-ratio:{ratio}" role="img" aria-label="이미지 자리: {escape(title)}">'
                 f'<span class="ph-tag">이미지 자리</span><b>{title}</b><span>{desc}</span></div>')
@@ -774,10 +769,9 @@ def home_sb7(lang):
                     for i, (t, sub, bg, sp) in enumerate(zip(c['steps'], c['s_subs'], ('#EDE3FF', '#DDF4E6', '#FFE3F0'), step_ph), 1))
     # 실제 앱과 다른 그림은 넣지 않는다 (12-22) — 실제 스크린샷이 올 때까지 이미지 자리
     feats_more = [('#DDF4E6', '밖에서도 안심' if ko else 'Peace of mind', '전화 대신<br>알림 하나' if ko else 'One alert<br>instead of a call', c['w_ph'][0], c['w_ph'][1]),
-                  ('#FFF3C4', '쌓인 기록' if ko else 'Your records', '쌓인 기록은<br>자부심' if ko else 'Logs you can<br>be proud of', '앱 화면 — 영수증과 지도', '똥책 영수증과 배변 지도')]
+                  ('#FFF3C4', '산책 영수증' if ko else 'Walk receipt', '한 달 산책이<br>영수증 한 장' if ko else 'A month of walks<br>on one receipt', '앱 화면 — 산책 영수증', '한 달 산책 영수증')]
     feats2 = ''.join(f'<article class="fcard sb-lead rise" style="background:{bg}"><div><span class="chip">{chip}</span><h3 class="h2">{h}</h3></div>{ph(t, d, "3 / 2" if HOME_PICS.get(t.replace(" (영문)", ""), ("",))[0].startswith("art") else "16 / 9")}</article>'
                      for bg, chip, h, t, d in list(c['feats2']) + feats_more)
-    pride = ''.join(f'<figure class="sb-pride-item">{ph(t, d, "4 / 5")}<figcaption>{name}</figcaption></figure>' for name, t, d in c['pride'])
     notis = ''.join(pm_noti(t, b, tm, lang) for t, b, tm in c['notis'])
     # 마지막 행동 촉구: 한 줄 설명 + 핵심 세 가지 + 스토어 버튼 (12-22, 글이 너무 적다는 피드백)
     pts = (c['feats2'][0][2], c['feats2'][1][2], re.sub(r'<[^>]+>', '', c['w_line']).rstrip('.'))
@@ -2218,12 +2212,16 @@ WALK_SHARE = {
            'h': '강아지와 걸은 길,<br>똥책지도', 'lead': '카카오톡으로 받은 산책 그림이에요.', 'alt': '걸은 길을 그린 산책 그림',
            'none_h': '지금은 볼 수 없는 그림이에요', 'none': '똥책지도 그림은 보낸 뒤 7일 동안만 볼 수 있어요.', 'get': '응가메이트 받기',
            'contract': {'title': '똥책 재계약서 — 응가메이트', 'h': '강아지가 써 준<br>똥책 재계약서', 'lead': '카카오톡으로 받은 똥책 재계약서예요.', 'alt': '강아지와 보호자의 똥책 재계약서',
-                        'none': '똥책 재계약서 그림은 보낸 뒤 7일 동안만 볼 수 있어요.'}},
+                        'none': '똥책 재계약서 그림은 보낸 뒤 7일 동안만 볼 수 있어요.'},
+           'receipt': {'title': '산책 영수증 — 응가메이트', 'h': '한 달 동안 걸은 길,<br>산책 영수증', 'lead': '카카오톡으로 받은 산책 영수증이에요.', 'alt': '한 달 산책을 달력에 적은 영수증',
+                       'none': '산책 영수증 그림은 보낸 뒤 7일 동안만 볼 수 있어요.'}},
     'en': {'path': '/en/w/', 'title': 'Walk map — POOPIEMATE', 'desc': 'A dog walk picture shared from POOPIEMATE. Get the app to keep your own walks, with every poop and pee stop, on one map.',
            'h': 'A walk with the dog,<br>drawn on a map', 'lead': 'A walk picture shared on KakaoTalk.', 'alt': 'A picture of the route walked',
            'none_h': 'This picture can’t be viewed any more', 'none': 'Walk map pictures stay up for 7 days after they are sent.', 'get': 'Get POOPIEMATE',
            'contract': {'title': 'Walk contract renewal — POOPIEMATE', 'h': 'A walk contract,<br>signed by the dog', 'lead': 'A walk contract renewal shared on KakaoTalk.', 'alt': 'A walk contract between a dog and their human',
-                        'none': 'Contract pictures stay up for 7 days after they are sent.'}},
+                        'none': 'Contract pictures stay up for 7 days after they are sent.'},
+           'receipt': {'title': 'Walk receipt — POOPIEMATE', 'h': 'A month of walks,<br>on one receipt', 'lead': 'A walk receipt shared on KakaoTalk.', 'alt': 'A receipt with a calendar of a month of walks',
+                       'none': 'Walk receipt pictures stay up for 7 days after they are sent.'}},
 }
 
 
@@ -2244,9 +2242,10 @@ def walk_share(lang):
   var m = /[?&]t=([0-9a-f]{{64}})(?:&|$)/.exec(location.search);
   var frame = document.querySelector('[data-ws-frame]'), img = document.querySelector('[data-ws-img]');
   var none = document.querySelector('[data-ws-none]'), lead = document.querySelector('[data-ws-lead]');
-  // k=c — 똥책 재계약서(12-22). 같은 페이지가 제목 · 문구만 바꿔 보여 준다(글은 여기 적어 둔 것만, 주소의 글자는 쓰지 않는다)
-  var contract = /[?&]k=c(?:&|$)/.test(location.search), kind = contract ? 'contract' : 'walk', C = {json.dumps(t['contract'], ensure_ascii=False)};
-  if (contract) {{
+  // k=c — 똥책 재계약서(12-22) · k=m — 산책 영수증(12-23). 같은 페이지가 제목 · 문구만 바꿔 보여 준다(글은 여기 적어 둔 것만, 주소의 글자는 쓰지 않는다)
+  var k = (/[?&]k=([cm])(?:&|$)/.exec(location.search) || [])[1], kind = k === 'c' ? 'contract' : k === 'm' ? 'receipt' : 'walk';
+  var C = {json.dumps({'c': t['contract'], 'm': t['receipt']}, ensure_ascii=False)}[k];
+  if (C) {{
     document.title = C.title; img.alt = C.alt; lead.textContent = C.lead;
     document.querySelector('[data-ws-h]').innerHTML = C.h; document.querySelector('[data-ws-none-p]').textContent = C.none;
   }}
@@ -2273,7 +2272,7 @@ def walk_share(lang):
   // 언어를 바꿔도 같은 그림이 보이게 — 언어 링크(머리 · 메뉴 · 바닥)에 그림의 값을 잇는다. 바닥은 이 스크립트 뒤에 있어 문서를 다 읽은 뒤에
   document.addEventListener('DOMContentLoaded', function () {{
     var langs = document.querySelectorAll('a[hreflang]');
-    for (var i = 0; m && i < langs.length; i++) if (langs[i].getAttribute('href').slice(-3) === '/w/') langs[i].href = langs[i].getAttribute('href') + '?t=' + m[1] + (contract ? '&k=c' : '');
+    for (var i = 0; m && i < langs.length; i++) if (langs[i].getAttribute('href').slice(-3) === '/w/') langs[i].href = langs[i].getAttribute('href') + '?t=' + m[1] + (C ? '&k=' + k : '');
   }});
   document.querySelector('[data-ws-get]').addEventListener('click', function () {{ beacon('walk_share_page_get_clicked', {{ state: state, kind: kind }}); }});
   if (!m) return gone();
