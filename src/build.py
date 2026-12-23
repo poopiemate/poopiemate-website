@@ -415,17 +415,11 @@ def label(text, cls=''):
 
 
 def cta_band(lang, cls='', lead=None, button=None, visual=None, title=None):
-    """다운로드 — 홈 맨 아래 CTA와 같은 카드(하늘색 바탕, 왼쪽 글·핵심 세 가지·스토어 버튼, 오른쪽 공원 산책 그림).
-    인자 없이 부르면(이야기 글·도구 가이드 하단) 홈과 똑같은 문구·그림으로 나온다(12-23)."""
-    if title is None and visual is None:
-        c = HOME_SB7[lang]
-        pts = (c['feats2'][0][2], c['feats2'][1][2], re.sub(r'<[^>]+>', '', c['w_line']).rstrip('.'))
-        lead = c['cta_lead'] + '</p><ul class="sb-cta-pts">' + ''.join(f'<li>{x.replace("<br>", " ")}</li>' for x in pts) + '</ul><p hidden>'
-        alt = '손잡고 응댕이와 공원을 산책하는 부부' if lang == 'ko' else ''
-        title, cls = c['cta_title'], (cls + ' sb-cta').strip()
-        visual = f'<div class="ph-img pic art " style="aspect-ratio:4 / 3"><img src="/assets/img/art/cta.webp?v={ASSET_V}" alt="{alt}" loading="lazy" decoding="async"></div>'
+    """다운로드 — 하늘색 카드, 왼쪽 글·스토어 버튼, 바탕에 산책하는 응댕이와 다리 그림(src/art/banner/cta-walk.png, CSS 배경).
+    인자 없이 부르면(이야기 글·도구 가이드 하단) 홈 맨 아래 CTA와 같은 문구가 나온다(12-23). 홈은 cls='sb-cta'와 공원 그림을 따로 넘긴다."""
+    c = HOME_SB7[lang]
     return (f'<section class="sec-cta {cls}"><div class="wrap"><div class="cta-card rise">'
-            f'<div class="cta-text"><h2 class="h2" data-mo>{title}</h2>{"" if lead == "" else f"<p>{lead}</p>"}</div>{button or stores(lang)}{visual or ""}</div></div></section>')
+            f'<div class="cta-text"><h2 class="h2" data-mo>{title or c["cta_title"]}</h2>{"" if lead == "" else f"<p>{lead or c['cta_lead']}</p>"}</div>{button or stores(lang)}{visual or ""}</div></div></section>')
 
 
 def cta_soft(lang):
