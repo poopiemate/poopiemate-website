@@ -1419,6 +1419,7 @@ def notice_list(lang):
 {empty_state(lang, 'notice')}
 </div></section>
 {faq_block(lang, HOME_FAQ[lang])}
+{cta_band(lang)}
 '''
     write(url('notice', lang), page(lang, 'notice', c['title'], c['desc'], body, default_og(lang), active='notice', ld=[faq_ld(HOME_FAQ[lang]), list_ld(lang, c['title'], url('notice', lang), [(n[lang]['title'], notice_path(n, lang)) for n in NOTICES if n[lang]]), crumbs_ld(lang, (GUIDE_COPY_NAME['notice'][lang], url('notice', lang)))], og_fixed=True))
 
@@ -1453,6 +1454,7 @@ def notice_posts(lang):
 <div class="prose nt-body">{html_body}</div>
 {end}
 </div></article>
+{cta_band(lang)}
 '''
         write(notice_path(n, lang), page(lang, 'notice_post', d['title'] + c['suffix'], summary, body, og_img, active='notice', og_fixed=True, og_title=d['title'], og_desc=summary,
                                          ko_path=notice_path(n, 'ko'), en_path=notice_path(n, 'en') if n['en'] else None, og_type='article',
