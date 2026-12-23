@@ -56,7 +56,7 @@ SCENES = {
     # ── 배변 가이드
     'dog-diarrhea-causes': ('peach', [dog('tummy', 960, 340, b=46), poop('firm-6', 760, 120, b=40, r=-3), poop('firm-7', 1140, 96, b=30)]),
     'dog-constipation-causes': ('lemon', [lay('나무/나무_08.png', 1120, 220, b=100, z=1), lay('나무/덤불_02.png', 760, 90, b=40, z=3), dog('응가전', 930, 280, b=56), poop('firm-1', 1090, 66, b=40, z=7)]),
-    'how-to-get-golden-poop': ('gold', [dog('trophy', 1040, 330, b=44), poop('firm-2', 780, 170, b=50, r=-4)]),
+    'how-to-get-golden-poop': ('gold', [dog('golden', 930, 440, b=40)]),  # ChatGPT 장면(src/art/scenes)에서 오려 낸 한 장 — 트로피 든 응댕이 + 밥그릇 + 황금똥(12-23)
     'yellow-gray-dog-poop': ('stone', [dog('귀쫑긋', 1060, 330, b=40), poop('color-yellow', 770, 130, b=56, r=-5), poop('color-gray', 880, 104, b=34, r=4)]),
     'kibble-vs-cooked-vs-raw-poop': ('mint', [dog('bowl', 1000, 330, b=44), poop('firm-3', 760, 90, b=44)]),
     'puppy-potty-count-by-size': ('pink', [dog('family', 1010, 320, b=40), dog('baby-ball', 700, 150, b=40)]),

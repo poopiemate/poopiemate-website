@@ -212,7 +212,7 @@ OG_CHIP_SLUG.update({'support': {'ko': '고객 지원', 'en': 'Support'}, 'how-i
 # 응댕이 포즈 — 승인된 9개 중에서 (~/Desktop/응가메이트/홈페이지_v3_레이어/응댕이/포즈/)
 OG_POSE = {'poop': '응가중', 'walk': '안녕', 'tool': '응가중', 'story': '배보여주기', 'notice': '귀쫑긋', 'brand': '안녕', 'plain': '앉아있기'}
 OG_POSE_SLUG = {  # 가이드 글 머리 포즈 — OG 장면(src/og_scenes.py)과 같은 포즈. 2026-10-30에 만든 주제별 포즈(src/art/poses-new) 포함
-    'walk-safety-index': 'leash', 'dog-diarrhea-causes': 'tummy', 'dog-constipation-causes': '응가전', 'yellow-gray-dog-poop': '귀쫑긋', 'how-to-get-golden-poop': 'trophy',
+    'walk-safety-index': 'leash', 'dog-diarrhea-causes': 'tummy', 'dog-constipation-causes': '응가전', 'yellow-gray-dog-poop': '귀쫑긋', 'how-to-get-golden-poop': 'golden',
     'kibble-vs-cooked-vs-raw-poop': 'bowl', 'puppy-potty-count-by-size': 'family', 'dog-outdoor-potty-why': '응가중', 'outdoor-potty-holding-risks': 'door',
     'why-dogs-kick-after-pooping': 'kick', 'potty-interval': 'clock', 'jindo-mix-potty-training': '귀쫑긋', 'outdoor-potty-dog-tracking': 'phone',
     'dual-income-dog-walk-schedule': 'laptop', 'share-dog-potty-log-with-family': 'letter', 'multi-dog-household-tracking': 'baby-walk', 'poop-condition-guide': 'magnify',
@@ -227,7 +227,7 @@ OG_POSE_SLUG = {  # 가이드 글 머리 포즈 — OG 장면(src/og_scenes.py)�
 
 # 포즈 → 사이트에 올린 웹용 이미지 (assets/img/mascot/)
 POSE_WEB = {'응가중': 'pooping', '응가전': 'squat', '귀쫑긋': 'ears', '긁기': 'scratch', '배보여주기': 'belly', '안녕': 'hello', '앉아있기': 'sit', '애교': 'beg',
-            **{k: k for k in ('magnify', 'tummy', 'bowl', 'clock', 'kick', 'leash', 'phone', 'laptop', 'mic', 'letter', 'trophy', 'door', 'baby', 'baby-ball', 'family', 'baby-walk', 'blanket', 'leaves', 'evac', 'coat', 'meds', 'stubborn', 'bigwalk', 'picket')}}
+            **{k: k for k in ('magnify', 'tummy', 'bowl', 'clock', 'kick', 'leash', 'phone', 'laptop', 'mic', 'letter', 'trophy', 'golden', 'door', 'baby', 'baby-ball', 'family', 'baby-walk', 'blanket', 'leaves', 'evac', 'coat', 'meds', 'stubborn', 'bigwalk', 'picket')}}
 
 
 def og_image_for(path, lang, title, body, kind, desc=''):
