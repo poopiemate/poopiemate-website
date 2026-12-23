@@ -1374,19 +1374,21 @@ html[lang="en"] .sb-fail.over h3 { white-space: nowrap; }
 .post-card .thumb.nt-pic img { object-fit: contain; object-position: 50% 50%; }
 /* 모바일: 홈의 스토어 버튼(히어로·요금 띠·맨 아래 CTA)은 가로로 나란히, 크기는 화면 너비(vw)를 따라간다 — 글자가 커져도 겹치거나 흐트러지지 않게. 실패 카드 이름표는 한 줄 */
 @media (max-width: 599px) {
-  .sb-hero .stores, .sb-plan-cta .stores, .sb-cta .cta-card .stores { flex-wrap: nowrap; gap: 2.2vw; width: 100%; }
-  .sb-hero .stores .store, .sb-plan-cta .stores .store, .sb-cta .cta-card .stores .store { flex: 1 1 0; min-width: 0; justify-content: center; height: 13.4vw; padding: 0 2vw; gap: 1.9vw; border-radius: 4vw; transform: none; margin: 0; }
-  .sb-hero .stores .store svg, .sb-plan-cta .stores .store svg, .sb-cta .cta-card .stores .store svg { width: 5.3vw; height: 5.9vw; }
-  .sb-hero .stores .store small, .sb-plan-cta .stores .store small, .sb-cta .cta-card .stores .store small { font-size: 2.7vw; white-space: nowrap; }
-  .sb-hero .stores .store b, .sb-plan-cta .stores .store b, .sb-cta .cta-card .stores .store b { font-size: 4.3vw; white-space: nowrap; }
+  .sb-hero .stores, .sb-plan-cta .stores, .cta-card .stores { flex-wrap: nowrap; gap: 2.2vw; width: 100%; }
+  .sb-hero .stores .store, .sb-plan-cta .stores .store, .cta-card .stores .store { flex: 1 1 0; min-width: 0; justify-content: center; height: 13.4vw; padding: 0 2vw; gap: 1.9vw; border-radius: 4vw; transform: none; margin: 0; }
+  .sb-hero .stores .store svg, .sb-plan-cta .stores .store svg, .cta-card .stores .store svg { width: 5.3vw; height: 5.9vw; }
+  .sb-hero .stores .store small, .sb-plan-cta .stores .store small, .cta-card .stores .store small { font-size: 2.7vw; white-space: nowrap; }
+  .sb-hero .stores .store b, .sb-plan-cta .stores .store b, .cta-card .stores .store b { font-size: 4.3vw; white-space: nowrap; }
+  .sb-cta .cta-card .stores a { transform: none; margin: 0; }
   .sb-fail.over h3 { white-space: nowrap; gap: 4px; padding-left: 2px; padding-right: 2px; font-size: clamp(10.5px, 3.2vw, 12.5px); }
   .sb-fail.over h3::before { width: 15px; height: 15px; }
 }
 @media (max-width: 345px) { .sb-fail.over h3::before { display: none; } .sb-fail.over h3 { font-size: 10.5px; } }
 /* 모바일: 기능 카드(배변 게이지 · 가족 알림 …)는 옆으로 넘긴다 — 다음 카드가 살짝 보인다 */
 @media (max-width: 699px) {
-  .sb-feats2 { display: flex; gap: 12px; margin-left: -20px; margin-right: -20px; padding: 4px 20px 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .sb-feats2 { display: flex; gap: 12px; margin-left: -20px; margin-right: -20px; padding: 4px 20px 14px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding: 0 20px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
   .sb-feats2::-webkit-scrollbar { display: none; }
+  .js .sb-feats2 > .rise { transform: none; }  /* 아래에서 올라오는 등장 효과가 줄을 세로로 10px 넘치게 해서, 위아래로 밀면 카드 윗부분이 잘렸다(12-23) — 여기선 투명도만 */
   .sb-feats2 > * { flex: 0 0 80%; min-width: 0; scroll-snap-align: start; }
 }
 @media (max-width: 699px) { .sb-feats2 .ph-img.pic.row { width: 100%; height: auto; aspect-ratio: auto !important; align-self: center; gap: 8px; } .sb-feats2 .fcard .ph-img { max-width: 100%; min-width: 0; } }
