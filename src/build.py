@@ -15,7 +15,7 @@ import guide_doc
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'src'
 SITE = 'https://poopiemate.com'
-ASSET_V = '192'  # css·js 캐시 갱신용 — 바꿀 때마다 올린다
+ASSET_V = '193'  # css·js 캐시 갱신용 — 바꿀 때마다 올린다
 
 # 한국어 페이지는 한국 스토어, 영어 페이지는 나라를 고정하지 않은 링크 (PC 브라우저는 나라 없는 App Store 링크를 미국 스토어로 연다)
 APPSTORE = {'ko': 'https://apps.apple.com/kr/app/%EC%9D%91%EA%B0%80%EB%A9%94%EC%9D%B4%ED%8A%B8/id6781981502', 'en': 'https://apps.apple.com/app/id6781981502'}
@@ -1567,6 +1567,7 @@ def guide_article(slug, lang, g):
     toc_html = ''.join(f'<li><a href="#s{i + 1}">{escape(t)}</a></li>' for i, t in enumerate(toc))
     # 글마다 있던 긴 앱 소개 대신 짧은 두 줄 — 전략(12-15): 모든 글의 끝은 가이드 소개 + 무료로 시작하기
     app_h, app_p = GUIDE_APP[lang][GUIDE_TOPIC.get(slug, 'outdoor')]  # 분류의 기능 하나 + 공통 끝줄
+    # 글 끝 앱 카드(응가하는 응댕이 + 주제별 문구)는 뺐다(12-23) — 대신 페이지 맨 아래에 이야기 글과 같은 산책 카드(cta_band)
     app = (f'<section class="g-app"><div><h2>{app_h}</h2><p>{app_p}<br>{c["app_free"]}</p>'
            f'<a class="g-app-btn" href="{app_href}">{c["app_btn"]} {ARROW_R}</a></div>'
            f'<img src="/assets/img/mascot/pooping.webp" alt="" width="240" height="240" loading="lazy"></section>')
@@ -1588,12 +1589,12 @@ def guide_article(slug, lang, g):
 </div></section>
 <div class="wrap-g g-body">
 <aside class="g-toc" aria-label="{c["toc"]}"><b>{c["toc"]}</b><ol>{toc_html}</ol></aside>
-<article class="g-article prose">{main.strip()}{app}</article>
+<article class="g-article prose">{main.strip()}</article>
 </div>
 <div class="g-faq">{faq_block(lang, faqs) if faqs else ''}</div>
 {rel_html}
 <div class="wrap-g g-actions"><div class="post-end two"><button class="btn-block btn-dark" type="button" data-share data-title="{escape(g_title)}" data-copied="{T[lang]['copied']}">{SHARE_ICON}<span aria-live="polite">{T[lang]['share']}</span></button><a class="btn-block btn-grey" href="{url('guide', lang)}">{T[lang]['back']}</a></div></div>
-<div class="g-end"></div>
+{cta_band(lang)}
 <script src="/assets/js/guide.js?v={ASSET_V}" defer></script>
 '''
 
