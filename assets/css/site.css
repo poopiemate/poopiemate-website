@@ -782,7 +782,7 @@ main.invite .lede { max-width: 460px; margin: 0; text-wrap: balance; font-size: 
 .invite-code { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; max-width: 360px; margin-top: 8px; padding: 22px 20px 20px; border-radius: 24px; background: var(--brand-tint); }
 .invite-code small { font-size: 13px; font-weight: 700; color: var(--brand-text); }
 .invite-code b { font-family: var(--font-title); font-weight: 800; font-size: 34px; letter-spacing: .12em; color: var(--fg); }
-.invite-code button { margin-top: 6px; height: 46px; padding: 0 22px; border: 0; border-radius: 16px; background: var(--brand); color: var(--on-color); font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
+.invite-code button { margin-top: 6px; height: 46px; padding: 0 22px; border: 0; border-radius: 16px; background: var(--fg); color: var(--on-color); font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
 .invite-none { max-width: 360px; margin: 8px 0 0; padding: 16px 18px; border-radius: 18px; background: var(--surface-soft); box-shadow: inset 0 0 0 1px var(--line); font-size: 15px; line-height: 1.6; color: var(--fg-2); }
 .invite-steps { width: 100%; max-width: 360px; margin-top: 10px; text-align: left; }
 .invite-steps h2 { margin: 0 0 8px; font-size: 14px; font-weight: 800; color: var(--fg-3); }
@@ -863,8 +863,8 @@ main.invite h1.fade { animation: invite-fade .35s ease; }
 /* 첫 화면 — 버튼 하나(무료로 시작하기) + 보조(어떻게 쓰나요?) */
 .sb-hero { padding-bottom: clamp(56px, 6vw, 80px); }
 .sb-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 32px; }
-.btn-start { display: inline-flex; align-items: center; justify-content: center; height: 58px; padding: 0 30px; border-radius: 18px; background: var(--brand); color: #fff; font-family: var(--font-title); font-size: 18px; font-weight: 800; text-decoration: none; box-shadow: 0 10px 24px rgba(24, 149, 90, .28); transition: transform .15s ease, background .15s ease; }
-.btn-start:hover { background: var(--brand-deep); transform: translateY(-1px); }
+.btn-start { display: inline-flex; align-items: center; justify-content: center; height: 58px; padding: 0 30px; border-radius: 18px; background: var(--fg); color: #fff; font-family: var(--font-title); font-size: 18px; font-weight: 800; text-decoration: none; box-shadow: 0 10px 24px rgba(25, 31, 40, .22); transition: transform .15s ease, background .15s ease; }
+.btn-start:hover { background: color-mix(in srgb, var(--fg) 88%, var(--base)); transform: translateY(-1px); }
 .btn-ghost { display: inline-flex; align-items: center; height: 58px; padding: 0 24px; border-radius: 18px; background: var(--surface); color: var(--fg-2); font-family: var(--font-title); font-size: 17px; font-weight: 800; text-decoration: none; }
 .sb-free { margin: 16px 0 0; font-size: 14.5px; color: var(--fg-3); }
 .sb-hero-visual { max-width: 880px; margin: 48px auto 0; }

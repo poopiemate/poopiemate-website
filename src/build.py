@@ -15,7 +15,7 @@ import guide_doc
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'src'
 SITE = 'https://poopiemate.com'
-ASSET_V = '195'  # css·js 캐시 갱신용 — 바꿀 때마다 올린다
+ASSET_V = '196'  # css·js 캐시 갱신용 — 바꿀 때마다 올린다
 
 # 한국어 페이지는 한국 스토어, 영어 페이지는 나라를 고정하지 않은 링크 (PC 브라우저는 나라 없는 App Store 링크를 미국 스토어로 연다)
 APPSTORE = {'ko': 'https://apps.apple.com/kr/app/%EC%9D%91%EA%B0%80%EB%A9%94%EC%9D%B4%ED%8A%B8/id6781981502', 'en': 'https://apps.apple.com/app/id6781981502'}
@@ -2276,14 +2276,18 @@ WALK_SHARE = {
            'contract': {'title': '똥책 재계약서 — 응가메이트', 'h': '강아지가 써 준<br>똥책 재계약서', 'lead': '카카오톡으로 받은 똥책 재계약서예요.', 'alt': '강아지와 보호자의 똥책 재계약서',
                         'none': '똥책 재계약서 그림은 보낸 뒤 7일 동안만 볼 수 있어요.'},
            'receipt': {'title': '산책 영수증 — 응가메이트', 'h': '한 달 동안 걸은 길,<br>산책 영수증', 'lead': '카카오톡으로 받은 산책 영수증이에요.', 'alt': '한 달 산책을 달력에 적은 영수증',
-                       'none': '산책 영수증 그림은 보낸 뒤 7일 동안만 볼 수 있어요.'}},
+                       'none': '산책 영수증 그림은 보낸 뒤 7일 동안만 볼 수 있어요.'},
+           'heatmap': {'title': '응가 히트맵 — 응가메이트', 'h': '응가 히트맵이 도착했어요', 'lead': '우리 개가 싼 자리가 지도에 물들어요', 'alt': '강아지가 자주 응가한 자리가 분홍으로 물든 지도',
+                       'none': '응가 히트맵 그림은 보낸 뒤 7일 동안만 볼 수 있어요.', 'get': '응가 히트맵 나도 만들기'}},
     'en': {'path': '/en/w/', 'title': 'Walk map — POOPIEMATE', 'desc': 'A dog walk picture shared from POOPIEMATE. Get the app to keep your own walks, with every poop and pee stop, on one map.',
            'h': 'A walk with the dog,<br>drawn on a map', 'lead': 'A walk picture shared on KakaoTalk.', 'alt': 'A picture of the route walked',
            'none_h': 'This picture can’t be viewed any more', 'none': 'Walk map pictures stay up for 7 days after they are sent.', 'get': 'Get POOPIEMATE',
            'contract': {'title': 'Walk contract renewal — POOPIEMATE', 'h': 'A walk contract,<br>signed by the dog', 'lead': 'A walk contract renewal shared on KakaoTalk.', 'alt': 'A walk contract between a dog and their human',
                         'none': 'Contract pictures stay up for 7 days after they are sent.'},
            'receipt': {'title': 'Walk receipt — POOPIEMATE', 'h': 'A month of walks,<br>on one receipt', 'lead': 'A walk receipt shared on KakaoTalk.', 'alt': 'A receipt with a calendar of a month of walks',
-                       'none': 'Walk receipt pictures stay up for 7 days after they are sent.'}},
+                       'none': 'Walk receipt pictures stay up for 7 days after they are sent.'},
+           'heatmap': {'title': 'Poop heatmap — POOPIEMATE', 'h': 'A poop heatmap has arrived', 'lead': 'The spots a dog goes glow on the map', 'alt': 'A map glowing pink where a dog often poops',
+                       'none': 'Heatmap pictures stay up for 7 days after they are sent.', 'get': 'Make your own poop heatmap'}},
 }
 
 
@@ -2304,12 +2308,13 @@ def walk_share(lang):
   var m = /[?&]t=([0-9a-f]{{64}})(?:&|$)/.exec(location.search);
   var frame = document.querySelector('[data-ws-frame]'), img = document.querySelector('[data-ws-img]');
   var none = document.querySelector('[data-ws-none]'), lead = document.querySelector('[data-ws-lead]');
-  // k=c — 똥책 재계약서(12-22) · k=m — 산책 영수증(12-23). 같은 페이지가 제목 · 문구만 바꿔 보여 준다(글은 여기 적어 둔 것만, 주소의 글자는 쓰지 않는다)
-  var k = (/[?&]k=([cm])(?:&|$)/.exec(location.search) || [])[1], kind = k === 'c' ? 'contract' : k === 'm' ? 'receipt' : 'walk';
-  var C = {json.dumps({'c': t['contract'], 'm': t['receipt']}, ensure_ascii=False)}[k];
+  // k=c — 똥책 재계약서(12-22) · k=m — 산책 영수증(12-23) · k=h — 응가 히트맵(12-24). 같은 페이지가 제목 · 문구만 바꿔 보여 준다(글은 여기 적어 둔 것만, 주소의 글자는 쓰지 않는다)
+  var k = (/[?&]k=([cmh])(?:&|$)/.exec(location.search) || [])[1], kind = k === 'c' ? 'contract' : k === 'm' ? 'receipt' : k === 'h' ? 'heatmap' : 'walk';
+  var C = {json.dumps({'c': t['contract'], 'm': t['receipt'], 'h': t['heatmap']}, ensure_ascii=False)}[k];
   if (C) {{
     document.title = C.title; img.alt = C.alt; lead.textContent = C.lead;
     document.querySelector('[data-ws-h]').innerHTML = C.h; document.querySelector('[data-ws-none-p]').textContent = C.none;
+    if (C.get) document.querySelector('[data-ws-get]').textContent = C.get;
   }}
   var ua = navigator.userAgent || '', state = 'gone', sent = false;
   var platform = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'ios' : (/Android/i.test(ua) ? 'android' : 'other');

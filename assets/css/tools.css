@@ -86,8 +86,8 @@
 .cr-app { margin-top: 24px; padding: 18px; border-radius: 18px; background: var(--surface-soft); }
 .cr-app b { display: block; font-family: var(--font-title); font-size: 16px; color: var(--fg); }
 .cr-app p { margin: 6px 0 14px; font-size: 14px; line-height: 1.55; color: var(--fg-2); }
-.btn-app { display: flex; align-items: center; justify-content: center; height: 50px; border-radius: 14px; background: var(--brand); color: var(--on-color); font-family: var(--font-title); font-size: 16px; font-weight: 800; text-decoration: none; transition: background .15s ease, transform .15s ease; }
-.btn-app:hover { background: var(--brand-deep); }
+.btn-app { display: flex; align-items: center; justify-content: center; height: 50px; border-radius: 14px; background: var(--fg); color: var(--on-color); font-family: var(--font-title); font-size: 16px; font-weight: 800; text-decoration: none; transition: background .15s ease, transform .15s ease; }
+.btn-app:hover { background: color-mix(in srgb, var(--fg) 88%, var(--base)); }
 .btn-app:active { transform: scale(.98); }
 .cr-reset { display: block; margin: 16px auto 0; font-size: 14px; font-weight: 700; color: var(--fg-3); text-decoration: underline; text-underline-offset: 3px; }
 
