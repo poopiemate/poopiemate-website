@@ -2389,10 +2389,12 @@ def moved():
 
 
 def not_found():
+    # 404의 0 자리 = 응댕이가 판 구멍(12-24). 영어로 가기는 위쪽 메뉴의 EN이 한다
     body = '''
-<section class="nf"><div class="wrap"><img src="/assets/img/mascot/scratch.webp" alt="" width="200">
+<style>.nf-404{display:flex;align-items:flex-end;justify-content:center;margin:0 0 32px;color:var(--fg);font-size:clamp(92px,13vw,140px);font-weight:900;line-height:.74;letter-spacing:-.04em}.nf .nf-404 img{width:1.28em;height:auto;max-width:none;margin:0 -.03em -.1em .05em}</style>
+<section class="nf"><div class="wrap"><div class="nf-404" aria-hidden="true"><span>4</span><img src="/assets/img/mascot/dig.webp" alt="" width="560" height="498"><span>4</span></div>
 <h1 class="h1">페이지를 찾지 못했어요</h1><p class="lead">주소가 바뀌었거나 없는 페이지예요. <span lang="en">Page not found.</span></p>
-<div class="nf-btns"><a class="btn-block btn-dark" href="/">홈으로</a><a class="btn-block btn-grey" href="/en/">English</a></div></div></section>
+<div class="nf-btns"><a class="btn-block btn-dark" href="/">홈으로</a></div></div></section>
 '''
     (ROOT / '404.html').write_text(page('ko', 'home', '페이지를 찾지 못했어요 | 응가메이트', '찾는 페이지가 없어요. 응가메이트 홈에서 가족이 함께 보는 강아지 응가 기록을 만나 보세요.', body, '/assets/og/poopiemate-ko.jpg', noindex=True), encoding='utf-8')
 
