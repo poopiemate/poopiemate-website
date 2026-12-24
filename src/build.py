@@ -401,7 +401,7 @@ def empty_state(lang, kind):
          ('ko', 'notice'): ('아직 아무 소식도 없어요 ^^;;', '새 소식이 생기면 제일 먼저 여기 올릴게요.<br>조금만 기다려 주세요!'),
          ('en', 'story'): ('Nothing here yet ^^;;', 'Poochie is busy writing.<br>We’ll fill this up soon!'),
          ('en', 'notice'): ('No news yet ^^;;', 'When something new happens, it lands here first.<br>Hang tight!')}[(lang, kind)]
-    return (f'<div class="empty" hidden><img src="/assets/img/mascot/scratch.webp" alt="" width="160" height="185" loading="lazy">'
+    return (f'<div class="empty" hidden><img src="/assets/img/mascot/dig.webp" alt="" width="160" height="142" loading="lazy">'
             f'<b>{t[0]}</b><p>{t[1]}</p></div>')
 
 
@@ -2294,7 +2294,7 @@ def walk_share(lang):
 <h1 class="h1" data-ws-h>{t['h']}</h1>
 <p class="lead" data-ws-lead>{t['lead']}</p>
 <figure class="ws-frame" data-ws-frame><img data-ws-img alt="{escape(t['alt'])}" width="1080" height="1920" decoding="async" hidden></figure>
-<div class="ws-none" data-ws-none hidden><img src="/assets/img/mascot/scratch.webp?v={ASSET_V}" alt="" width="132" height="132">
+<div class="ws-none" data-ws-none hidden><img src="/assets/img/mascot/dig.webp" alt="" width="132" height="117">
 <p class="ws-none-h">{t['none_h']}</p><p data-ws-none-p>{t['none']}</p></div>
 <a class="btn-block ws-get" href="/download/?lang={lang}" data-ws-get>{t['get']}</a>
 </div></section>
