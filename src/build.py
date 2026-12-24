@@ -220,6 +220,7 @@ OG_POSE_SLUG = {  # 가이드 글 머리 포즈 — OG 장면(src/og_scenes.py)�
     'jindo-outdoor-potty-why': 'stubborn', 'large-dog-outdoor-potty-why': 'bigwalk',
     'cruelty-free-korean-brands': 'picket', 'heartworm-treatment-shortage': 'meds',
     'winter-paw-pad-deicer': 'coat', 'winter-dog-water-urine': 'bowl', 'winter-dog-ticks': 'magnify', 'dog-tooth-brushing': '애교', 'dogs-and-snow': 'blanket', 'double-coat-winter-shedding': '배보여주기', 'winter-dog-constipation': '응가전', 'heartworm-prevention-winter': 'meds', 'dog-christmas-gift': 'trophy', 'dog-scarf-warmth': 'coat', 'dog-favorite-potty-spots': 'leaves', 'korean-winter-foods-for-dogs': 'bowl', 'holiday-toxic-foods': 'tummy', 'winter-nose-color': 'magnify', 'mixed-dog-day': 'family', 'shelter-dog-day': 'door',
+    'outdoor-potty-dog-traits': 'door', 'outdoor-potty-breed-ranking': 'trophy', 'outdoor-to-indoor-potty-training': 'leaves', 'outdoor-vs-indoor-potty-lifespan': 'clock', 'large-dog-anal-glands': 'bigwalk', 'outdoor-potty-dog-water-intake': 'bowl',
     'guide': '안녕', 'notice': '귀쫑긋', 'support': 'letter', 'how-it-works': 'phone', 'invite': 'letter', 'invite-friend': '안녕', 'w': 'leash', '404': '긁기',
 }
 
@@ -525,7 +526,7 @@ HOME_GUIDES = {
 
 
 # 새로 올린 가이드 — 홈 4칸에 이 순서로 세우고, 홈과 가이드 목록 모두 NEW (올린 날부터 NEW_DAYS_PINNED일)
-HOME_PINNED = ['shelter-dog-day', 'mixed-dog-day', 'dog-christmas-gift', 'winter-dog-water-urine', 'holiday-toxic-foods', 'korean-winter-foods-for-dogs', 'dog-favorite-potty-spots', 'dog-scarf-warmth', 'heartworm-prevention-winter', 'winter-dog-constipation', 'double-coat-winter-shedding', 'dogs-and-snow', 'dog-tooth-brushing', 'winter-dog-ticks', 'winter-nose-color', 'winter-paw-pad-deicer', 'heartworm-treatment-shortage', 'cruelty-free-korean-brands', 'large-dog-outdoor-potty-why', 'jindo-outdoor-potty-why', 'dog-winter-walk-temperature', 'dog-winter-food-and-clothes']
+HOME_PINNED = ['outdoor-potty-dog-water-intake', 'large-dog-anal-glands', 'outdoor-vs-indoor-potty-lifespan', 'outdoor-to-indoor-potty-training', 'outdoor-potty-breed-ranking', 'outdoor-potty-dog-traits', 'shelter-dog-day', 'mixed-dog-day', 'dog-christmas-gift', 'winter-dog-water-urine', 'holiday-toxic-foods', 'korean-winter-foods-for-dogs', 'dog-favorite-potty-spots', 'dog-scarf-warmth', 'heartworm-prevention-winter', 'winter-dog-constipation', 'double-coat-winter-shedding', 'dogs-and-snow', 'dog-tooth-brushing', 'winter-dog-ticks', 'winter-nose-color', 'winter-paw-pad-deicer', 'heartworm-treatment-shortage', 'cruelty-free-korean-brands', 'large-dog-outdoor-potty-why', 'jindo-outdoor-potty-why', 'dog-winter-walk-temperature', 'dog-winter-food-and-clothes']
 NEW_DAYS_PINNED = 1  # 11-26: NEW는 그날 아침 열린 글에만 (예전 30일)
 HOME_GUIDE_COUNT = 4  # 홈 가이드 카드는 4개로 고정: 계절 가이드 1 + 기존 가이드 3
 
@@ -1626,9 +1627,10 @@ def guides():
 GUIDE_TOPIC_SLUGS = {
     'outdoor': ['outdoor-potty-dog-tracking', 'jindo-mix-potty-training', 'dog-outdoor-potty-why', 'outdoor-potty-holding-risks', 'jindo-outdoor-potty-why',
                 'large-dog-outdoor-potty-why', 'potty-interval', 'puppy-potty-count-by-size', 'dog-favorite-potty-spots', 'why-dogs-kick-after-pooping',
-                'why-dogs-poop-on-dry-leaves', 'winter-dog-water-urine'],
+                'why-dogs-poop-on-dry-leaves', 'winter-dog-water-urine',
+                'outdoor-potty-dog-traits', 'outdoor-potty-breed-ranking', 'outdoor-to-indoor-potty-training', 'outdoor-vs-indoor-potty-lifespan', 'outdoor-potty-dog-water-intake'],
     'health': ['poop-condition-guide', 'dog-diarrhea-causes', 'dog-constipation-causes', 'how-to-get-golden-poop', 'yellow-gray-dog-poop',
-               'kibble-vs-cooked-vs-raw-poop', 'winter-dog-constipation', 'winter-nose-color'],
+               'kibble-vs-cooked-vs-raw-poop', 'winter-dog-constipation', 'winter-nose-color', 'large-dog-anal-glands'],
     'walk': ['walk-safety-index', 'dog-winter-walk-temperature', 'winter-paw-pad-deicer', 'dogs-and-snow', 'dog-scarf-warmth'],
     'food': ['poopiemate-meal-gauge-meds', 'dog-winter-food-and-clothes', 'korean-winter-foods-for-dogs', 'holiday-toxic-foods', 'heartworm-treatment-shortage',
              'heartworm-prevention-winter', 'winter-dog-ticks'],
@@ -1699,11 +1701,24 @@ GUIDE_CARDS = {
     'winter-nose-color': 2,
     'mixed-dog-day': 2,
     'shelter-dog-day': 2,
+    'outdoor-potty-dog-traits': 1,
+    'outdoor-potty-breed-ranking': 1,
+    'outdoor-to-indoor-potty-training': 1,
+    'outdoor-vs-indoor-potty-lifespan': 1,
+    'large-dog-anal-glands': 1,
+    'outdoor-potty-dog-water-intake': 1,
 }
 
 
 # 블로그 글을 처음 올린 날 (git 첫 커밋 기준) — 목록은 최신순, 카드·글머리에 날짜, 최근 글은 NEW
 GUIDE_DATES = {
+    # 2026-12-24 실외배변 심화 묶음 — 하루 한 편
+    'outdoor-potty-dog-traits': '2026-12-26',
+    'outdoor-potty-breed-ranking': '2026-12-27',
+    'outdoor-to-indoor-potty-training': '2026-12-28',
+    'outdoor-vs-indoor-potty-lifespan': '2026-12-29',
+    'large-dog-anal-glands': '2026-12-30',
+    'outdoor-potty-dog-water-intake': '2026-12-31',
     # 2026-11-26 겨울 묶음 — 이 날짜 아침 8시(KST)에 공개된다 (GitHub Actions 매일 빌드, live())
     'winter-paw-pad-deicer': '2026-11-26',
     'winter-dog-water-urine': '2026-12-09',
