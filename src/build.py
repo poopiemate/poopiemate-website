@@ -221,6 +221,7 @@ OG_POSE_SLUG = {  # 가이드 글 머리 포즈 — OG 장면(src/og_scenes.py)�
     'cruelty-free-korean-brands': 'picket', 'heartworm-treatment-shortage': 'meds',
     'winter-paw-pad-deicer': 'coat', 'winter-dog-water-urine': 'bowl', 'winter-dog-ticks': 'magnify', 'dog-tooth-brushing': '애교', 'dogs-and-snow': 'blanket', 'double-coat-winter-shedding': '배보여주기', 'winter-dog-constipation': '응가전', 'heartworm-prevention-winter': 'meds', 'dog-christmas-gift': 'trophy', 'dog-scarf-warmth': 'coat', 'dog-favorite-potty-spots': 'leaves', 'korean-winter-foods-for-dogs': 'bowl', 'holiday-toxic-foods': 'tummy', 'winter-nose-color': 'magnify', 'mixed-dog-day': 'family', 'shelter-dog-day': 'door',
     'outdoor-potty-dog-traits': 'door', 'outdoor-potty-breed-ranking': 'trophy', 'outdoor-to-indoor-potty-training': 'leaves', 'outdoor-vs-indoor-potty-lifespan': 'clock', 'large-dog-anal-glands': 'bigwalk', 'outdoor-potty-dog-water-intake': 'bowl',
+    'do-dogs-know-they-age': 'clock', 'older-dog-outdoor-potty-change': 'stubborn', 'dog-poop-mucus-frequent': 'magnify', 'dog-potty-after-meal-time': 'clock', 'dog-squats-but-little-pee': 'magnify', 'senior-dog-sudden-accident': 'tummy', 'dog-wont-poop-with-dad': 'leash', 'dog-wont-potty-after-moving': 'door', 'dog-holds-pee-on-trips': 'bigwalk', 'adopted-dog-first-week-potty': 'blanket', 'adult-dog-poop-count-per-day': '응가전', 'dog-poop-hard-then-soft': 'magnify', 'dog-takes-forever-to-poop': 'leaves', 'dog-misses-pee-pad-edge': 'stubborn', 'outdoor-potty-dog-after-surgery': 'meds', 'dog-black-poop-vs-red-blood': 'magnify', 'outdoor-potty-dog-home-alone-work': 'clock', 'dog-pees-when-excited': 'family', 'dog-wakes-at-3am-to-potty': 'clock', 'dog-poop-undigested-food': 'bowl', 'quick-potty-walk-cold-wave': 'coat', 'outdoor-potty-dog-no-poop-today': '응가전', 'dog-poop-photo-for-vet': 'phone', 'dog-potty-log-one-month': 'trophy',
     'guide': '안녕', 'notice': '귀쫑긋', 'support': 'letter', 'how-it-works': 'phone', 'invite': 'letter', 'invite-friend': '안녕', 'w': 'leash', '404': '긁기',
 }
 
@@ -526,7 +527,7 @@ HOME_GUIDES = {
 
 
 # 새로 올린 가이드 — 홈 4칸에 이 순서로 세우고, 홈과 가이드 목록 모두 NEW (올린 날부터 NEW_DAYS_PINNED일)
-HOME_PINNED = ['outdoor-potty-dog-water-intake', 'large-dog-anal-glands', 'outdoor-vs-indoor-potty-lifespan', 'outdoor-to-indoor-potty-training', 'outdoor-potty-breed-ranking', 'outdoor-potty-dog-traits', 'shelter-dog-day', 'mixed-dog-day', 'dog-christmas-gift', 'winter-dog-water-urine', 'holiday-toxic-foods', 'korean-winter-foods-for-dogs', 'dog-favorite-potty-spots', 'dog-scarf-warmth', 'heartworm-prevention-winter', 'winter-dog-constipation', 'double-coat-winter-shedding', 'dogs-and-snow', 'dog-tooth-brushing', 'winter-dog-ticks', 'winter-nose-color', 'winter-paw-pad-deicer', 'heartworm-treatment-shortage', 'cruelty-free-korean-brands', 'large-dog-outdoor-potty-why', 'jindo-outdoor-potty-why', 'dog-winter-walk-temperature', 'dog-winter-food-and-clothes']
+HOME_PINNED = ['dog-potty-log-one-month', 'dog-poop-photo-for-vet', 'outdoor-potty-dog-no-poop-today', 'quick-potty-walk-cold-wave', 'dog-poop-undigested-food', 'dog-wakes-at-3am-to-potty', 'dog-pees-when-excited', 'outdoor-potty-dog-home-alone-work', 'dog-black-poop-vs-red-blood', 'outdoor-potty-dog-after-surgery', 'dog-misses-pee-pad-edge', 'dog-takes-forever-to-poop', 'dog-poop-hard-then-soft', 'adult-dog-poop-count-per-day', 'adopted-dog-first-week-potty', 'dog-holds-pee-on-trips', 'dog-wont-potty-after-moving', 'dog-wont-poop-with-dad', 'senior-dog-sudden-accident', 'dog-squats-but-little-pee', 'dog-potty-after-meal-time', 'dog-poop-mucus-frequent', 'older-dog-outdoor-potty-change', 'do-dogs-know-they-age', 'outdoor-potty-dog-water-intake', 'large-dog-anal-glands', 'outdoor-vs-indoor-potty-lifespan', 'outdoor-to-indoor-potty-training', 'outdoor-potty-breed-ranking', 'outdoor-potty-dog-traits', 'shelter-dog-day', 'mixed-dog-day', 'dog-christmas-gift', 'winter-dog-water-urine', 'holiday-toxic-foods', 'korean-winter-foods-for-dogs', 'dog-favorite-potty-spots', 'dog-scarf-warmth', 'heartworm-prevention-winter', 'winter-dog-constipation', 'double-coat-winter-shedding', 'dogs-and-snow', 'dog-tooth-brushing', 'winter-dog-ticks', 'winter-nose-color', 'winter-paw-pad-deicer', 'heartworm-treatment-shortage', 'cruelty-free-korean-brands', 'large-dog-outdoor-potty-why', 'jindo-outdoor-potty-why', 'dog-winter-walk-temperature', 'dog-winter-food-and-clothes']
 NEW_DAYS_PINNED = 1  # 11-26: NEW는 그날 아침 열린 글에만 (예전 30일)
 HOME_GUIDE_COUNT = 4  # 홈 가이드 카드는 4개로 고정: 계절 가이드 1 + 기존 가이드 3
 
@@ -1628,9 +1629,11 @@ GUIDE_TOPIC_SLUGS = {
     'outdoor': ['outdoor-potty-dog-tracking', 'jindo-mix-potty-training', 'dog-outdoor-potty-why', 'outdoor-potty-holding-risks', 'jindo-outdoor-potty-why',
                 'large-dog-outdoor-potty-why', 'potty-interval', 'puppy-potty-count-by-size', 'dog-favorite-potty-spots', 'why-dogs-kick-after-pooping',
                 'why-dogs-poop-on-dry-leaves', 'winter-dog-water-urine',
-                'outdoor-potty-dog-traits', 'outdoor-potty-breed-ranking', 'outdoor-to-indoor-potty-training', 'outdoor-vs-indoor-potty-lifespan', 'outdoor-potty-dog-water-intake'],
+                'outdoor-potty-dog-traits', 'outdoor-potty-breed-ranking', 'outdoor-to-indoor-potty-training', 'outdoor-vs-indoor-potty-lifespan', 'outdoor-potty-dog-water-intake',
+                'older-dog-outdoor-potty-change', 'dog-potty-after-meal-time', 'dog-wont-poop-with-dad', 'dog-wont-potty-after-moving', 'dog-holds-pee-on-trips', 'adopted-dog-first-week-potty', 'dog-takes-forever-to-poop', 'dog-misses-pee-pad-edge', 'outdoor-potty-dog-after-surgery', 'outdoor-potty-dog-home-alone-work', 'dog-pees-when-excited', 'dog-wakes-at-3am-to-potty', 'quick-potty-walk-cold-wave', 'dog-potty-log-one-month'],
     'health': ['poop-condition-guide', 'dog-diarrhea-causes', 'dog-constipation-causes', 'how-to-get-golden-poop', 'yellow-gray-dog-poop',
-               'kibble-vs-cooked-vs-raw-poop', 'winter-dog-constipation', 'winter-nose-color', 'large-dog-anal-glands'],
+               'kibble-vs-cooked-vs-raw-poop', 'winter-dog-constipation', 'winter-nose-color', 'large-dog-anal-glands',
+               'do-dogs-know-they-age', 'dog-poop-mucus-frequent', 'dog-squats-but-little-pee', 'senior-dog-sudden-accident', 'adult-dog-poop-count-per-day', 'dog-poop-hard-then-soft', 'dog-black-poop-vs-red-blood', 'dog-poop-undigested-food', 'outdoor-potty-dog-no-poop-today', 'dog-poop-photo-for-vet'],
     'walk': ['walk-safety-index', 'dog-winter-walk-temperature', 'winter-paw-pad-deicer', 'dogs-and-snow', 'dog-scarf-warmth'],
     'food': ['poopiemate-meal-gauge-meds', 'dog-winter-food-and-clothes', 'korean-winter-foods-for-dogs', 'holiday-toxic-foods', 'heartworm-treatment-shortage',
              'heartworm-prevention-winter', 'winter-dog-ticks'],
@@ -1707,11 +1710,60 @@ GUIDE_CARDS = {
     'outdoor-vs-indoor-potty-lifespan': 1,
     'large-dog-anal-glands': 1,
     'outdoor-potty-dog-water-intake': 1,
+    'do-dogs-know-they-age': 1,
+    'older-dog-outdoor-potty-change': 1,
+    'dog-poop-mucus-frequent': 1,
+    'dog-potty-after-meal-time': 1,
+    'dog-squats-but-little-pee': 1,
+    'senior-dog-sudden-accident': 1,
+    'dog-wont-poop-with-dad': 1,
+    'dog-wont-potty-after-moving': 1,
+    'dog-holds-pee-on-trips': 1,
+    'adopted-dog-first-week-potty': 1,
+    'adult-dog-poop-count-per-day': 1,
+    'dog-poop-hard-then-soft': 1,
+    'dog-takes-forever-to-poop': 1,
+    'dog-misses-pee-pad-edge': 1,
+    'outdoor-potty-dog-after-surgery': 1,
+    'dog-black-poop-vs-red-blood': 1,
+    'outdoor-potty-dog-home-alone-work': 1,
+    'dog-pees-when-excited': 1,
+    'dog-wakes-at-3am-to-potty': 1,
+    'dog-poop-undigested-food': 1,
+    'quick-potty-walk-cold-wave': 1,
+    'outdoor-potty-dog-no-poop-today': 1,
+    'dog-poop-photo-for-vet': 1,
+    'dog-potty-log-one-month': 1,
 }
 
 
 # 블로그 글을 처음 올린 날 (git 첫 커밋 기준) — 목록은 최신순, 카드·글머리에 날짜, 최근 글은 NEW
 GUIDE_DATES = {
+    # 2027년 1월 묶음 — 하루 한 편
+    'do-dogs-know-they-age': '2027-01-01',
+    'older-dog-outdoor-potty-change': '2027-01-02',
+    'dog-poop-mucus-frequent': '2027-01-03',
+    'dog-potty-after-meal-time': '2027-01-04',
+    'dog-squats-but-little-pee': '2027-01-05',
+    'senior-dog-sudden-accident': '2027-01-06',
+    'dog-wont-poop-with-dad': '2027-01-07',
+    'dog-wont-potty-after-moving': '2027-01-08',
+    'dog-holds-pee-on-trips': '2027-01-09',
+    'adopted-dog-first-week-potty': '2027-01-10',
+    'adult-dog-poop-count-per-day': '2027-01-11',
+    'dog-poop-hard-then-soft': '2027-01-12',
+    'dog-takes-forever-to-poop': '2027-01-13',
+    'dog-misses-pee-pad-edge': '2027-01-14',
+    'outdoor-potty-dog-after-surgery': '2027-01-15',
+    'dog-black-poop-vs-red-blood': '2027-01-16',
+    'outdoor-potty-dog-home-alone-work': '2027-01-17',
+    'dog-pees-when-excited': '2027-01-18',
+    'dog-wakes-at-3am-to-potty': '2027-01-19',
+    'dog-poop-undigested-food': '2027-01-20',
+    'quick-potty-walk-cold-wave': '2027-01-21',
+    'outdoor-potty-dog-no-poop-today': '2027-01-22',
+    'dog-poop-photo-for-vet': '2027-01-23',
+    'dog-potty-log-one-month': '2027-01-24',
     # 2026-12-24 실외배변 심화 묶음 — 하루 한 편
     'outdoor-potty-dog-traits': '2026-12-26',
     'outdoor-potty-breed-ranking': '2026-12-27',
