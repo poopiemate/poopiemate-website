@@ -1396,17 +1396,18 @@ html[lang="en"] .sb-fail.over h3 { white-space: nowrap; }
 
 /* 영수증이 뽑혀 나오는 모션 (12-27) — 그림 바탕과 같은 초록 칸, 위 출구에서 종이가 툭툭 내려온다 */
 .ph-img.pic.print { position: relative; width: 100%; max-width: 400px; margin-inline: auto; background: #18955B; box-shadow: none; border-radius: 24px; }
-/* 영수증(2:3)이 칸(4:5) 안에 통째로 — 너비에 맞추면 아래 「결제 금액」 줄이 잘렸다 */
-.ph-img.pic.print img { width: 100%; height: 100%; object-fit: contain; }
+/* 종이가 출구에 물린 채 멈춘다: 로고(그림 위 11.5%)는 출구 안에 남고 제목부터 보인다. 높이는 그 아래가 칸에 딱 들어오는 값 */
+.ph-img.pic.print { --print-rest: translateY(calc(12px - 11.5%)); }
+.ph-img.pic.print img { width: 100%; height: calc((100% - 12px) / .885); object-fit: contain; transform: var(--print-rest); }
 .print-slot { position: absolute; left: 0; right: 0; top: 0; height: 12px; background: #18955B; }
-.print-slot::after { content: ''; position: absolute; left: 8%; right: 8%; bottom: 0; height: 8px; border-radius: 4px; background: #0C5233; box-shadow: inset 0 2px 3px rgba(0, 0, 0, .4); }
+.print-slot::after { content: ''; position: absolute; left: 4%; right: 4%; bottom: 0; height: 8px; border-radius: 4px; background: #0C5233; box-shadow: inset 0 2px 3px rgba(0, 0, 0, .4); }
 @media (prefers-reduced-motion: no-preference) {
   .ph-img.pic.print img { animation: receipt-print 7s infinite; }
   @keyframes receipt-print {
-    0% { transform: translateY(-80%); opacity: 1; animation-timing-function: steps(20, end); }
-    40% { transform: translateY(0); animation-timing-function: linear; }
-    92% { transform: translateY(0); opacity: 1; }
-    97% { transform: translateY(0); opacity: 0; }
-    100% { transform: translateY(-80%); opacity: 0; }
+    0% { transform: translateY(calc(12px - 100%)); opacity: 1; animation-timing-function: steps(20, end); }
+    40% { transform: var(--print-rest); animation-timing-function: linear; }
+    92% { transform: var(--print-rest); opacity: 1; }
+    97% { transform: var(--print-rest); opacity: 0; }
+    100% { transform: translateY(calc(12px - 100%)); opacity: 0; }
   }
 }
