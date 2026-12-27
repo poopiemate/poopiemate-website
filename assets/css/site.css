@@ -1393,3 +1393,19 @@ html[lang="en"] .sb-fail.over h3 { white-space: nowrap; }
   .sb-feats2 > * > .ph-img { margin-top: auto; margin-bottom: auto; }
   .sb-feats2 > * > .ph-img.pic.app { width: 78%; max-width: 78%; }
 }
+
+/* 영수증이 뽑혀 나오는 모션 (12-27) — 그림 바탕과 같은 초록 칸, 위 출구에서 종이가 툭툭 내려온다 */
+.ph-img.pic.print { position: relative; width: 100%; max-width: 400px; margin-inline: auto; background: #18955B; box-shadow: none; border-radius: 24px; }
+.ph-img.pic.print img { height: auto; object-fit: contain; }
+.print-slot { position: absolute; left: 0; right: 0; top: 0; height: 12px; background: #18955B; }
+.print-slot::after { content: ''; position: absolute; left: 2%; right: 2%; bottom: 0; height: 8px; border-radius: 4px; background: #0C5233; box-shadow: inset 0 2px 3px rgba(0, 0, 0, .4); }
+@media (prefers-reduced-motion: no-preference) {
+  .ph-img.pic.print img { animation: receipt-print 7s infinite; }
+  @keyframes receipt-print {
+    0% { transform: translateY(-80%); opacity: 1; animation-timing-function: steps(20, end); }
+    40% { transform: translateY(0); animation-timing-function: linear; }
+    92% { transform: translateY(0); opacity: 1; }
+    97% { transform: translateY(0); opacity: 0; }
+    100% { transform: translateY(-80%); opacity: 0; }
+  }
+}
