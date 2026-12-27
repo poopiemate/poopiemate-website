@@ -1397,17 +1397,17 @@ html[lang="en"] .sb-fail.over h3 { white-space: nowrap; }
 /* 영수증이 뽑혀 나오는 모션 (12-27) — 그림 바탕과 같은 초록 칸, 위 출구에서 종이가 툭툭 내려온다 */
 .ph-img.pic.print { position: relative; width: 100%; max-width: 340px; margin-inline: auto; background: #18955B; box-shadow: none; border-radius: 24px; }
 /* 종이가 출구에 물린 채 멈춘다: 톱니 윗변(그림 위 5.3%)은 출구 안에 남고 로고부터 보인다. 영수증은 칸 높이의 90%까지 */
-.ph-img.pic.print { --print-rest: translateY(calc(12px - 5.3%)); }
-.ph-img.pic.print img { width: 100%; height: calc((100% - 12px) * .95); object-fit: contain; transform: var(--print-rest); }
-.print-slot { position: absolute; left: 0; right: 0; top: 0; height: 12px; background: #18955B; }
-.print-slot::after { content: ''; position: absolute; left: 4%; right: 4%; bottom: 0; height: 8px; border-radius: 4px; background: #0C5233; box-shadow: inset 0 2px 3px rgba(0, 0, 0, .4); }
+.ph-img.pic.print { --slot: 30px; --print-rest: translateY(calc(var(--slot) - 5.3%)); }  /* --slot: 칸 윗변에서 출구 막대 아랫변까지 — 막대 위에 여백 */
+.ph-img.pic.print img { width: 100%; height: calc((100% - var(--slot)) * .97); object-fit: contain; transform: var(--print-rest); }
+.print-slot { position: absolute; left: 0; right: 0; top: 0; height: var(--slot); background: #18955B; }
+.print-slot::after { content: ''; position: absolute; left: 7%; right: 7%; bottom: 0; height: 8px; border-radius: 4px; background: #0C5233; box-shadow: inset 0 2px 3px rgba(0, 0, 0, .4); }
 @media (prefers-reduced-motion: no-preference) {
   .ph-img.pic.print img { animation: receipt-print 7s infinite; }
   @keyframes receipt-print {
-    0% { transform: translateY(calc(12px - 100%)); opacity: 1; animation-timing-function: steps(20, end); }
+    0% { transform: translateY(calc(var(--slot) - 100%)); opacity: 1; animation-timing-function: steps(20, end); }
     40% { transform: var(--print-rest); animation-timing-function: linear; }
     92% { transform: var(--print-rest); opacity: 1; }
     97% { transform: var(--print-rest); opacity: 0; }
-    100% { transform: translateY(calc(12px - 100%)); opacity: 0; }
+    100% { transform: translateY(calc(var(--slot) - 100%)); opacity: 0; }
   }
 }
