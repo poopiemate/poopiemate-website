@@ -15,7 +15,7 @@ import guide_doc
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'src'
 SITE = 'https://poopiemate.com'
-ASSET_V = '194'  # css·js 캐시 갱신용 — 바꿀 때마다 올린다
+ASSET_V = '195'  # css·js 캐시 갱신용 — 바꿀 때마다 올린다
 
 # 한국어 페이지는 한국 스토어, 영어 페이지는 나라를 고정하지 않은 링크 (PC 브라우저는 나라 없는 App Store 링크를 미국 스토어로 연다)
 APPSTORE = {'ko': 'https://apps.apple.com/kr/app/%EC%9D%91%EA%B0%80%EB%A9%94%EC%9D%B4%ED%8A%B8/id6781981502', 'en': 'https://apps.apple.com/app/id6781981502'}
@@ -720,6 +720,7 @@ HOME_PICS = {
     '성공 장면 — 밖에서도 안심': ('art-noti', 'win', '일하다가 알림을 보고 안심하는 보호자'),
     '앱 화면 — 똥책 영수증': ('app', 'receipt', '똥책 영수증'),
     '앱 화면 — 영수증과 지도': ('app', 'medal', '메달 자랑하기 그림 — 11월 금메달 26개'),
+    '앱 화면 — 영수증 뽑기': ('print', 'receipt', '산책이 끝나면 뽑혀 나오는 똥책 영수증'),
     '앱 화면 — 배변 지도': ('app', 'map', '응가·쉬 위치가 찍힌 지도'),
     '분홍이 시절': ('photo', 'rescue-solo', '임시보호 전, 보호소 시절의 메로나'),
     '지금 우리 집': ('photo', 'home-first', '집에 온 메로나'),
@@ -748,6 +749,9 @@ def home_sb7(lang):
                         f'<img src="/assets/img/art/{name}.webp?v={ASSET_V}" alt="{alt}" '
                         + ('width="1536" height="1024" fetchpriority="high" decoding="async">' if name == 'hero' else 'loading="lazy" decoding="async">')  # 첫 화면 그림은 미루지 않고 먼저 받는다(LCP)
                         + f'{noti}</div>')
+            if kind == 'print':  # 영수증이 뽑혀 나오는 모션 (12-27) — 앱의 똥책 영수증 그림이 위 틈에서 내려온다
+                return (f'<div class="ph-img pic print {cls}" style="aspect-ratio:{ratio}" role="img" aria-label="{alt or "Walk receipt"}">'
+                        f'<img src="/assets/img/app/{name}-{lang}.webp?v={ASSET_V}" alt="" width="800" height="1000" loading="lazy" decoding="async"><i class="print-slot"></i></div>')
             names = name if kind in ('stack', 'row') else (name,)
             imgs = ''.join(f'<img src="{f"/assets/img/photo/{n}-900.webp" if kind == "photo" else f"/assets/img/app/{n}-{lang}.webp"}?v={ASSET_V}" '
                            f'alt="{alt if i == 0 else ""}" {"width=\"900\" height=\"1133\"" if n == "medal" else "loading=\"lazy\""} decoding="async">' for i, n in enumerate(names))
@@ -774,8 +778,9 @@ def home_sb7(lang):
                     for i, (t, sub, bg, sp) in enumerate(zip(c['steps'], c['s_subs'], ('#EDE3FF', '#DDF4E6', '#FFE3F0'), step_ph), 1))
     # 실제 앱과 다른 그림은 넣지 않는다 (12-22) — 실제 스크린샷이 올 때까지 이미지 자리
     feats_more = [('#DDF4E6', '밖에서도 안심' if ko else 'Peace of mind', '전화 대신<br>알림 하나' if ko else 'One alert<br>instead of a call', c['w_ph'][0], c['w_ph'][1]),
-                  ('#FFF3C4', '쌓인 기록' if ko else 'Your records', '쌓인 기록은<br>자부심' if ko else 'Logs you can<br>be proud of', '앱 화면 — 영수증과 지도', '똥책 영수증과 배변 지도')]
-    feats2 = ''.join(f'<article class="fcard sb-lead rise" style="background:{bg}"><div><span class="chip">{chip}</span><h3 class="h2">{h}</h3></div>{ph(t, d, "3 / 2" if HOME_PICS.get(t.replace(" (영문)", ""), ("",))[0].startswith("art") else "16 / 9")}</article>'
+                  ('#FFF3C4', '쌓인 기록' if ko else 'Your records', '쌓인 기록은<br>자부심' if ko else 'Logs you can<br>be proud of', '앱 화면 — 영수증과 지도', '똥책 영수증과 배변 지도'),
+                  ('#DDF4E6', '산책 영수증' if ko else 'Walk receipt', '산책이 끝나면<br>영수증이 나와요' if ko else 'Every walk<br>prints a receipt', '앱 화면 — 영수증 뽑기', '영수증이 뽑혀 나오는 모션')]
+    feats2 = ''.join(f'<article class="fcard sb-lead rise" style="background:{bg}"><div><span class="chip">{chip}</span><h3 class="h2">{h}</h3></div>{ph(t, d, "3 / 2" if HOME_PICS.get(t.replace(" (영문)", ""), ("",))[0].startswith("art") else "4 / 5" if HOME_PICS.get(t, ("",))[0] == "print" else "16 / 9")}</article>'
                      for bg, chip, h, t, d in list(c['feats2']) + feats_more)
     pride = ''.join(f'<figure class="sb-pride-item">{ph(t, d, "4 / 5")}<figcaption>{name}</figcaption></figure>' for name, t, d in c['pride'])
     notis = ''.join(pm_noti(t, b, tm, lang) for t, b, tm in c['notis'])
