@@ -1395,10 +1395,10 @@ html[lang="en"] .sb-fail.over h3 { white-space: nowrap; }
 }
 
 /* 영수증이 뽑혀 나오는 모션 (12-27) — 그림 바탕과 같은 초록 칸, 위 출구에서 종이가 툭툭 내려온다 */
-.ph-img.pic.print { position: relative; width: 100%; max-width: 400px; margin-inline: auto; background: #18955B; box-shadow: none; border-radius: 24px; }
-/* 종이가 출구에 물린 채 멈춘다: 로고(그림 위 11.5%)는 출구 안에 남고 제목부터 보인다. 높이는 그 아래가 칸에 딱 들어오는 값 */
-.ph-img.pic.print { --print-rest: translateY(calc(12px - 11.5%)); }
-.ph-img.pic.print img { width: 100%; height: calc((100% - 12px) / .885); object-fit: contain; transform: var(--print-rest); }
+.ph-img.pic.print { position: relative; width: 100%; max-width: 340px; margin-inline: auto; background: #18955B; box-shadow: none; border-radius: 24px; }
+/* 종이가 출구에 물린 채 멈춘다: 톱니 윗변(그림 위 5.3%)은 출구 안에 남고 로고부터 보인다. 영수증은 칸 높이의 90%까지 */
+.ph-img.pic.print { --print-rest: translateY(calc(12px - 5.3%)); }
+.ph-img.pic.print img { width: 100%; height: calc((100% - 12px) * .95); object-fit: contain; transform: var(--print-rest); }
 .print-slot { position: absolute; left: 0; right: 0; top: 0; height: 12px; background: #18955B; }
 .print-slot::after { content: ''; position: absolute; left: 4%; right: 4%; bottom: 0; height: 8px; border-radius: 4px; background: #0C5233; box-shadow: inset 0 2px 3px rgba(0, 0, 0, .4); }
 @media (prefers-reduced-motion: no-preference) {
